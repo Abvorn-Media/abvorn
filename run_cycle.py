@@ -40,7 +40,7 @@ from src.article_design import (PROD_SHOT_CSS, upgrade_product_image, sanitize_a
 from src.warm_editorial import (WARM_EDITORIAL_CSS, WARM_TOKEN_SHIM_CSS, WARM_PRODUCT_GRID_CSS,
                                 WARM_SHARE_HTML_T, warm_hero_pick_html, warm_product_card_html,
                                 warm_shop_cta_banner, warm_heading_ids, build_review_rail,
-                                WARM_NICHE_SUBSCRIBE_JS, WARM_EMAIL_GUIDE_JS)
+                                WARM_NICHE_SUBSCRIBE_JS, WARM_EMAIL_GUIDE_JS, reaction_key)
 from src.review_pdf import build_review_page_pdf
 
 logger = logging.getLogger("run_cycle")
@@ -2250,6 +2250,10 @@ def build_article_page(niche_slug, niche_name, post_title, article_html, intro, 
         '</div>'
     )
 
+    reaction_attrs = (
+        f'data-reaction-key="{html_mod.escape(reaction_key(p0))}"'
+        if products and p0 else f'data-review="{niche_slug}"'
+    )
     article_body_content = render_article_body(
         disclosure=FTC_DISCLOSURE,
         intro=intro,
@@ -2259,7 +2263,7 @@ def build_article_page(niche_slug, niche_name, post_title, article_html, intro, 
         matrix_html=matrix_html,
         faq_html=faq_html,
         reactions=(
-            f'<div class="reactions-bar" data-review="{niche_slug}">'
+            f'<div class="reactions-bar" {reaction_attrs}>'
             '<span class="reactions-label">Did this review help?</span>'
             '<button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>'
             '<button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>'

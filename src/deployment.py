@@ -3020,96 +3020,88 @@ window.postComment=function(){var t=document.getElementById('comment-text');if(!
 </script>"""
 
 REACTIONS_JS_BODY = """(function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
-})();"""
-REACTIONS_JS = "<script>\n" + REACTIONS_JS_BODY + "\n</script>"
-
-ARTICLE_REACTIONS_JS = """<script>
-(function(){
-// Interactive like/love on the review page. Records to the aggregate endpoint
-// and shows the current total. The visitor's own vote is remembered locally.
-var bar = document.querySelector('.reactions-bar[data-review]');
-if (!bar) return;
-var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var slug = bar.getAttribute('data-review');
-var btns = [].slice.call(bar.querySelectorAll('.reaction-btn'));
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
-var RKEY = 'abvorn_reactions_' + slug;
-var mine = {};
-try { mine = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch(e) {}
-function paint(){
-  btns.forEach(function(btn){
-    var type = btn.getAttribute('data-type');
-    btn.classList.toggle('active', type === 'like' && !!mine.like);
-    btn.classList.toggle('loved', type === 'love' && !!mine.love);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 }
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'reactions', slugs:[slug]})})
+    body:JSON.stringify({action:'reactions', slugs:keys})})
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if (!data || !data.success) return;
-      (data.reactions||[]).forEach(function(row){
-        if (row.slug !== slug) return;
-        var like = bar.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = bar.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
         if (like) like.textContent = (row.like||0);
         if (love) love.textContent = (row.love||0);
       });
     })
     .catch(function(){});
 }
-btns.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if (!URLS) return;
-    var type = btn.getAttribute('data-type');
-    var on = !(mine[type]||false);
-    btn.disabled = true;
-    fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'reaction', slug:slug, type:type, visitor:vid})})
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        btn.disabled = false;
-        if (!data || !data.success) return;
-        mine[type] = on;
-        localStorage.setItem(RKEY, JSON.stringify(mine));
-        paint();
-        refresh();
-      })
-      .catch(function(){ btn.disabled = false; });
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
   });
 });
-paint();
+paintVotes();
 setTimeout(refresh, 300);
-})();
-</script>"""
+})();"""
+REACTIONS_JS = "<script>\n" + REACTIONS_JS_BODY + "\n</script>"
+ARTICLE_REACTIONS_JS = REACTIONS_JS
 
 RPS_JS = """<script>
 (function(){
