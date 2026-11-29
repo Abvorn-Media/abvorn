@@ -365,6 +365,12 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 .warm-product-card__name{font-size:var(--text-base);line-height:1.35;color:#0a0a0a;margin-bottom:2px;font-family:var(--font-display);font-weight:600}
 .warm-product-card__price{color:#996015;font-weight:800;font-size:1.05rem;margin-bottom:0}
 .warm-product-card__summary{font-size:0.85rem;color:#5a5146;margin-bottom:6px}
+.warm-product-card__reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--space-md)}
+.warm-product-card__reactions .reaction-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #e8e8e8;border-radius:999px;background:#fff;color:#666;font-size:0.82rem;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+.warm-product-card__reactions .reaction-btn:hover{border-color:var(--clr-accent);color:#996015}
+.warm-product-card__reactions .reaction-btn.active{border-color:var(--clr-accent);background:var(--clr-accent);color:#0a0a0a}
+.warm-product-card__reactions .reaction-btn.loved{border-color:#c98a2c;color:#996015;background:#f6e7cf}
+.warm-product-card__reactions .reaction-count{font-weight:700;min-width:14px;text-align:center}
 .warm-product-card .cta-row{margin-top:auto;flex-wrap:wrap}
 .warm-product-card .cta-row .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0.6em 0.9em;font-size:0.8rem}
 
@@ -507,7 +513,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Dell 27 Monitor S2725QS</h3>
 <div class="warm-product-card__price">$279.99</div>
 <p class="warm-product-card__summary">Dell 27 Monitor S2725QS, 4K UHD IPS, 120Hz, 5ms, FreeSync Premium ENERGY STAR</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0F1GF1KFC">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0F1GF1KFC?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0F1GF1KFC&name=Dell+27+Monitor+S2725QS&price=%24279.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61pF09VcRPL._AC_SL1500_FMwebp_QL65_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0F1GF1KFC&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -516,7 +525,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Sceptre Prime 4K IPS 27&quot; 3840 x 2160 UHD Monitor up to 70+Hz DisplayPort HDMI 100% sRGB Build-in Speakers</h3>
 <div class="warm-product-card__price">$149.97</div>
 <p class="warm-product-card__summary">Sceptre Prime 4K IPS 27&quot; 3840 x 2160 UHD Monitor up to 70+Hz DisplayPort HDMI 100% sRGB Build-in Speakers, Machine Black 2026 (U275W-UPT Series)</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0FDDVRS59">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0FDDVRS59?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0FDDVRS59&name=Sceptre+Prime+4K+IPS+27%22+3840+x+2160+UHD+Monitor+up+to+70%2BHz+DisplayPort+HDMI+100%25+sRGB+Build-in+Speakers&price=%24149.97&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61aQGfsJRzL._AC_SL1500_FMwebp_QL65_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0FDDVRS59&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -525,7 +537,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">LG 32U701B-B 32-inch UltraFine 4K UHD 60Hz HDR10 HDMI DP Computer Monitor</h3>
 <div class="warm-product-card__price">$199.99</div>
 <p class="warm-product-card__summary">LG 32U701B-B 32-inch UltraFine 4K UHD 60Hz HDR10 HDMI DP Computer Monitor</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0GYQMR8D8">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0GYQMR8D8?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0GYQMR8D8&name=LG+32U701B-B+32-inch+UltraFine+4K+UHD+60Hz+HDR10+HDMI+DP+Computer+Monitor&price=%24199.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F81KMD89WPtL._AC_SL1500_FMwebp_QL65_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0GYQMR8D8&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -534,7 +549,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">LG 27US500-W Ultrafine Monitor 27-Inch 4K UHD (3840x2160) HDR10 IPS Borderless Design Reader Mode Flicker Safe Switch App HDMI DisplayPort - White</h3>
 <div class="warm-product-card__price">$224.99</div>
 <p class="warm-product-card__summary">LG 27US500-W Ultrafine Monitor 27-Inch 4K UHD (3840x2160) HDR10 IPS Borderless Design Reader Mode Flicker Safe Switch App HDMI DisplayPort - White</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0D9R7Q449">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0D9R7Q449?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0D9R7Q449&name=LG+27US500-W+Ultrafine+Monitor+27-Inch+4K+UHD+%283840x2160%29+HDR10+IPS+Borderless+Design+Reader+Mode+Flicker+Safe+Switch+App+HDMI+DisplayPort+-+White&price=%24224.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F71ghM%2Bg3BXL._AC_SL1500_FMwebp_QL65_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0D9R7Q449&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -543,7 +561,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">CRUA 27&quot; 4K 120Hz Gaming Monitor</h3>
 <div class="warm-product-card__price">$159.99</div>
 <p class="warm-product-card__summary">CRUA 27&quot; 4K 120Hz Gaming Monitor, IPS White PC Monitor, Built-in Speakers</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0HFMX7G73">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0HFMX7G73?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0HFMX7G73&name=CRUA+27%22+4K+120Hz+Gaming+Monitor&price=%24159.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F71jP9StnoLL._AC_SL1500_FMwebp_QL65_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0HFMX7G73&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -566,7 +587,7 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <a class="btn" href="https://www.amazon.com/s?k=4k+monitors&tag=viraltestco-20" target="_blank" rel="sponsored">Shop all picks on Amazon &rarr;</a>
 </div>
 <section class="faq-section" id="faq"><h2>Frequently Asked Questions</h2><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">What is the best 4K monitor?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Dell 27 Monitor S2725QS is our current top pick for 4K Monitors. It earned an Abvorn Verdict score of 6.4/10 for color accuracy, motion handling, connectivity &amp; features, and at $279.99 it offers the strongest balance of color accuracy, motion handling, connectivity &amp; features for the money.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">Is Dell 27 Monitor S2725QS worth it?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Based on our research, yes for most people. Dell 27 Monitor S2725QS scored 6.4/10 on our rubric, which weighs color accuracy, motion handling, connectivity &amp; features in proportion to what real buyers care about. Dell 27 Monitor S2725QS excels in Color Accuracy but falls short on Value for Money. Our view: Serious performance at a serious price — worth it if you use it daily.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">How much should I spend on 4K monitors?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">You can get a genuinely good 4K monitor for around $149.97. Spending more buys premium materials and extra features, but our top pick delivers the best combination of performance and value at its current price.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">What should I look for when buying 4K monitors?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We score every product on color accuracy, motion handling, connectivity &amp; features. Start by deciding which of those matters most to you, then compare products on that axis first — the Abvorn Verdict breakdown below each review shows exactly how every model scores on each one.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">How does Abvorn research products?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We research real listings and verified customer feedback, then score each product against a category-specific rubric with weighted criteria. Scores are out of 10 and the full breakdown is shown on every review, so you can see exactly why one product beat another.</p></div></details></section>
-<div class="reactions-bar" data-review="4k-monitors"><span class="reactions-label">Did this review help?</span><button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button><button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button></div>
+<div class="reactions-bar" data-reaction-key="asin:B0F1GF1KFC"><span class="reactions-label">Did this review help?</span><button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button><button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button></div>
 <div class="share-row">
 <span class="share-label">Share:</span>
 <a class="share-btn" href="https://twitter.com/intent/tweet?text=Best 4K Monitors 2026: Expert Reviews &amp; Buying Guide&url=https://abvorn.com/reviews/4k-monitors/best-4k-monitors-2026-expert-reviews-buying-guide-2026-11-11.html&via=Abvorn" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
@@ -863,64 +884,84 @@ renderRPS(regret,primaryProduct.name,rpsData.products);
 </script>
 <script>
 (function(){
-// Interactive like/love on the review page. Records to the aggregate endpoint
-// and shows the current total. The visitor's own vote is remembered locally.
-var bar = document.querySelector('.reactions-bar[data-review]');
-if (!bar) return;
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var slug = bar.getAttribute('data-review');
-var btns = [].slice.call(bar.querySelectorAll('.reaction-btn'));
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
+if (!boxes.length || !URLS) return;
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
-var RKEY = 'abvorn_reactions_' + slug;
-var mine = {};
-try { mine = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch(e) {}
-function paint(){
-  btns.forEach(function(btn){
-    var type = btn.getAttribute('data-type');
-    btn.classList.toggle('active', type === 'like' && !!mine.like);
-    btn.classList.toggle('loved', type === 'love' && !!mine.love);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 }
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'reactions', slugs:[slug]})})
+    body:JSON.stringify({action:'reactions', slugs:keys})})
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if (!data || !data.success) return;
-      (data.reactions||[]).forEach(function(row){
-        if (row.slug !== slug) return;
-        var like = bar.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = bar.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
         if (like) like.textContent = (row.like||0);
         if (love) love.textContent = (row.love||0);
       });
     })
     .catch(function(){});
 }
-btns.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if (!URLS) return;
-    var type = btn.getAttribute('data-type');
-    var on = !(mine[type]||false);
-    btn.disabled = true;
-    fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'reaction', slug:slug, type:type, visitor:vid})})
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        btn.disabled = false;
-        if (!data || !data.success) return;
-        mine[type] = on;
-        localStorage.setItem(RKEY, JSON.stringify(mine));
-        paint();
-        refresh();
-      })
-      .catch(function(){ btn.disabled = false; });
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
   });
 });
-paint();
+paintVotes();
 setTimeout(refresh, 300);
 })();
 </script>

@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -389,10 +389,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html">Best fitness-trackers 2026</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have become essential tools for monitoring health, optimizing workouts, and tracking daily activity—all while blending seamlessly into everyday life.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -407,10 +407,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html">Best Fitness Trackers 2026: Compare Features &amp; Find Your Ideal Health Tracker</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have evolved into indispensable tools for health enthusiasts, offering advanced metrics like blood pressure monitoring, sleep analysis, and real-time…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -425,10 +425,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html">Best Fitness Trackers 2026: Expert Reviews &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, choosing the right fitness tracker feels overwhelming—dozens of models promise heart‑rate monitoring, blood‑pressure checks, sleep analysis, and sleek screens, but few…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -443,10 +443,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html">Best Fitness Trackers 2026: Top 3 Picks Compared for Heart Rate, Sleep &amp; Health Tracking</a></h2>
         <p class="review-card__snippet">In 2026, staying on top of your health means having a tracker that delivers accurate heart‑rate monitoring, deep sleep analysis, and comprehensive health insights—all in one sleek…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -461,10 +461,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html">Best fitness-trackers 2026</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have become essential tools for monitoring health, optimizing workouts, and tracking daily activity—all while blending seamlessly into everyday life.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -479,10 +479,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html">Best Fitness Trackers 2026: Compare Features &amp; Find Your Ideal Health Tracker</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have evolved into indispensable tools for health enthusiasts, offering advanced metrics like blood pressure monitoring, sleep analysis, and real-time…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -497,10 +497,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html">Best Fitness Trackers 2026: Expert Reviews &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, choosing the right fitness tracker feels overwhelming—dozens of models promise heart‑rate monitoring, blood‑pressure checks, sleep analysis, and sleek screens, but few…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -515,10 +515,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html">Best Fitness Trackers 2026: Top 3 Picks Compared for Heart Rate, Sleep &amp; Health Tracking</a></h2>
         <p class="review-card__snippet">In 2026, staying on top of your health means having a tracker that delivers accurate heart‑rate monitoring, deep sleep analysis, and comprehensive health insights—all in one sleek…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -533,10 +533,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-reviewed-compared-2026-08-21.html">Best Fitness Trackers 2026: Top Picks Reviewed &amp; Compared</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have evolved into indispensable tools for health enthusiasts, offering precision metrics like heart rate, blood pressure, and sleep quality. Yet, with…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-reviewed-compared-2026-08-21.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -551,10 +551,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/fitness-trackers/best-fitness-trackers-2026-your-complete-buying-guide-2026-08-26.html">Best Fitness Trackers 2026: Your Complete Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, the market for fitness trackers 2026 is saturated with devices that promise everything from medical-grade heart rate monitoring to basic step counting, yet few actually…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/fitness-trackers/best-fitness-trackers-2026-your-complete-buying-guide-2026-08-26.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -632,30 +632,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>
