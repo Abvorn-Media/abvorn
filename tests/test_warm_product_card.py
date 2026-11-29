@@ -1,6 +1,7 @@
 """Regression: product-card copy must be visible, not hidden in an attribute."""
 from bs4 import BeautifulSoup
 
+import src.warm_editorial as warm_editorial
 from src.warm_editorial import warm_product_card_html
 
 
@@ -33,3 +34,30 @@ def test_product_card_shows_description_as_visible_summary():
 def test_product_card_without_description_renders_no_empty_paragraph():
     card = _card("")
     assert card.select_one("p.warm-product-card__summary") is None
+
+
+def test_reaction_key_uses_explicit_asin():
+    key = warm_editorial.reaction_key({"asin": "b0abc12345", "name": "Ignored"})
+    assert key == "asin:B0ABC12345"
+
+
+def test_reaction_key_uses_asin_from_product_url():
+    product = {"name": "Test Webcam", "url": "https://www.amazon.com/dp/B000000001"}
+    assert warm_editorial.reaction_key(product) == "asin:B000000001"
+
+
+def test_reaction_key_falls_back_to_normalized_name():
+    product = {"name": "Test Webcam Pro!", "url": "https://example.com/product"}
+    assert warm_editorial.reaction_key(product) == "name:test-webcam-pro"
+
+
+def test_product_card_renders_clickable_reactions_keyed_to_product():
+    card = _card("Sharp 1080p video with a privacy cover.")
+    box = card.select_one("div.warm-product-card__reactions")
+    assert box is not None, "product card has no reaction container"
+    assert box.get("data-reaction-key") == "asin:B000000001"
+    buttons = box.select("button.reaction-btn[data-type]")
+    assert [b.get("data-type") for b in buttons] == ["like", "love"]
+    assert all(b.get("type") == "button" for b in buttons)
+    counts = [b.select_one(".reaction-count") for b in buttons]
+    assert [c.get_text(strip=True) for c in counts] == ["0", "0"]

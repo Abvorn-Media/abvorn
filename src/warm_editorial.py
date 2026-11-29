@@ -369,6 +369,12 @@ WARM_PRODUCT_GRID_CSS = """
 .warm-product-card__name{font-size:var(--text-base);line-height:1.35;color:#0a0a0a;margin-bottom:2px;font-family:var(--font-display);font-weight:600}
 .warm-product-card__price{color:#996015;font-weight:800;font-size:1.05rem;margin-bottom:0}
 .warm-product-card__summary{font-size:0.85rem;color:#5a5146;margin-bottom:6px}
+.warm-product-card__reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--space-md)}
+.warm-product-card__reactions .reaction-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #e8e8e8;border-radius:999px;background:#fff;color:#666;font-size:0.82rem;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+.warm-product-card__reactions .reaction-btn:hover{border-color:var(--clr-accent);color:#996015}
+.warm-product-card__reactions .reaction-btn.active{border-color:var(--clr-accent);background:var(--clr-accent);color:#0a0a0a}
+.warm-product-card__reactions .reaction-btn.loved{border-color:#c98a2c;color:#996015;background:#f6e7cf}
+.warm-product-card__reactions .reaction-count{font-weight:700;min-width:14px;text-align:center}
 .warm-product-card .cta-row{margin-top:auto;flex-wrap:wrap}
 .warm-product-card .cta-row .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0.6em 0.9em;font-size:0.8rem}
 """
@@ -405,6 +411,18 @@ def _compare_qs(product, overall="", label="", include_score=True):
 def _extract_asin(product_url):
     m = re.search(r"/dp/([A-Z0-9]{10})", product_url or "")
     return (m.group(1) if m else "").upper()
+
+
+def reaction_key(product):
+    """Stable reaction key for a product, ASIN-first with a name fallback."""
+    asin = str(product.get("asin") or "").strip().upper()
+    if not asin:
+        asin = _extract_asin(product.get("url", ""))
+    if asin:
+        return f"asin:{asin}"
+    name = clean_product_name(product.get("name", "Product")) or "product"
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "product"
+    return f"name:{slug}"
 
 
 def warm_hero_pick_html(product, overall, label, affiliate_url, base="", niche_slug=""):
@@ -471,11 +489,17 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
         f'<p class="warm-product-card__summary">{html_mod.escape(summary)}</p>'
         if summary.strip() else ""
     )
+    key = html_mod.escape(reaction_key(product))
+    reactions_html = f"""<div class="warm-product-card__reactions" data-reaction-key="{key}">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>"""
     return f"""<div class="warm-product-card" data-description="{html_mod.escape(summary)}">
 {media}
 <h3 class="warm-product-card__name">{html_mod.escape(name)}</h3>
 <div class="warm-product-card__price">{html_mod.escape(str(price))}</div>
 {summary_html}
+{reactions_html}
 <div class="cta-row">
 <a class="btn btn--accent" href="{affiliate_url}" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="{compare_href}" data-track="compare">Compare &oplus;</a>
