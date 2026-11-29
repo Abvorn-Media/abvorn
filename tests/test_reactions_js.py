@@ -112,10 +112,15 @@ var product = new Container(
 );
 var review = new Container(
   ['review-card__reactions'],
-  {'data-review': 'review-slug'},
+  {'data-review': 'review-slug', 'data-reaction-key': 'review-slug'},
   {like: 0, love: 0}
 );
-var containers = [article, product, review];
+var legacyArticle = new Container(
+  ['reactions-bar'],
+  {'data-review': 'legacy-niche'},
+  {like: 0, love: 0}
+);
+var containers = [article, product, review, legacyArticle];
 
 global.document = {
   querySelectorAll: function (selector) {
@@ -136,7 +141,8 @@ global.fetch = function (url, options) {
         success: true,
         reactions: [
           {slug: 'asin:B000000001', like: 3, love: 2},
-          {slug: 'review-slug', like: 7, love: 4}
+          {slug: 'review-slug', like: 7, love: 4},
+          {slug: 'legacy-niche', like: 5, love: 1}
         ]
       });
     }
@@ -145,7 +151,11 @@ global.fetch = function (url, options) {
 
 __JS_BODY__
 
-setTimeout(function () { product.buttons.like.click(); }, 50);
+var CLICKS = __CLICKS__;
+var targets = {article: article, product: product, review: review, legacy: legacyArticle};
+CLICKS.forEach(function (step, i) {
+  setTimeout(function () { targets[step[0]].buttons[step[1]].click(); }, 50 + i * 100);
+});
 setTimeout(function () {
   var initial = calls.filter(function (c) { return c.action === 'reactions'; })[0] || null;
   var votes = calls.filter(function (c) { return c.action === 'reaction'; });
@@ -157,16 +167,25 @@ setTimeout(function () {
     counts: {
       article: {like: article.buttons.like.count.textContent, love: article.buttons.love.count.textContent},
       product: {like: product.buttons.like.count.textContent, love: product.buttons.love.count.textContent},
-      review: {like: review.buttons.like.count.textContent, love: review.buttons.love.count.textContent}
+      review: {like: review.buttons.like.count.textContent, love: review.buttons.love.count.textContent},
+      legacy: {like: legacyArticle.buttons.like.count.textContent, love: legacyArticle.buttons.love.count.textContent}
     },
-    productLikeActive: product.buttons.like.classList.contains('active')
+    active: {
+      articleLike: article.buttons.like.classList.contains('active'),
+      productLike: product.buttons.like.classList.contains('active'),
+      reviewLove: review.buttons.love.classList.contains('loved'),
+      legacyLike: legacyArticle.buttons.like.classList.contains('active')
+    }
   }));
-}, 800);
+  process.exit(0);
+}, 50 + CLICKS.length * 100 + 300);
 """
 
 
-def _run_js(js_body):
-    script = NODE_HARNESS.replace("__JS_BODY__", js_body)
+def _run_js(js_body, clicks=None):
+    script = NODE_HARNESS.replace("__JS_BODY__", js_body).replace(
+        "__CLICKS__", json.dumps(clicks or [["product", "like"]])
+    )
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "reactions.js"
         path.write_text(script, encoding="utf-8")
@@ -174,7 +193,7 @@ def _run_js(js_body):
             ["node", str(path)],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=30,
             check=False,
         )
     assert proc.returncode == 0, proc.stderr
@@ -206,7 +225,7 @@ def test_shared_js_tallies_article_and_product_with_one_vote():
 
     assert result["initial"] == {
         "action": "reactions",
-        "slugs": ["asin:B000000001", "review-slug"],
+        "slugs": ["asin:B000000001", "review-slug", "legacy-niche"],
     }
     votes = result["votes"]
     assert len(votes) == 1
@@ -218,7 +237,42 @@ def test_shared_js_tallies_article_and_product_with_one_vote():
     assert result["counts"]["article"] == {"like": "3", "love": "2"}
     assert result["counts"]["product"] == {"like": "3", "love": "2"}
     assert result["counts"]["review"] == {"like": "7", "love": "4"}
-    assert result["productLikeActive"] is True
+    assert result["active"]["productLike"] is True
     assert json.loads(result["stored"]["abvorn_reactions_asin:B000000001"]) == {
         "like": True
+    }
+
+
+def test_shared_js_toggles_across_containers_and_isolates_hub_votes():
+    result = _run_js(REACTIONS_JS_BODY, clicks=[
+        ["article", "like"],
+        ["product", "like"],
+        ["review", "love"],
+        ["legacy", "like"],
+    ])
+
+    votes = result["votes"]
+    assert [(v["slug"], v["type"]) for v in votes] == [
+        ("asin:B000000001", "like"),
+        ("asin:B000000001", "like"),
+        ("review-slug", "love"),
+        ("legacy-niche", "like"),
+    ]
+    assert all(v["visitor"] == result["visitor"] for v in votes)
+
+    # One shared product key: article tap and second tap paint the same pair.
+    assert result["counts"]["article"] == {"like": "3", "love": "2"}
+    assert result["counts"]["product"] == {"like": "3", "love": "2"}
+    # Hub and legacy article keys never enter the product tally.
+    assert result["counts"]["review"] == {"like": "7", "love": "4"}
+    assert result["counts"]["legacy"] == {"like": "5", "love": "1"}
+    assert result["active"]["articleLike"] is False
+    assert result["active"]["productLike"] is False
+    assert result["active"]["reviewLove"] is True
+    assert result["active"]["legacyLike"] is True
+    assert json.loads(result["stored"]["abvorn_reactions_asin:B000000001"]) == {
+        "like": False
+    }
+    assert json.loads(result["stored"]["abvorn_reactions_review-slug"]) == {
+        "love": True
     }

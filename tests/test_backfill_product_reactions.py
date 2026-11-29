@@ -106,6 +106,40 @@ def test_hub_page_backfill_makes_review_counters_clickable():
     assert "// Read-only aggregate like/love counters on review cards." not in updated
 
 
+CONFLICTING_ASIN_CARD = """<html><body>
+<div class="warm-product-card" data-description="Dell monitor">
+<h3 class="warm-product-card__name">Dell 27 Monitor</h3>
+<div class="cta-row">
+<a class="btn btn--accent" href="https://www.amazon.com/dp/B0DS2TCW9L?tag=viraltestco-20">Check Price</a>
+<a class="btn btn--ghost" href="/compare.html?asin=B0F1GFD44G&amp;name=Dell+27+Monitor">Compare</a>
+</div></div>
+<div class="reactions-bar" data-reaction-key="asin:B0DS2TCW9L"><button type="button" class="reaction-btn" data-type="like"><span class="reaction-count">0</span></button></div>
+</body></html>"""
+
+
+def test_backfill_prefers_explicit_asin_over_amazon_link():
+    updated = backfill.backfill_page(CONFLICTING_ASIN_CARD)
+    soup = BeautifulSoup(updated, "html.parser")
+    box = soup.select_one(".warm-product-card__reactions")
+    assert box.get("data-reaction-key") == "asin:B0F1GFD44G"
+    # Article bar must follow the first card's production key.
+    assert soup.select_one(".reactions-bar").get("data-reaction-key") == "asin:B0F1GFD44G"
+
+
+def test_backfill_rekeys_an_existing_card_and_bar():
+    page = CONFLICTING_ASIN_CARD.replace(
+        '<div class="cta-row">',
+        '<div class="warm-product-card__reactions" data-reaction-key="asin:B0DS2TCW9L"></div>\n<div class="cta-row">',
+    )
+    updated = backfill.backfill_page(page)
+    soup = BeautifulSoup(updated, "html.parser")
+    assert soup.select_one(".warm-product-card__reactions").get(
+        "data-reaction-key"
+    ) == "asin:B0F1GFD44G"
+    assert soup.select_one(".reactions-bar").get("data-reaction-key") == "asin:B0F1GFD44G"
+    assert backfill.backfill_page(updated) == updated
+
+
 def test_backfill_replaces_old_script_embedded_in_larger_script():
     page = """<html><body>
 <div class="review-card__reactions" data-review="best-webcam">

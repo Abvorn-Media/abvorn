@@ -23,6 +23,19 @@ def test_review_card_reactions_are_clickable_buttons():
     assert not box.select(".is-counter")
 
 
+def test_review_card_escapes_slug_in_reaction_attributes():
+    item = {
+        "slug": 'best"webcam',
+        "title": "Best Webcams",
+        "name": "Test Webcam",
+        "snippet": "We tested eight webcams.",
+    }
+    html = review_card(item, "Webcams", "https://abvorn.com")
+    box = BeautifulSoup(html, "html.parser").select_one(".review-card__reactions")
+    assert box.get("data-review") == 'best"webcam'
+    assert box.get("data-reaction-key") == 'best"webcam'
+
+
 def test_review_card_reactions_keep_review_slug_key():
     box = _card()
     assert box.get("data-reaction-key") == "best-webcam"

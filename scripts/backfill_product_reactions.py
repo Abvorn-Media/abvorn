@@ -44,9 +44,15 @@ def _product_reaction_css():
 
 
 def _product_key_from_html(fragment):
-    match = re.search(r"(?:asin=([A-Za-z0-9]{10})|/dp/([A-Z0-9]{10}))", fragment, re.I)
+    # Production `reaction_key()` prefers product['asin'] over the URL, and
+    # compare links carry that explicit ASIN as `asin=`. Prefer it here too;
+    # `/dp/` is only the fallback when no explicit ASIN was recorded.
+    match = re.search(r"asin=([A-Za-z0-9]{10})(?![A-Za-z0-9])", fragment, re.I)
     if match:
-        return reaction_key({"asin": (match.group(1) or match.group(2)).upper()})
+        return reaction_key({"asin": match.group(1).upper()})
+    match = re.search(r"/dp/([A-Z0-9]{10})(?![A-Za-z0-9])", fragment, re.I)
+    if match:
+        return reaction_key({"asin": match.group(1).upper()})
     match = re.search(
         r'<h3 class="warm-product-card__name">(.*?)</h3>', fragment, re.S | re.I
     )
@@ -80,6 +86,37 @@ def _insert_product_reactions(page):
     return "".join(pieces)
 
 
+def _rekey_existing_product_reactions(page):
+    """Correct card keys written by an earlier backfill pass, if needed."""
+    starts = [m.start() for m in re.finditer(r'<div class="warm-product-card"', page)]
+    pieces = []
+    last = 0
+    for index, start in enumerate(starts):
+        end = starts[index + 1] if index + 1 < len(starts) else len(page)
+        fragment = page[start:end]
+        box = re.search(
+            r'<div class="warm-product-card__reactions"[^>]*data-reaction-key="([^"]*)"',
+            fragment,
+        )
+        if not box:
+            continue
+        key = _product_key_from_html(fragment)
+        if not key or box.group(1) == key:
+            continue
+        escaped = html_mod.escape(key, quote=True)
+        new_tag = re.sub(
+            r'data-reaction-key="[^"]*"',
+            f'data-reaction-key="{escaped}"',
+            box.group(0),
+            count=1,
+        )
+        pieces.append(page[last:start + box.start()])
+        pieces.append(new_tag)
+        last = start + box.end()
+    pieces.append(page[last:])
+    return "".join(pieces)
+
+
 def _insert_product_css(page):
     if (
         'class="warm-product-card__reactions"' not in page
@@ -95,7 +132,7 @@ def _insert_product_css(page):
 
 def _rekey_article_bar(page):
     tag = re.search(r'<div class="reactions-bar"[^>]*>', page)
-    if not tag or "data-reaction-key=" in tag.group(0):
+    if not tag:
         return page
     first = re.search(
         r'<div class="warm-product-card__reactions"[^>]*data-reaction-key="([^"]+)"',
@@ -105,7 +142,15 @@ def _rekey_article_bar(page):
         return page
     key = html_mod.escape(html_mod.unescape(first.group(1)), quote=True)
     new_tag = re.sub(r'\sdata-review="[^"]*"', "", tag.group(0))
-    new_tag = new_tag[:-1] + f' data-reaction-key="{key}">'
+    if "data-reaction-key=" in new_tag:
+        new_tag = re.sub(
+            r'data-reaction-key="[^"]*"',
+            f'data-reaction-key="{key}"',
+            new_tag,
+            count=1,
+        )
+    else:
+        new_tag = new_tag[:-1] + f' data-reaction-key="{key}">'
     return page[:tag.start()] + new_tag + page[tag.end():]
 
 
@@ -160,7 +205,8 @@ def _replace_old_scripts(page):
 
 def backfill_page(html):
     """Return the published page with all reaction backfills applied."""
-    page = _insert_product_reactions(html)
+    page = _rekey_existing_product_reactions(html)
+    page = _insert_product_reactions(page)
     page = _insert_product_css(page)
     page = _backfill_hub_cards(page)
     page = _update_hub_css(page)

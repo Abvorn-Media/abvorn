@@ -1266,6 +1266,7 @@ def review_card(item, category, b, featured=False):
         updated_html = f'<span class="review-card__updated">{label}</span>'
 
     cls = " niche-card--featured" if featured else ""
+    slug = html_mod.escape(str(item["slug"]), quote=True)
     return f'''<div class="niche-card review-card{cls}" style="--cat:{color}">
     <div class="review-card__media">
         <a href="{href}" tabindex="-1" aria-hidden="true" class="review-card__media-link"><div class="niche-card__image-wrapper">{card_img}</div></a>
@@ -1277,7 +1278,7 @@ def review_card(item, category, b, featured=False):
         <h2><a href="{href}">{title}</a></h2>
         {snippet_html}
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="{item["slug"]}" data-reaction-key="{item["slug"]}">
+            <div class="review-card__reactions" data-review="{slug}" data-reaction-key="{slug}">
                 <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
                 <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
