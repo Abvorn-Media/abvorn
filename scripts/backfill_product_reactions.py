@@ -6,9 +6,11 @@ JavaScript already produced by the page builders. Dry-run is the default.
 import argparse
 import html as html_mod
 import re
+import sys
 from pathlib import Path
 
-from src.deployment import REACTIONS_JS, write_checked
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.deployment import REACTIONS_JS, REACTIONS_JS_BODY, write_checked
 from src.warm_editorial import WARM_PRODUCT_GRID_CSS, reaction_key
 
 OLD_SCRIPT_MARKERS = (
@@ -137,13 +139,22 @@ def _update_hub_css(page):
 
 def _replace_old_scripts(page):
     for marker in OLD_SCRIPT_MARKERS:
-        pattern = re.compile(
+        # Standalone script block: replace it wholesale with the shared script.
+        standalone = re.compile(
             r"<script>\s*\(function\(\)\{\s*//\s*"
             + re.escape(marker)
             + r".*?</script>",
             re.S,
         )
-        page = pattern.sub(lambda _match: REACTIONS_JS, page)
+        page = standalone.sub(lambda _match: REACTIONS_JS, page)
+        # Hub/category pages append the old IIFE to a larger script block.
+        # Replace just the IIFE with the shared body, preserving the other JS.
+        embedded = re.compile(
+            r"(?ms)^[ \t]*\(function\(\)\{[ \t]*\r?\n[ \t]*//\s*"
+            + re.escape(marker)
+            + r".*?^[ \t]*\}\)\(\);"
+        )
+        page = embedded.sub(lambda _match: REACTIONS_JS_BODY, page)
     return page
 
 

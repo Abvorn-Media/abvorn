@@ -106,6 +106,33 @@ def test_hub_page_backfill_makes_review_counters_clickable():
     assert "// Read-only aggregate like/love counters on review cards." not in updated
 
 
+def test_backfill_replaces_old_script_embedded_in_larger_script():
+    page = """<html><body>
+<div class="review-card__reactions" data-review="best-webcam">
+    <span class="reaction-btn is-counter" data-type="like"><span class="reaction-count">0</span></span>
+    <span class="reaction-btn is-counter" data-type="love"><span class="reaction-count">0</span></span>
+</div>
+<script>
+const APPS_SCRIPT_URL = "";
+const CATEGORY_SLUG = "webcams";
+(function() {
+    console.log('category page setup');
+})();
+(function(){
+// Read-only aggregate like/love counters on review cards.
+var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+if (!boxes.length || !APPS_SCRIPT_URL) return;
+})();
+</script>
+</body></html>"""
+    updated = backfill.backfill_page(page)
+    assert "// Read-only aggregate like/love counters on review cards." not in updated
+    assert "console.log('category page setup');" in updated
+    assert updated.count(REACTIONS_JS_BODY) == 1
+    assert "<script><script>" not in updated
+    assert backfill.backfill_page(updated) == updated
+
+
 def test_backfill_is_idempotent():
     for page in (ARTICLE_PAGE, NO_PRODUCT_PAGE, HUB_PAGE):
         assert backfill.backfill_page(backfill.backfill_page(page)) == backfill.backfill_page(page)
