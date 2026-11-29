@@ -1277,9 +1277,9 @@ def review_card(item, category, b, featured=False):
         <h2><a href="{href}">{title}</a></h2>
         {snippet_html}
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="{item["slug"]}">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="{item["slug"]}" data-reaction-key="{item["slug"]}">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="{href}" class="read-link">Read review →</a>
         </div>
@@ -1843,7 +1843,7 @@ def build_category_page(niche_slug, niche_name, posts, all_slugs, affiliate_tag=
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -2432,7 +2432,7 @@ def build_category_listing_page(category_name, category_slug, items, all_slugs, 
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -2818,7 +2818,7 @@ def _hub_page(b, meta_title, meta_desc, canonical_path, hero_html, index_nav, se
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -4655,7 +4655,7 @@ HOMEPAGE_TEMPLATE = '''<!DOCTYPE html>
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
