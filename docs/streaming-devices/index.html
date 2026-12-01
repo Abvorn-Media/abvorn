@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -390,9 +390,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-sticks-2026-roku-hd-roku-plus-fire-tv-4k.html">Best Streaming Sticks 2026: Roku HD, Roku Plus, Fire TV 4K – Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, more than 70% of households rely on a streaming stick to power their TV. With so many choices, the decision can feel overwhelming. This guide cuts through the noise, builds trust, and shows you exactly which device matches your screen, budget, and viewing habits.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-sticks-2026-roku-hd-roku-plus-fire-tv-4k.html" class="read-link">Read review →</a>
         </div>
@@ -408,9 +408,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-11-12.html">Best Streaming Devices 2026</a></h2>
         <p class="review-card__snippet">In 2026, the living room landscape is more fragmented than ever, with countless streaming devices promising the ultimate viewing experience. From budget-friendly sticks to premium 4K+ players, the sheer variety can leave even tech-savvy shoppers overwhelmed.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-11-12.html" class="read-link">Read review →</a>
         </div>
@@ -426,9 +426,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-buying-guide-2026-11-06.html">Best Streaming Devices 2026 Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, streaming is more seamless than ever, with 4K, HDR, voice control, and AI‑powered search becoming standard. Yet the market is flooded with options, making it tough to know which streaming device will truly fit your home and budget. The problem?</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-buying-guide-2026-11-06.html" class="read-link">Read review →</a>
         </div>
@@ -444,9 +444,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-11-02.html">Best Streaming Devices 2026</a></h2>
         <p class="review-card__snippet">In 2026, the Streaming Devices market is buzzing with new models promising 4K, HDR, voice control, AI‑powered search, and budget‑friendly options that can make any home theater setup look impressive.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-11-02.html" class="read-link">Read review →</a>
         </div>
@@ -462,9 +462,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-roku-stick-plus-and-fire-tv-stick-4k-select-compared-2026-10-29.html">Best Streaming Devices 2026: Roku Stick HD, Roku Stick Plus, and Fire TV Stick 4K Select Compared</a></h2>
         <p class="review-card__snippet">In 2026, the streaming landscape is more crowded than ever, with dozens of devices promising 4K, HDR, and voice control—but not all deliver the same experience.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-roku-stick-plus-and-fire-tv-stick-4k-select-compared-2026-10-29.html" class="read-link">Read review →</a>
         </div>
@@ -480,9 +480,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-roku-streaming-devices-compared-stick-hd-stick-plus-and-ultra-review-2026-2026-08-13.html">Best Roku Streaming Devices Compared: Stick HD, Stick Plus, and Ultra Review 2026</a></h2>
         <p class="review-card__snippet">Choosing the best Roku streaming device in 2026 can feel overwhelming. With so many options on the market—from the compact Roku Streaming Stick HD to the feature-rich Roku Ultra—how do you know which one is truly the best Roku streaming device for your home?</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-roku-streaming-devices-compared-stick-hd-stick-plus-and-ultra-review-2026-2026-08-13.html" class="read-link">Read review →</a>
         </div>
@@ -498,9 +498,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-08-28.html">Best Streaming Devices 2026</a></h2>
         <p class="review-card__snippet">The streaming device market in 2026 offers more options than ever, but choosing the right one can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-2026-08-28.html" class="read-link">Read review →</a>
         </div>
@@ -516,9 +516,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-and-ultra-compared-2026-08-25.html">Best streaming-devices 2026: Roku Stick HD, Stick Plus, and Ultra Compared</a></h2>
         <p class="review-card__snippet">Roku alone now sells three stick-style players that look nearly identical on paper: the entry-level Streaming Stick HD, the mid-range Stick Plus with HDR10+, and the flagship Ultra with Dolby Vision, Wi‑Fi 6, and a rechargeable backlit remote.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-and-ultra-compared-2026-08-25.html" class="read-link">Read review →</a>
         </div>
@@ -534,9 +534,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-ultra-compared-2026-08-22.html">Best Streaming Devices 2026: Roku Stick HD, Stick Plus, Ultra Compared</a></h2>
         <p class="review-card__snippet">In 2026, navigating the endless sea of content is only half the battle; choosing the right hardware to deliver it is the real challenge.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-ultra-compared-2026-08-22.html" class="read-link">Read review →</a>
         </div>
@@ -552,9 +552,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-sticks-and-ultra-compared-2026-08-18.html">Best Streaming Devices 2026: Roku Streaming Sticks and Ultra Compared</a></h2>
         <p class="review-card__snippet">In 2026, the streaming aisle is packed with options, yet most devices force you to compromise on picture quality, remote ergonomics, or long-term value. With so many choices, it’s easy to overspend on features you’ll never use or settle for less than your TV can handle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-sticks-and-ultra-compared-2026-08-18.html" class="read-link">Read review →</a>
         </div>
@@ -633,30 +633,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

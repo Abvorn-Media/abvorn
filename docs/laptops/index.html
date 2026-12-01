@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -390,9 +390,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/2026-buying-guide-best-15-6-laptops-for-business-and.html">2026 Buying Guide: Best 15.6&quot; Laptops for Business and Students</a></h2>
         <p class="review-card__snippet">In a world where every dollar counts and AI‑driven productivity is the norm, you need a laptop that feels like a trusted teammate—not a guesswork purchase.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/2026-buying-guide-best-15-6-laptops-for-business-and.html" class="read-link">Read review →</a>
         </div>
@@ -408,9 +408,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-2026-11-11.html">Best Laptops 2026: A Comprehensive Buying Guide</a></h2>
         <p class="review-card__snippet">If you’re shopping for the best Laptops 2026 has to offer, the hardest part isn’t finding a screen or a keyboard—it’s deciding which laptop is actually worth it.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-2026-11-11.html" class="read-link">Read review →</a>
         </div>
@@ -426,9 +426,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-picks-for-every-budget-and-use-case-2026-11-06.html">Best Laptops 2026: Top Picks for Every Budget and Use Case</a></h2>
         <p class="review-card__snippet">Choosing a laptop in 2026 shouldn’t feel like decoding a confusing spec sheet. Whether you need everyday browsing, office work, or stronger performance for creative or business tasks, the best laptops 2026 can help you find the right fit for your budget and needs.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-top-picks-for-every-budget-and-use-case-2026-11-06.html" class="read-link">Read review →</a>
         </div>
@@ -444,9 +444,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-picks-for-every-need-2026-11-01.html">Best Laptops 2026: Top Picks for Every Need</a></h2>
         <p class="review-card__snippet">Shopping for the best laptops 2026 means navigating more AI-powered models, thinner designs, and wider price gaps than ever before.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-top-picks-for-every-need-2026-11-01.html" class="read-link">Read review →</a>
         </div>
@@ -462,9 +462,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-comprehensive-buying-guide-product-comparison-2026-10-28.html">Best Laptops 2026: Comprehensive Buying Guide &amp; Product Comparison</a></h2>
         <p class="review-card__snippet">In 2026 the laptop market is more crowded than ever, with every major brand promising AI‑powered performance, stunning displays, and ultra‑light designs.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-comprehensive-buying-guide-product-comparison-2026-10-28.html" class="read-link">Read review →</a>
         </div>
@@ -480,9 +480,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-15-6-laptops-2026-lenovo-vs-hp-vs-jumper-compared-2026-08-31.html">Best 15.6&quot; Laptops 2026: Lenovo vs HP vs jumper Compared</a></h2>
         <p class="review-card__snippet">Whether you need a machine for work, school, or everyday tasks, the sheer number of options makes it tough to separate genuine value from marketing hype. The real problem? Each brand targets a different buyer.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-15-6-laptops-2026-lenovo-vs-hp-vs-jumper-compared-2026-08-31.html" class="read-link">Read review →</a>
         </div>
@@ -498,9 +498,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-and-review-comparison-2026-08-22.html">Best Laptops 2026: A Comprehensive Buying Guide and Review Comparison</a></h2>
         <p class="review-card__snippet">In 2026, laptops have never been more powerful, stylish, or plentiful. From AI‑ready business machines to high‑refresh‑rate gaming rigs, the market offers endless choices—but also endless confusion.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-and-review-comparison-2026-08-22.html" class="read-link">Read review →</a>
         </div>
@@ -516,9 +516,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-3-picks-for-work-school-everyday-use-2026-09-02.html">Best Laptops 2026: Top 3 Picks for Work, School &amp; Everyday Use</a></h2>
         <p class="review-card__snippet">Finding the right laptop in 2026 doesn&#x27;t have to be overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-top-3-picks-for-work-school-everyday-use-2026-09-02.html" class="read-link">Read review →</a>
         </div>
@@ -534,9 +534,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-business-and-everyday-options-2026-08-20.html">Best Laptops 2026: Top Business and Everyday Options</a></h2>
         <p class="review-card__snippet">Whether you need a reliable workhorse for small‑business operations, a lightweight machine for students and on‑the‑go professionals, or a high‑performance gaming laptop for the occasional power user, we’ve analyzed top contenders like the HP 15.6” FHD Laptop, the expandable…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-top-business-and-everyday-options-2026-08-20.html" class="read-link">Read review →</a>
         </div>
@@ -552,9 +552,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-picks-for-business-home-and-budget-2026-08-17.html">Best Laptops 2026: Top Picks for Business, Home, and Budget</a></h2>
         <p class="review-card__snippet">Whether you need a HP 15.6&quot; FHD for daily office tasks or a powerhouse for creative work, we&#x27;ve researched, ranked, and priced every category.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/laptops/best-laptops-2026-top-picks-for-business-home-and-budget-2026-08-17.html" class="read-link">Read review →</a>
         </div>
@@ -633,30 +633,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

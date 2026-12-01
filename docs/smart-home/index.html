@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -390,9 +390,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/2026-smarthome-buying-guide-echo-shows-govee-lamp-more.html">2026 Smart‑Home Buying Guide: Echo Shows, Govee Lamp &amp; More</a></h2>
         <p class="review-card__snippet">Based on our research, yes for most people. Amazon Echo Show 5 (newest model) scored 6.6/10 on our rubric, which weighs reliability, ease of use, features in proportion to what real buyers care about. Amazon Echo Show 5 (newest model) excels in Reliability but falls short on Features.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/2026-smarthome-buying-guide-echo-shows-govee-lamp-more.html" class="read-link">Read review →</a>
         </div>
@@ -408,9 +408,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-2026-the-ultimate-buying-guide-2026-11-28.html">Best Smart Home 2026: The Ultimate Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026 the smart home market is bursting with choices—from voice‑controlled displays to Wi‑Fi plugs—making it harder than ever to find the perfect fit for your lifestyle and budget.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-2026-the-ultimate-buying-guide-2026-11-28.html" class="read-link">Read review →</a>
         </div>
@@ -426,9 +426,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-2026-top-devices-features-and-buying-tips-2026-11-09.html">Best Smart Home 2026: Top Devices, Features, and Buying Tips</a></h2>
         <p class="review-card__snippet">In 2026, every corner of your home is buzzing with smart‑home technology—from AI‑powered cameras to LED lighting—and yet picking the right gadget can feel like wading through a sea of options.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-2026-top-devices-features-and-buying-tips-2026-11-09.html" class="read-link">Read review →</a>
         </div>
@@ -444,9 +444,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/smart-home-2026-the-ultimate-buying-guide-for-govee-and-levoit-smart-home-products-2026-11-04.html">Smart Home 2026: The Ultimate Buying Guide for Govee and LEVOIT Smart Home Products</a></h2>
         <p class="review-card__snippet">In 2026, the smart home market is booming, but navigating the sheer volume of options can feel overwhelming. Are you struggling to decide between a budget-friendly Govee smart light bulb and a premium LEVOIT air purifier?</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/smart-home-2026-the-ultimate-buying-guide-for-govee-and-levoit-smart-home-products-2026-11-04.html" class="read-link">Read review →</a>
         </div>
@@ -462,9 +462,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-2026-expert-buying-guide-2026-10-31.html">Best Smart Home 2026: Expert Buying Guide</a></h2>
         <p class="review-card__snippet">Building a cohesive smart home in 2026 feels like navigating a maze of competing ecosystems, endless device categories, and marketing hype that rarely matches real‑world performance.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-2026-expert-buying-guide-2026-10-31.html" class="read-link">Read review →</a>
         </div>
@@ -480,9 +480,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/first-time-buyer-guide-echo-show-5-review-best-deal.html">First-Time Buyer Guide: Echo Show 5 Review &amp; Best Deal</a></h2>
         <p class="review-card__snippet">Amazon Echo Show 5 (newest model), Smart display, Designed for Alexa+, 2x the bass and clearer sound, Charcoal Reducing CO2 Amazon Echo Show 5 (newest model), Smart display, Designed for Alexa+, 2x the bass and clearer sound, Glacier White Reducing CO2 Amazon Echo Show 5 (newest…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/first-time-buyer-guide-echo-show-5-review-best-deal.html" class="read-link">Read review →</a>
         </div>
@@ -498,9 +498,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-2026-2026-08-30.html">Best smart-home 2026</a></h2>
         <p class="review-card__snippet">Your home should work for you—not the other way around. But let&#x27;s face it: juggling multiple apps, incompatible devices, and confusing specs makes building a truly smart home feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-2026-2026-08-30.html" class="read-link">Read review →</a>
         </div>
@@ -516,9 +516,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-devices-2024-amazon-echo-show-15-vs-echo-show-5-vs-sujeet-night-light-compared-2026-08-09.html">Best Smart Home Devices 2026: Amazon Echo Show 15 vs Echo Show 5 vs Sujeet Night Light Compared</a></h2>
         <p class="review-card__snippet">If you’re hunting for the best smart home devices 2026 has to offer, the sheer variety can feel overwhelming—from towering kitchen hubs to tiny night‑light plugs, each promises to simplify life in its own way.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-devices-2024-amazon-echo-show-15-vs-echo-show-5-vs-sujeet-night-light-compared-2026-08-09.html" class="read-link">Read review →</a>
         </div>
@@ -534,9 +534,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-devices-2026-amazon-echo-show-sujeet-night-light-compared-2026-09-03.html">Best smart-home devices 2026: Amazon Echo Show &amp; Sujeet Night Light compared</a></h2>
         <p class="review-card__snippet">In 2026, the smart‑home market is bursting with gadgets that promise to simplify daily life, yet the sheer variety of the best smart home devices can leave shoppers feeling overwhelmed.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-devices-2026-amazon-echo-show-sujeet-night-light-compared-2026-09-03.html" class="read-link">Read review →</a>
         </div>
@@ -552,9 +552,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/smart-home/best-smart-home-devices-2026-echo-show-15-echo-show-5-and-sujeet-night-light-review-2026-08-19.html">Best Smart Home Devices 2026: Echo Show 15, Echo Show 5, and Sujeet Night Light Review</a></h2>
         <p class="review-card__snippet">In 2026, turning your house into a truly connected home feels both exciting and overwhelming—so many gadgets promise convenience, but picking the right ones can be a hassle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/smart-home/best-smart-home-devices-2026-echo-show-15-echo-show-5-and-sujeet-night-light-review-2026-08-19.html" class="read-link">Read review →</a>
         </div>
@@ -633,30 +633,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -390,9 +390,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-top-picks-for-every-budget-2026-11-12.html">Best Wireless Earbuds 2026: Top Picks for Every Budget</a></h2>
         <p class="review-card__snippet">Shopping for the best wireless earbuds 2026 feels harder than it should. Every brand promises crystal-clear calls, all-day battery, and noise cancellation that actually works—but most listings look the same. The real problem is sorting through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-top-picks-for-every-budget-2026-11-12.html" class="read-link">Read review →</a>
         </div>
@@ -408,9 +408,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-11-08.html">Best Wireless Earbuds 2026</a></h2>
         <p class="review-card__snippet">Shopping for wireless earbuds in 2026 feels harder than ever. Between budget options under $20 and premium models pushing $250, it’s tough to tell where actual value ends and marketing begins.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-11-08.html" class="read-link">Read review →</a>
         </div>
@@ -426,9 +426,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-11-02.html">Best Wireless Earbuds 2026</a></h2>
         <p class="review-card__snippet">In 2026, the wireless earbuds market has exploded, leaving shoppers overwhelmed by a sea of options—from budget-friendly models to premium noise-canceling powerhouses.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-11-02.html" class="read-link">Read review →</a>
         </div>
@@ -444,9 +444,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-10-29.html">Best Wireless Earbuds 2026</a></h2>
         <p class="review-card__snippet">If you’re hunting for the best Wireless Earbuds of 2026, you already know the trap: every brand claims to be the best, but noise cancellation, fit, battery life, and Bluetooth performance blur together.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-10-29.html" class="read-link">Read review →</a>
         </div>
@@ -462,9 +462,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2024-a-comprehensive-buying-guide-2026-08-13.html">Best Wireless Earbuds 2026: A Comprehensive Buying Guide</a></h2>
         <p class="review-card__snippet">Finding the perfect wireless earbuds can feel overwhelming—so many specs, prices, and features compete for your attention, and without a clear comparison you risk wasting money on a product that doesn’t fit your lifestyle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2024-a-comprehensive-buying-guide-2026-08-13.html" class="read-link">Read review →</a>
         </div>
@@ -480,9 +480,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-09-03.html">Best Wireless Earbuds</a></h2>
         <p class="review-card__snippet">In 2026, wireless earbuds have become the go‑to companion for everything from daily commutes to immersive gaming sessions, making the hunt for the best wireless-earbuds more crucial than ever.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-09-03.html" class="read-link">Read review →</a>
         </div>
@@ -498,9 +498,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-complete-buying-guide-reviews-2026-08-18.html">Best Wireless Earbuds 2026: Complete Buying Guide &amp; Reviews</a></h2>
         <p class="review-card__snippet">In 2026, the quest for the perfect pair of wireless earbuds 2026 feels endless—new models drop every month, each promising louder bass, smarter noise cancellation, and longer battery life.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-complete-buying-guide-reviews-2026-08-18.html" class="read-link">Read review →</a>
         </div>
@@ -516,9 +516,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-expert-comparison-buying-guide-2026-08-25.html">Best Wireless Earbuds 2026: Expert Comparison &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, the wireless earbud market is more crowded than ever, with new models promising longer battery life, smarter noise cancellation, and seamless integration across devices.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-expert-comparison-buying-guide-2026-08-25.html" class="read-link">Read review →</a>
         </div>
@@ -534,9 +534,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-haoyuyan-vs-apple-airpods-pro-3-compared-2026-09-01.html">Best Wireless Earbuds 2026: HAOYUYAN vs Apple AirPods Pro 3 Compared</a></h2>
         <p class="review-card__snippet">Welcome to our comprehensive comparison of the best wireless earbuds 2026 has to offer. Whether you&#x27;re commuting, working out, or just unwinding with your favorite playlist, the right pair of earbuds can transform your audio experience.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-haoyuyan-vs-apple-airpods-pro-3-compared-2026-09-01.html" class="read-link">Read review →</a>
         </div>
@@ -552,9 +552,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-haoyuyan-vs-apple-airpods-pro-3-review-2026-08-20.html">Best Wireless Earbuds 2026: HAOYUYAN vs Apple AirPods Pro 3 Review</a></h2>
         <p class="review-card__snippet">When it comes to picking the best wireless earbuds 2026, the market is flooded with options that promise premium sound, cutting-edge features, and unbeatable value.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="/reviews/wireless-earbuds/best-wireless-earbuds-2026-haoyuyan-vs-apple-airpods-pro-3-review-2026-08-20.html" class="read-link">Read review →</a>
         </div>
@@ -633,30 +633,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

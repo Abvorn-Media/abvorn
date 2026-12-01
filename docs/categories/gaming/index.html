@@ -295,7 +295,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -373,9 +373,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html">Best Gaming Mice 2026: Logitech G PRO X2, G305 &amp; G502 Review</a></h2>
         <p class="review-card__snippet">The problem isn&#x27;t a lack of options; it&#x27;s knowing which trade‑offs actually matter for your grip style, budget, and whether you prefer a wired workhorse or a cable‑free setup.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html" class="read-link">Read review →</a>
         </div>
@@ -391,9 +391,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html">Best Mechanical Keyboards 2026 Buying Guide</a></h2>
         <p class="review-card__snippet">Looking for a keyboard that feels crisp, lasts years, and boosts productivity? In this guide we’ll walk you through the top mechanical keyboards of 2026, so you can pick the perfect match with confidence. Long hours at a computer can wear down your hands.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html" class="read-link">Read review →</a>
         </div>
@@ -409,9 +409,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-top-picks-tips.html">Best Mechanical Keyboards Buying Guide 2026 – Top Picks &amp; Tips</a></h2>
         <p class="review-card__snippet">Choosing the right mechanical keyboard can boost your typing speed, cut fatigue, and give gamers a decisive edge. Reader, you deserve a tool that feels natural, lasts long, and fits your budget.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-top-picks-tips.html" class="read-link">Read review →</a>
         </div>
@@ -427,9 +427,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-and-productivity-2026-11-12.html">Best Mechanical Keyboards 2026: Top Picks for Gaming and Productivity</a></h2>
         <p class="review-card__snippet">In 2026, the demand for precision, speed, and tactile satisfaction has pushed standard keyboards to the sidelines, making room for the best mechanical keyboards to take center stage.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-and-productivity-2026-11-12.html" class="read-link">Read review →</a>
         </div>
@@ -445,9 +445,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html">Best Gaming Mice 2026: Logitech G PRO X2, G305 &amp; G502 Review</a></h2>
         <p class="review-card__snippet">The problem isn&#x27;t a lack of options; it&#x27;s knowing which trade‑offs actually matter for your grip style, budget, and whether you prefer a wired workhorse or a cable‑free setup.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html" class="read-link">Read review →</a>
         </div>
@@ -463,9 +463,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-gamer-2026-11-10.html">Best Gaming Mice 2026 – Top Picks for Every Gamer</a></h2>
         <p class="review-card__snippet">The world of gaming mice has exploded in 2026—new sensors, Bluetooth connectivity, and sleek designs are flooding the market, making every gamer wonder which tool truly delivers peak performance without breaking the bank.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-gamer-2026-11-10.html" class="read-link">Read review →</a>
         </div>
@@ -481,9 +481,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-2026-11-05.html">Best Gaming Mice 2026</a></h2>
         <p class="review-card__snippet">In 2026, the gaming mouse market is louder than ever, with flagship models like the Logitech G PRO X3 SUPERSTRIKE, the wireless G PRO X2, and budget‑friendly options such as the G305 LIGHTSPEED and G502 HERO vying for your attention.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-2026-11-05.html" class="read-link">Read review →</a>
         </div>
@@ -499,9 +499,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-s-top-contenders-compared-2026-10-31.html">Best Gaming Mice 2026: Logitech&#x27;s Top Contenders Compared</a></h2>
         <p class="review-card__snippet">Finding the perfect edge in competitive gaming often starts with the right tool, but navigating the market for the best gaming mice 2026 can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-s-top-contenders-compared-2026-10-31.html" class="read-link">Read review →</a>
         </div>
@@ -517,9 +517,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-14.html">Best Gaming Mice</a></h2>
         <p class="review-card__snippet">Finding the best gaming-mice can feel like searching for a needle in a haystack—especially when you’re juggling performance, comfort, and price.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-14.html" class="read-link">Read review →</a>
         </div>
@@ -535,9 +535,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-24.html">Best Gaming Mice</a></h2>
         <p class="review-card__snippet">Welcome to the ultimate buying guide for the best gaming-mice in 2026, where performance meets precision. In today&#x27;s fast-paced gaming environments, having a reliable mouse is no longer optional—it is essential for staying ahead of the competition.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-24.html" class="read-link">Read review →</a>
         </div>
@@ -553,9 +553,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-30.html">Best Gaming Mice</a></h2>
         <p class="review-card__snippet">Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12, Lightspeed 1ms Wireless, Up to 250h on 1xaa, 6 Programmable Buttons, 99g with Battery Logitech G502 Hero Wired Gaming Mouse - Black | High performance, 25,600 DPI, RGB, adjustable weights, 11 programmable…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-08-30.html" class="read-link">Read review →</a>
         </div>
@@ -571,9 +571,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g305-g502-hero-and-razer-basilisk-v3-compared-2026-08-19.html">Best gaming-mice 2026: Logitech G305, G502 Hero, and Razer Basilisk V3 Compared</a></h2>
         <p class="review-card__snippet">Choosing the right peripheral is crucial for peak performance, and finding the **best gaming mice 2026** requires navigating a balance of price, sensor technology, and ergonomic design.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g305-g502-hero-and-razer-basilisk-v3-compared-2026-08-19.html" class="read-link">Read review →</a>
         </div>
@@ -589,9 +589,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-vs-razer-compared-2026-08-17.html">Best Gaming Mice 2026: Logitech vs. Razer Compared</a></h2>
         <p class="review-card__snippet">Finding the perfect gaming mouse in 2026 means juggling wireless freedom, precision, and price—whether you’re on a budget or chasing pro‑level performance. With Logitech and Razer dominating the market, the choice can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-vs-razer-compared-2026-08-17.html" class="read-link">Read review →</a>
         </div>
@@ -607,9 +607,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-and-buying-guide-2026-09-01.html">Best Gaming Mice 2026: Top Picks and Buying Guide</a></h2>
         <p class="review-card__snippet">Finding the best gaming mice in 2026 is no small feat—with specs ranging from basic to bleeding-edge, choosing the right one can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-and-buying-guide-2026-09-01.html" class="read-link">Read review →</a>
         </div>
@@ -625,9 +625,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-gamer-2026-08-27.html">Best Gaming Mice 2026: Top Picks for Every Gamer</a></h2>
         <p class="review-card__snippet">In 2026, the quest for the best gaming mice 2026 has reached a fever pitch, with a dizzying array of wireless, wired, ergonomic, and ultra‑light options battling for your attention and wallet.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-gamer-2026-08-27.html" class="read-link">Read review →</a>
         </div>
@@ -643,9 +643,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-player-2026-08-22.html">Best Gaming Mice 2026: Top Picks for Every Player</a></h2>
         <p class="review-card__snippet">In 2026, the gaming mouse market is more crowded than ever, with dozens of high-performance options flooding the shelves—from budget-friendly workhorses to premium esports machines.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-top-picks-for-every-player-2026-08-22.html" class="read-link">Read review →</a>
         </div>
@@ -661,9 +661,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-of-2024-logitech-g305-vs-g502-hero-vs-razer-basilisk-v3-compared-2026-08-12.html">Best Gaming Mice of 2026: Logitech G305 vs G502 Hero vs Razer Basilisk V3 Compared</a></h2>
         <p class="review-card__snippet">Gaming performance hinges on precision, speed, and comfort—and the right best gaming mouse can turn a good session into a winning one. With new releases and older classics vying for your attention, finding the perfect fit can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-of-2024-logitech-g305-vs-g502-hero-vs-razer-basilisk-v3-compared-2026-08-12.html" class="read-link">Read review →</a>
         </div>
@@ -679,9 +679,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/the-ultimate-gaming-mouse-buying-guide-top-picks-and-expert-reviews-2026-07-27.html">The Ultimate Gaming Mouse Buying Guide: Top Picks and Expert Reviews</a></h2>
         <p class="review-card__snippet">Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12, Lightspeed 1ms Wireless, Up to 250h on 1xaa, 6 Programmable Buttons, 99g with Battery Logitech G502 Hero Wired Gaming Mouse - Black | High performance, 25,600 DPI, RGB, adjustable weights, 11 programmable…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/the-ultimate-gaming-mouse-buying-guide-top-picks-and-expert-reviews-2026-07-27.html" class="read-link">Read review →</a>
         </div>
@@ -697,9 +697,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/top-3-gaming-mice-of-2026-logitech-g305-g502-hero-and-razer-basilisk-v3-a-complete-comparison-guide-2026-08-09.html">Top 3 Gaming Mice of 2026: Logitech G305, G502 Hero, and Razer Basilisk V3 – A Complete Comparison Guide</a></h2>
         <p class="review-card__snippet">When it comes to choosing a gaming mouse, the sheer number of options on the market can be overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/top-3-gaming-mice-of-2026-logitech-g305-g502-hero-and-razer-basilisk-v3-a-complete-comparison-guide-2026-08-09.html" class="read-link">Read review →</a>
         </div>
@@ -715,9 +715,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/ultimate-gaming-mice-buying-guide-compare-performance-features-value-2026-08-07.html">Ultimate Gaming Mice Buying Guide: Compare Performance, Features &amp; Value</a></h2>
         <p class="review-card__snippet">Choosing the right gaming mouse can feel overwhelming with countless options promising the best performance, customization, and value—especially when every model boasts cutting‑edge sensors, ultra‑lightweight builds, or wireless freedom.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/gaming-mice/ultimate-gaming-mice-buying-guide-compare-performance-features-value-2026-08-07.html" class="read-link">Read review →</a>
         </div>
@@ -733,9 +733,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html">Best Mechanical Keyboards 2026 Buying Guide</a></h2>
         <p class="review-card__snippet">Looking for a keyboard that feels crisp, lasts years, and boosts productivity? In this guide we’ll walk you through the top mechanical keyboards of 2026, so you can pick the perfect match with confidence. Long hours at a computer can wear down your hands.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html" class="read-link">Read review →</a>
         </div>
@@ -751,9 +751,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-top-picks-tips.html">Best Mechanical Keyboards Buying Guide 2026 – Top Picks &amp; Tips</a></h2>
         <p class="review-card__snippet">Choosing the right mechanical keyboard can boost your typing speed, cut fatigue, and give gamers a decisive edge. Reader, you deserve a tool that feels natural, lasts long, and fits your budget.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-top-picks-tips.html" class="read-link">Read review →</a>
         </div>
@@ -769,9 +769,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-and-productivity-2026-11-12.html">Best Mechanical Keyboards 2026: Top Picks for Gaming and Productivity</a></h2>
         <p class="review-card__snippet">In 2026, the demand for precision, speed, and tactile satisfaction has pushed standard keyboards to the sidelines, making room for the best mechanical keyboards to take center stage.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-and-productivity-2026-11-12.html" class="read-link">Read review →</a>
         </div>
@@ -787,9 +787,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-07.html">Best Mechanical Keyboards 2026</a></h2>
         <p class="review-card__snippet">That abundance makes picking the right one surprisingly difficult.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-07.html" class="read-link">Read review →</a>
         </div>
@@ -805,9 +805,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-02.html">Best Mechanical Keyboards 2026</a></h2>
         <p class="review-card__snippet">Choosing the right mechanical keyboard in 2026 is harder than it looks. Between wireless connectivity, hot-swappable switches, and competing layout sizes, the market is flooded with options that all claim to be the best for gaming, typing, or office work.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-02.html" class="read-link">Read review →</a>
         </div>
@@ -823,9 +823,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-typing-and-wireless-2026-10-29.html">Best Mechanical Keyboards 2026: Top Picks for Gaming, Typing, and Wireless</a></h2>
         <p class="review-card__snippet">Mechanical keyboards have become the backbone of every serious gaming rig, home office, and creative workstation in 2026, with new switch designs, low‑latency wireless protocols, and hot‑swappable platforms hitting the market every quarter. ranging from budget‑friendly wired…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-typing-and-wireless-2026-10-29.html" class="read-link">Read review →</a>
         </div>
@@ -841,9 +841,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-15.html">Best Mechanical Keyboards</a></h2>
         <p class="review-card__snippet">The search for the best mechanical-keyboards can feel overwhelming, especially with so many options promising performance, durability, and customization.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-15.html" class="read-link">Read review →</a>
         </div>
@@ -859,9 +859,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-23.html">Best Mechanical Keyboards</a></h2>
         <p class="review-card__snippet">If your keyboard feels mushy, noisy, or unreliable after long sessions, you’re not alone—most standard boards trade precision for cost, leaving both gamers and heavy typists frustrated.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-23.html" class="read-link">Read review →</a>
         </div>
@@ -877,9 +877,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-29.html">Best Mechanical Keyboards</a></h2>
         <p class="review-card__snippet">The modern workspace and gaming setup has never been more demanding. In 2026, mechanical keyboards remain the gold standard for typists, programmers, and gamers who refuse to compromise on feel, durability, and customization.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-29.html" class="read-link">Read review →</a>
         </div>
@@ -895,9 +895,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-a-detailed-comparison-guide-2026-08-25.html">Best Mechanical Keyboards 2026: A Detailed Comparison Guide</a></h2>
         <p class="review-card__snippet">Redragon Mechanical Gaming Keyboard Wired, 11 Programmable Backlit Modes, Hot-Swappable Red Switch, Anti-Ghosting, Double-Shot PBT Keycaps, Light Up Keyboard for PC Mac Redragon K668 108-Key Hot-Swap Wired RGB Gaming Keyboard, Extra 4 Hotkeys | Dedicated Shortcut Keys for Mute…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-a-detailed-comparison-guide-2026-08-25.html" class="read-link">Read review →</a>
         </div>
@@ -913,9 +913,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-compare-review-and-buy-the-right-one-2026-08-18.html">Best Mechanical Keyboards 2026: Compare, Review, and Buy the Right One</a></h2>
         <p class="review-card__snippet">In 2026, the best mechanical keyboards deliver everything from buttery tactile feedback to ultra‑quiet typing, but the sheer number of options can be overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-compare-review-and-buy-the-right-one-2026-08-18.html" class="read-link">Read review →</a>
         </div>
@@ -931,9 +931,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-redragon-aula-and-top-picks-2026-09-02.html">Best Mechanical Keyboards 2026: Redragon, AULA, and Top Picks</a></h2>
         <p class="review-card__snippet">Mechanical keyboards have become the default choice for gamers, programmers, and anyone who types for hours. In 2026 the market is flooded with budget‑friendly hot‑swap models, premium wireless options, and everything in between.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-redragon-aula-and-top-picks-2026-09-02.html" class="read-link">Read review →</a>
         </div>
@@ -949,9 +949,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-redragon-vs-aula-compared-2026-08-20.html">Best Mechanical Keyboards 2026: Redragon vs AULA Compared</a></h2>
         <p class="review-card__snippet">When it comes to finding the best mechanical keyboards 2026, the market is flooded with options that promise precision, durability, and style. Whether you’re a hardcore gamer, a typing enthusiast, or a minimalist professional, choosing the right keyboard can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-redragon-vs-aula-compared-2026-08-20.html" class="read-link">Read review →</a>
         </div>
@@ -967,9 +967,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-of-2024-redragon-vs-aula-compared-2026-08-10.html">Best Mechanical Keyboards of 2026: Redragon vs AULA Compared</a></h2>
         <p class="review-card__snippet">When searching for the best mechanical keyboards in 2026, the choice often boils down to balancing performance, features, and budget. Redragon and AULA have emerged as top contenders, offering a range of options from budget-friendly wired models to premium wireless designs.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-of-2024-redragon-vs-aula-compared-2026-08-10.html" class="read-link">Read review →</a>
         </div>
@@ -985,9 +985,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/mechanical-gaming-keyboard-showdown-redragon-vs-aula-which-one-wins-2026-08-08.html">Mechanical Gaming Keyboard Showdown: Redragon vs AULA - Which One Wins?</a></h2>
         <p class="review-card__snippet">Choosing the best mechanical gaming keyboard 2026 can feel like navigating a minefield of technical specs, switch types, and price points.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/mechanical-gaming-keyboard-showdown-redragon-vs-aula-which-one-wins-2026-08-08.html" class="read-link">Read review →</a>
         </div>
@@ -1003,9 +1003,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-buying-guide-to-mechanical-keyboards-expert-tips-and-recommendations-2026-07-27.html">The Ultimate Buying Guide to Mechanical Keyboards: Expert Tips and Recommendations</a></h2>
         <p class="review-card__snippet">For those who spend a significant amount of time typing away on their computers, the quality of their keyboard can greatly impact their productivity and overall experience.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-buying-guide-to-mechanical-keyboards-expert-tips-and-recommendations-2026-07-27.html" class="read-link">Read review →</a>
         </div>
@@ -1021,9 +1021,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-mechanical-keyboard-buying-guide-redragon-k668-vs-k552-vs-aula-f75-pro-reviewed-2026-08-13.html">The Ultimate Mechanical Keyboard Buying Guide: Redragon K668 vs K552 vs AULA F75 Pro Reviewed</a></h2>
         <p class="review-card__snippet">The modern gamer and productivity enthusiast faces a daunting choice: which mechanical keyboard delivers the perfect blend of tactile feedback, durability, and connectivity?</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-mechanical-keyboard-buying-guide-redragon-k668-vs-k552-vs-aula-f75-pro-reviewed-2026-08-13.html" class="read-link">Read review →</a>
         </div>
@@ -1102,30 +1102,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

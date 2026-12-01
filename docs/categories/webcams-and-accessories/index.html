@@ -295,7 +295,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -373,9 +373,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html">2026 Webcam Buying Guide: Resolution, Price &amp; Performance</a></h2>
         <p class="review-card__snippet">Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black | 1080p with auto-light correction, built-in mic, privacy shutter, USB-A, compatible with Teams, Google Meet, Zoom and more ECOLOGO 1080P HD Webcam with Microphone, Privacy Cover, Wide-Angle Lens, Plug &amp; Play USB Webcam for Laptop, Desktop…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html" class="read-link">Read review →</a>
         </div>
@@ -391,9 +391,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-11-15.html">Best Webcams</a></h2>
         <p class="review-card__snippet">We compare specs, prices, and real owner feedback to find the products worth your money.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-11-15.html" class="read-link">Read review →</a>
         </div>
@@ -409,9 +409,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-2026-11-08.html">Best Webcams 2026</a></h2>
         <p class="review-card__snippet">The 2026 remote work landscape demands reliable video quality, yet choosing the right webcam is harder than ever.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-2026-11-08.html" class="read-link">Read review →</a>
         </div>
@@ -427,9 +427,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-11-03.html">Best Webcams 2026 – Top Picks for Streaming, Meetings, and More</a></h2>
         <p class="review-card__snippet">In 2026, high-quality video is non-negotiable for streaming, remote work, and virtual connections, but the sheer variety of webcams on the market can make choosing the right one a challenge.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-11-03.html" class="read-link">Read review →</a>
         </div>
@@ -445,9 +445,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html">2026 Webcam Buying Guide: Resolution, Price &amp; Performance</a></h2>
         <p class="review-card__snippet">Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black | 1080p with auto-light correction, built-in mic, privacy shutter, USB-A, compatible with Teams, Google Meet, Zoom and more ECOLOGO 1080P HD Webcam with Microphone, Privacy Cover, Wide-Angle Lens, Plug &amp;…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html" class="read-link">Read review →</a>
         </div>
@@ -463,9 +463,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-11-15.html">Best Webcams</a></h2>
         <p class="review-card__snippet">We compare specs, prices, and real owner feedback to find the products worth your money.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-11-15.html" class="read-link">Read review →</a>
         </div>
@@ -481,9 +481,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-2026-11-08.html">Best Webcams 2026</a></h2>
         <p class="review-card__snippet">The 2026 remote work landscape demands reliable video quality, yet choosing the right webcam is harder than ever.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-2026-11-08.html" class="read-link">Read review →</a>
         </div>
@@ -499,9 +499,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-11-03.html">Best Webcams 2026 – Top Picks for Streaming, Meetings, and More</a></h2>
         <p class="review-card__snippet">In 2026, high-quality video is non-negotiable for streaming, remote work, and virtual connections, but the sheer variety of webcams on the market can make choosing the right one a challenge.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-11-03.html" class="read-link">Read review →</a>
         </div>
@@ -517,9 +517,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-1080p-picks-for-streaming-meetings-2026-10-30.html">Best Webcams 2026: Top 1080p Picks for Streaming &amp; Meetings</a></h2>
         <p class="review-card__snippet">In 2026, crystal‑clear video isn’t a luxury—it’s a requirement for every streamer, remote worker, and virtual meeting participant. With countless options flooding the market, finding a webcam that delivers true 1080p performance without breaking the bank can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-1080p-picks-for-streaming-meetings-2026-10-30.html" class="read-link">Read review →</a>
         </div>
@@ -535,9 +535,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-the-ultimate-buying-guide-for-streaming-and-video-calls-2026-08-19.html">Best Webcams 2026: The Ultimate Buying Guide for Streaming and Video Calls</a></h2>
         <p class="review-card__snippet">Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black ECOLOGO Logitech Brio 101 Full HD 1080p Webcam for Meetings,Streaming,Desktop,Laptop,PC - Built-in Mic,Shutter,Works with Zoom,Microsoft Teams,Nintendo Switch 2’s New GameChat Mode,USB-A,-Black,(Pack of 4)…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-the-ultimate-buying-guide-for-streaming-and-video-calls-2026-08-19.html" class="read-link">Read review →</a>
         </div>
@@ -553,9 +553,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2024-how-to-choose-the-perfect-webcam-for-streaming-meetings-video-calls-2026-07-31.html">Best Webcams 2026: How to Choose the Perfect Webcam for Streaming, Meetings &amp; Video Calls</a></h2>
         <p class="review-card__snippet">Whether you&#x27;re jumping into a live stream, hopping on a video meeting, or catching up with friends over a call, the quality of your webcam can make or break the experience. A crisp image and clear audio keep your audience engaged and your message professional.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2024-how-to-choose-the-perfect-webcam-for-streaming-meetings-video-calls-2026-07-31.html" class="read-link">Read review →</a>
         </div>
@@ -571,9 +571,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-07-30.html">Best Webcams</a></h2>
         <p class="review-card__snippet">In today&#x27;s world, high-quality webcams are essential for professional meetings, online learning, and content creation. Whether you&#x27;re a remote worker, student, or streamer, the right webcam can significantly impact your online presence.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-07-30.html" class="read-link">Read review →</a>
         </div>
@@ -589,9 +589,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-08-30.html">Best Webcams</a></h2>
         <p class="review-card__snippet">In 2026, a reliable webcam isn&#x27;t a luxury—it&#x27;s a necessity. Whether you&#x27;re joining a critical work meeting, streaming your latest content, or staying connected with loved ones, poor video quality, dim lighting, and choppy audio can derail your experience. The problem?</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-08-30.html" class="read-link">Read review →</a>
         </div>
@@ -607,9 +607,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-complete-buying-guide-for-streaming-and-video-calls-2026-09-01.html">Best Webcams 2026: Complete Buying Guide for Streaming and Video Calls</a></h2>
         <p class="review-card__snippet">Whether you&#x27;re hopping on a morning Zoom call, streaming to thousands on Twitch, or recording a tutorial for YouTube, the webcam built into your laptop simply isn&#x27;t cutting it anymore in 2026.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-complete-buying-guide-for-streaming-and-video-calls-2026-09-01.html" class="read-link">Read review →</a>
         </div>
@@ -625,9 +625,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-3-picks-for-streaming-meetings-video-calls-2026-09-03.html">Best Webcams 2026: Top 3 Picks for Streaming, Meetings &amp; Video Calls</a></h2>
         <p class="review-card__snippet">Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black | 1080p with auto-light correction, built-in mic, privacy shutter, USB-A, compatible with Teams, Google Meet, Zoom and more ECOLOGO 1080P HD Webcam with Microphone, Privacy Cover, Wide-Angle Lens, Plug &amp;…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-3-picks-for-streaming-meetings-video-calls-2026-09-03.html" class="read-link">Read review →</a>
         </div>
@@ -643,9 +643,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-everyday-use-2026-08-23.html">Best Webcams 2026: Top Picks for Streaming, Meetings, and Everyday Use</a></h2>
         <p class="review-card__snippet">In 2026, a crystal‑clear webcam isn’t just a luxury—it’s essential for seamless streaming, professional meetings, and everyday video chats. Whether you’re broadcasting on Twitch, joining a Zoom call, or catching up with friends, the right camera can make all the difference.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-everyday-use-2026-08-23.html" class="read-link">Read review →</a>
         </div>
@@ -661,9 +661,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-08-21.html">Best Webcams 2026: Top Picks for Streaming, Meetings, and More</a></h2>
         <p class="review-card__snippet">In 2026, crystal‑clear video isn’t a luxury—it’s the baseline for everything from high‑stakes business meetings to lively Twitch streams. If your current webcam leaves you looking grainy, washed out, or muffled, you’re instantly at a disadvantage.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-08-21.html" class="read-link">Read review →</a>
         </div>
@@ -679,9 +679,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-08-26.html">Best Webcams 2026: Top Picks for Streaming, Meetings, and More</a></h2>
         <p class="review-card__snippet">In 2026, video calls, live streams, and remote collaborations dominate our daily lives, making the best webcams 2026 essential for clear communication and professional presentation.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-for-streaming-meetings-and-more-2026-08-26.html" class="read-link">Read review →</a>
         </div>
@@ -697,9 +697,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-for-2024-how-to-choose-the-perfect-camera-for-meetings-and-streaming-2026-08-11.html">Best Webcams for 2026: How to Choose the Perfect Camera for Meetings and Streaming</a></h2>
         <p class="review-card__snippet">In today’s remote work and streaming-driven world, a reliable webcam is essential for clear video calls and engaging content creation. However, with countless options flooding the market, finding the best webcams for video calls can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-for-2024-how-to-choose-the-perfect-camera-for-meetings-and-streaming-2026-08-11.html" class="read-link">Read review →</a>
         </div>
@@ -715,9 +715,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/best-webcams-for-video-calling-a-complete-buyer-s-guide-to-finding-your-perfect-match-2026-08-16.html">Best Webcams for Video Calling: A Complete Buyer&#x27;s Guide to Finding Your Perfect Match</a></h2>
         <p class="review-card__snippet">In today’s remote-first world, video calling has become a daily necessity for work, school, and staying connected. Yet, choosing the right webcam can feel overwhelming with endless options promising high quality at varying prices.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/best-webcams-for-video-calling-a-complete-buyer-s-guide-to-finding-your-perfect-match-2026-08-16.html" class="read-link">Read review →</a>
         </div>
@@ -733,9 +733,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/compare-top-webcams-logitech-brio-1080p-c270-720p-and-more-for-streaming-meetings-2026-07-31.html">Compare Top Webcams: Logitech Brio 1080p, C270 720p, and More for Streaming &amp; Meetings</a></h2>
         <p class="review-card__snippet">Before diving into the comparisons, here are the key factors that matter most when shopping for webcams: Here&#x27;s a quick side-by-side snapshot of the five webcams we&#x27;re reviewing: Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black | 1080p with auto-light…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/compare-top-webcams-logitech-brio-1080p-c270-720p-and-more-for-streaming-meetings-2026-07-31.html" class="read-link">Read review →</a>
         </div>
@@ -751,9 +751,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/the-ultimate-2024-guide-to-the-best-webcams-for-streaming-video-calls-2026-07-31.html">The Ultimate 2026 Guide to the Best Webcams for Streaming &amp; Video Calls</a></h2>
         <p class="review-card__snippet">Whether you&#x27;re a content creator looking to elevate your live streams, a remote professional juggling daily video calls, or a casual user who just wants to look presentable on Zoom — choosing the right webcam can make or break your experience.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/the-ultimate-2024-guide-to-the-best-webcams-for-streaming-video-calls-2026-07-31.html" class="read-link">Read review →</a>
         </div>
@@ -769,9 +769,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/the-ultimate-buying-guide-to-finding-the-best-webcam-for-your-needs-2026-07-27.html">The Ultimate Buying Guide to Finding the Best Webcam for Your Needs</a></h2>
         <p class="review-card__snippet">With the rise of remote work and online communication, having a good webcam is no longer a luxury, but a necessity. Whether you&#x27;re a student, a professional, or a streamer, a high-quality webcam can make all the difference in how you present yourself to the world.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/the-ultimate-buying-guide-to-finding-the-best-webcam-for-your-needs-2026-07-27.html" class="read-link">Read review →</a>
         </div>
@@ -787,9 +787,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-compare-brio-101-c270-1080p-models-for-streaming-meetings-2026-08-14.html">The Ultimate Webcam Buying Guide: Compare Brio 101, C270 &amp; 1080P Models for Streaming &amp; Meetings</a></h2>
         <p class="review-card__snippet">In today&#x27;s hybrid work world, your webcam isn&#x27;t just a peripheral—it&#x27;s your digital handshake, your virtual office presence, and often the first impression you make.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-compare-brio-101-c270-1080p-models-for-streaming-meetings-2026-08-14.html" class="read-link">Read review →</a>
         </div>
@@ -805,9 +805,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-compare-choose-and-purchase-the-best-1080p-and-720p-cameras-2026-07-31.html">The Ultimate Webcam Buying Guide: Compare, Choose, and Purchase the Best 1080p and 720p Cameras</a></h2>
         <p class="review-card__snippet">Choosing the right webcam can feel overwhelming—especially with the flood of 720p and 1080p options on the market.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-compare-choose-and-purchase-the-best-1080p-and-720p-cameras-2026-07-31.html" class="read-link">Read review →</a>
         </div>
@@ -823,9 +823,9 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-find-the-perfect-camera-for-streaming-meetings-calls-2026-08-09.html">The Ultimate Webcam Buying Guide: Find the Perfect Camera for Streaming, Meetings &amp; Calls</a></h2>
         <p class="review-card__snippet">Whether you&#x27;re hosting a professional Zoom meeting, streaming your gaming setup, or simply recording a family vacation on YouTube, the right webcam makes a massive difference.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="https://abvorn.com/reviews/webcams/the-ultimate-webcam-buying-guide-find-the-perfect-camera-for-streaming-meetings-calls-2026-08-09.html" class="read-link">Read review →</a>
         </div>
@@ -904,30 +904,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>
