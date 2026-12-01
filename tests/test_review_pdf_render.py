@@ -19,6 +19,23 @@ def test_render_rps_escapes_prices():
     assert "<A>" not in html
 
 
+def test_refine_strips_product_card_reaction_controls():
+    """Like/love buttons are web-only chrome and must never print in the PDF."""
+    html = (
+        '<html><body><article><div class="warm-product-card">'
+        '<p class="warm-product-card__summary">Sharp video.</p>'
+        '<div class="warm-product-card__reactions" data-reaction-key="asin:B000000001">'
+        '<button type="button" class="reaction-btn" data-type="like">'
+        '<span class="reaction-count">0</span></button>'
+        '</div></div><div class="reactions-bar"></div></article></body></html>'
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    art = _refine(soup, soup.select_one("article"))
+    assert not art.select(".warm-product-card__reactions")
+    assert not art.select(".reaction-btn")
+    assert art.select_one(".warm-product-card__summary") is not None
+
+
 def test_refine_does_not_duplicate_a_visible_product_summary():
     """Print used to re-add the blurb that web cards stopped rendering; once
     the paragraph is restored it must not be emitted twice in the PDF.

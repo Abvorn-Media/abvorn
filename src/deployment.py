@@ -1266,6 +1266,7 @@ def review_card(item, category, b, featured=False):
         updated_html = f'<span class="review-card__updated">{label}</span>'
 
     cls = " niche-card--featured" if featured else ""
+    slug = html_mod.escape(str(item["slug"]), quote=True)
     return f'''<div class="niche-card review-card{cls}" style="--cat:{color}">
     <div class="review-card__media">
         <a href="{href}" tabindex="-1" aria-hidden="true" class="review-card__media-link"><div class="niche-card__image-wrapper">{card_img}</div></a>
@@ -1277,9 +1278,9 @@ def review_card(item, category, b, featured=False):
         <h2><a href="{href}">{title}</a></h2>
         {snippet_html}
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="{item["slug"]}">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
+            <div class="review-card__reactions" data-review="{slug}" data-reaction-key="{slug}">
+                <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+                <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
             </div>
             <a href="{href}" class="read-link">Read review →</a>
         </div>
@@ -1843,7 +1844,7 @@ def build_category_page(niche_slug, niche_name, posts, all_slugs, affiliate_tag=
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -2432,7 +2433,7 @@ def build_category_listing_page(category_name, category_slug, items, all_slugs, 
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -2818,7 +2819,7 @@ def _hub_page(b, meta_title, meta_desc, canonical_path, hero_html, index_nav, se
         .review-card__footer .read-link:hover {{ color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }}
         .review-card__reactions {{ display:flex; gap:6px; }}
         .review-card__reactions .reaction-btn {{ display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }}
-        .review-card__reactions .reaction-btn.is-counter {{ cursor:default; }}
+        .review-card__reactions .reaction-btn {{ cursor:pointer; }}
         .review-card__reactions .reaction-icon {{ font-size:0.9rem; line-height:1; }}
         .review-card__reactions .reaction-count {{ font-weight:700; min-width:14px; text-align:center; }}
         .review-card__updated {{ display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }}
@@ -3020,96 +3021,88 @@ window.postComment=function(){var t=document.getElementById('comment-text');if(!
 </script>"""
 
 REACTIONS_JS_BODY = """(function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
-})();"""
-REACTIONS_JS = "<script>\n" + REACTIONS_JS_BODY + "\n</script>"
-
-ARTICLE_REACTIONS_JS = """<script>
-(function(){
-// Interactive like/love on the review page. Records to the aggregate endpoint
-// and shows the current total. The visitor's own vote is remembered locally.
-var bar = document.querySelector('.reactions-bar[data-review]');
-if (!bar) return;
-var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var slug = bar.getAttribute('data-review');
-var btns = [].slice.call(bar.querySelectorAll('.reaction-btn'));
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
-var RKEY = 'abvorn_reactions_' + slug;
-var mine = {};
-try { mine = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch(e) {}
-function paint(){
-  btns.forEach(function(btn){
-    var type = btn.getAttribute('data-type');
-    btn.classList.toggle('active', type === 'like' && !!mine.like);
-    btn.classList.toggle('loved', type === 'love' && !!mine.love);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 }
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'reactions', slugs:[slug]})})
+    body:JSON.stringify({action:'reactions', slugs:keys})})
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if (!data || !data.success) return;
-      (data.reactions||[]).forEach(function(row){
-        if (row.slug !== slug) return;
-        var like = bar.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = bar.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
         if (like) like.textContent = (row.like||0);
         if (love) love.textContent = (row.love||0);
       });
     })
     .catch(function(){});
 }
-btns.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if (!URLS) return;
-    var type = btn.getAttribute('data-type');
-    var on = !(mine[type]||false);
-    btn.disabled = true;
-    fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'reaction', slug:slug, type:type, visitor:vid})})
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        btn.disabled = false;
-        if (!data || !data.success) return;
-        mine[type] = on;
-        localStorage.setItem(RKEY, JSON.stringify(mine));
-        paint();
-        refresh();
-      })
-      .catch(function(){ btn.disabled = false; });
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
   });
 });
-paint();
+paintVotes();
 setTimeout(refresh, 300);
-})();
-</script>"""
+})();"""
+REACTIONS_JS = "<script>\n" + REACTIONS_JS_BODY + "\n</script>"
+ARTICLE_REACTIONS_JS = REACTIONS_JS
 
 RPS_JS = """<script>
 (function(){
@@ -4663,7 +4656,7 @@ HOMEPAGE_TEMPLATE = '''<!DOCTYPE html>
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
