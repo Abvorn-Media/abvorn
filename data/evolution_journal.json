@@ -755,7 +755,16 @@
       "narrative": "Drive score 0.350 — action 'optimize_conversion': Optimization requested",
       "graph_nodes": 0,
       "graph_edges": 0
+    },
+    {
+      "timestamp": "2026-11-30T18:12:04.473355",
+      "generation": 1,
+      "drive_score": 0.0,
+      "action": "insight",
+      "narrative": "Search Console insight — Top performing content: https://abvorn.com/; Highest CTR: 0.00% for https://abvorn.com/",
+      "graph_nodes": 3425,
+      "graph_edges": 5435
     }
   ],
-  "last_update": "2026-11-28T06:56:19.122123"
+  "last_update": "2026-11-30T18:12:04.473355"
 }
