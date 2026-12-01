@@ -45,11 +45,15 @@ def test_no_duplicate_ga_loader():
 
 
 def test_no_fabricated_testing_or_sales_claims():
-    from abvorn.core.copyguard import _fabricated_claim_issues
+    from abvorn.core.copyguard import _fabricated_claim_issues, html_to_text
     offenders = {}
     for page in _docs_pages():
         html = page.read_text(encoding="utf-8", errors="replace")
+        # write_checked() gates on the rendered plain text, not raw HTML. A
+        # claim split across tags can pass a raw-only scan and still block any
+        # later surgical write of that page.
         issues = _fabricated_claim_issues(html)
+        issues += _fabricated_claim_issues(html_to_text(html)[:20_000])
         if issues:
             offenders[page.name] = len(issues)
     assert not offenders, f"fabricated claims in published pages: {offenders}"

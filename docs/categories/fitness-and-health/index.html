@@ -295,7 +295,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -373,10 +373,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html">2026 Fitness Tracker Buying Guide – Best Picks Under $100</a></h2>
         <p class="review-card__snippet">Choosing a fitness tracker in 2026 shouldn&#x27;t feel like solving a complex equation. With so many options, it’s easy to get lost in specs and end up with a device that doesn’t fit your life. We cut through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -391,10 +391,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-google-fitbit-air-vs-fitness-tracker-with-24-7-heart-rate-2026-11-13.html">Best Fitness Trackers 2026: Google Fitbit Air vs. Fitness Tracker with 24/7 Heart Rate</a></h2>
         <p class="review-card__snippet">Want the best fitness trackers 2026? You’re probably overwhelmed by wearables promising better steps, heart-rate insights, sleep tracking, and more. The problem? A great fitness tracker in 2026 shouldn’t feel like a puzzle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-google-fitbit-air-vs-fitness-tracker-with-24-7-heart-rate-2026-11-13.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -409,10 +409,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-for-every-need-2026-11-08.html">Best Fitness Trackers 2026: Top Picks for Every Need</a></h2>
         <p class="review-card__snippet">Are you tired of choosing between a basic step counter and an expensive smartwatch that barely keeps up with your workouts? In 2026, the fitness tracker market is more crowded than ever, leaving you to wonder which device actually delivers on its promises.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-for-every-need-2026-11-08.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -427,10 +427,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-review-buying-guide-2026-11-03.html">Best Fitness Trackers 2026 Review &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, the fitness tracker market has exploded with options ranging from sleek, screen‑less bands to feature‑rich smartwatches, making it harder than ever for shoppers to find a device that truly fits their lifestyle and budget.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-review-buying-guide-2026-11-03.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -445,10 +445,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html">2026 Fitness Tracker Buying Guide – Best Picks Under $100</a></h2>
         <p class="review-card__snippet">Choosing a fitness tracker in 2026 shouldn&#x27;t feel like solving a complex equation. With so many options, it’s easy to get lost in specs and end up with a device that doesn’t fit your life. We cut through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -463,10 +463,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-google-fitbit-air-vs-fitness-tracker-with-24-7-heart-rate-2026-11-13.html">Best Fitness Trackers 2026: Google Fitbit Air vs. Fitness Tracker with 24/7 Heart Rate</a></h2>
         <p class="review-card__snippet">Want the best fitness trackers 2026? You’re probably overwhelmed by wearables promising better steps, heart-rate insights, sleep tracking, and more. The problem? A great fitness tracker in 2026 shouldn’t feel like a puzzle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-google-fitbit-air-vs-fitness-tracker-with-24-7-heart-rate-2026-11-13.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -481,10 +481,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-for-every-need-2026-11-08.html">Best Fitness Trackers 2026: Top Picks for Every Need</a></h2>
         <p class="review-card__snippet">Are you tired of choosing between a basic step counter and an expensive smartwatch that barely keeps up with your workouts? In 2026, the fitness tracker market is more crowded than ever, leaving you to wonder which device actually delivers on its promises.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-for-every-need-2026-11-08.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -499,10 +499,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-review-buying-guide-2026-11-03.html">Best Fitness Trackers 2026 Review &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, the fitness tracker market has exploded with options ranging from sleek, screen‑less bands to feature‑rich smartwatches, making it harder than ever for shoppers to find a device that truly fits their lifestyle and budget.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-review-buying-guide-2026-11-03.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -517,10 +517,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-10-30.html">Best Fitness Trackers 2026</a></h2>
         <p class="review-card__snippet">In 2026, the world of Fitness Trackers has exploded with options—from sleek, screenless designs to advanced GPS smartwatches—making it harder than ever for shoppers to cut through the noise and find a device that truly fits their lifestyle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-10-30.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -535,10 +535,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html">Best fitness-trackers 2026</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have become essential tools for monitoring health, optimizing workouts, and tracking daily activity—all while blending seamlessly into everyday life.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -553,10 +553,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html">Best Fitness Trackers 2026: Compare Features &amp; Find Your Ideal Health Tracker</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have evolved into indispensable tools for health enthusiasts, offering advanced metrics like blood pressure monitoring, sleep analysis, and real-time activity tracking.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -571,10 +571,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html">Best Fitness Trackers 2026: Expert Reviews &amp; Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, choosing the right fitness tracker feels overwhelming—dozens of models promise heart‑rate monitoring, blood‑pressure checks, sleep analysis, and sleek screens, but few deliver the accuracy and features that match your lifestyle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -589,10 +589,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html">Best Fitness Trackers 2026: Top 3 Picks Compared for Heart Rate, Sleep &amp; Health Tracking</a></h2>
         <p class="review-card__snippet">In 2026, staying on top of your health means having a tracker that delivers accurate heart‑rate monitoring, deep sleep analysis, and comprehensive health insights—all in one sleek device.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-3-picks-compared-for-heart-rate-sleep-health-tracking-2026-09-01.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -607,10 +607,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-reviewed-compared-2026-08-21.html">Best Fitness Trackers 2026: Top Picks Reviewed &amp; Compared</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers have evolved into indispensable tools for health enthusiasts, offering precision metrics like heart rate, blood pressure, and sleep quality. Yet, with endless options flooding the market, choosing the *best fitness trackers 2026* can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-reviewed-compared-2026-08-21.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -625,10 +625,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-your-complete-buying-guide-2026-08-26.html">Best Fitness Trackers 2026: Your Complete Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, the market for fitness trackers 2026 is saturated with devices that promise everything from medical-grade heart rate monitoring to basic step counting, yet few actually deliver a seamless experience tailored to individual needs.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-your-complete-buying-guide-2026-08-26.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -643,10 +643,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-of-2024-a-comprehensive-buying-guide-to-help-you-reach-your-goals-2026-08-13.html">Best Fitness Trackers of 2026: A Comprehensive Buying Guide to Help You Reach Your Goals</a></h2>
         <p class="review-card__snippet">In a world where health and wellness are more important than ever, tracking your fitness journey has become essential. Whether you&#x27;re aiming to shed pounds, build endurance, or simply stay accountable, the right fitness tracker can make all the difference.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-of-2024-a-comprehensive-buying-guide-to-help-you-reach-your-goals-2026-08-13.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -661,10 +661,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/the-ultimate-buying-guide-to-fitness-trackers-find-the-best-one-for-your-needs-2026-07-27.html">The Ultimate Buying Guide to Fitness Trackers: Find the Best One for Your Needs</a></h2>
         <p class="review-card__snippet">Are you tired of feeling unsure about which fitness tracker is right for you? With so many options on the market, it can be overwhelming to navigate the world of fitness trackers. From basic step tracking to advanced health monitoring, the choices seem endless.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/the-ultimate-buying-guide-to-fitness-trackers-find-the-best-one-for-your-needs-2026-07-27.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -679,10 +679,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/the-ultimate-fitness-tracker-buying-guide-expert-reviews-2024-s-best-picks-2026-08-08.html">The Ultimate Fitness Tracker Buying Guide: Expert Reviews &amp; 2026&#x27;s Best Picks</a></h2>
         <p class="review-card__snippet">When it comes to staying motivated on your fitness journey, the right tracker can make all the difference. But with so many options flooding the market—from budget-friendly devices to premium smartwatches—choosing the best fitness trackers 2026 has become a daunting task.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/the-ultimate-fitness-tracker-buying-guide-expert-reviews-2024-s-best-picks-2026-08-08.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -697,10 +697,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/top-fitness-trackers-2026-compare-review-and-choose-your-perfect-health-companion-2026-08-18.html">Top Fitness Trackers 2026: Compare, Review, and Choose Your Perfect Health Companion</a></h2>
         <p class="review-card__snippet">In 2026, fitness trackers 2026 have become essential tools for monitoring health, fitness, and daily activity. With countless options flooding the market, choosing the right one can feel overwhelming.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/top-fitness-trackers-2026-compare-review-and-choose-your-perfect-health-companion-2026-08-18.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -715,10 +715,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/ultimate-fitness-tracker-comparison-heart-rate-sleep-and-more-2026-08-16.html">Ultimate Fitness Tracker Comparison: Heart Rate, Sleep, and More</a></h2>
         <p class="review-card__snippet">Looking for a fitness tracker that actually delivers on heart‑rate monitoring, sleep analysis, and all the extra health metrics you crave? The market is flooded with options, making it tough to cut through the hype and find a device that truly fits your lifestyle.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/ultimate-fitness-tracker-comparison-heart-rate-sleep-and-more-2026-08-16.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -796,30 +796,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

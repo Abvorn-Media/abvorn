@@ -295,7 +295,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -373,10 +373,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/4k-monitors/">Best 4K Monitors 2026: Top Picks for Gaming, Productivity, and Creative Work</a></h2>
         <p class="review-card__snippet">In 2026, the best 4K monitors are no longer just for video editors or hardcore gamers—they’re becoming the default upgrade for anyone tired of cramped screens and fuzzy text.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/4k-monitors/" class="read-link">Read review →</a>
         </div>
     </div>
@@ -391,10 +391,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html">Best Gaming Mice 2026: Logitech G PRO X2, G305 &amp; G502 Review</a></h2>
         <p class="review-card__snippet">The problem isn&#x27;t a lack of options; it&#x27;s knowing which trade‑offs actually matter for your grip style, budget, and whether you prefer a wired workhorse or a cable‑free setup.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="gaming-mice">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="gaming-mice" data-reaction-key="gaming-mice">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/gaming-mice/best-gaming-mice-2026-logitech-g-pro-x2-g305-g502-review-2026-11-30.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -409,10 +409,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html">Best Mechanical Keyboards 2026 Buying Guide</a></h2>
         <p class="review-card__snippet">Looking for a keyboard that feels crisp, lasts years, and boosts productivity? In this guide we’ll walk you through the top mechanical keyboards of 2026, so you can pick the perfect match with confidence. Long hours at a computer can wear down your hands.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="mechanical-keyboards">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="mechanical-keyboards" data-reaction-key="mechanical-keyboards">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -427,10 +427,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2026-beats-jbl-airpods-guide.html">Best Wireless Headphones 2026: Beats, JBL &amp; AirPods Guide</a></h2>
         <p class="review-card__snippet">In November 2026, the market is flooded with new releases, each claiming to be the best. It’s easy to suffer from decision paralysis when every brand boasts spatial audio, noise cancellation, or premium bass. That’s why we’ve cut through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-headphones">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="wireless-headphones" data-reaction-key="wireless-headphones">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2026-beats-jbl-airpods-guide.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -445,10 +445,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html">2026 Fitness Tracker Buying Guide – Best Picks Under $100</a></h2>
         <p class="review-card__snippet">Choosing a fitness tracker in 2026 shouldn&#x27;t feel like solving a complex equation. With so many options, it’s easy to get lost in specs and end up with a device that doesn’t fit your life. We cut through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="fitness-trackers">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="fitness-trackers" data-reaction-key="fitness-trackers">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -463,10 +463,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/laptops/2026-buying-guide-best-15-6-laptops-for-business-and.html">2026 Buying Guide: Best 15.6&quot; Laptops for Business and Students</a></h2>
         <p class="review-card__snippet">In a world where every dollar counts and AI‑driven productivity is the norm, you need a laptop that feels like a trusted teammate—not a guesswork purchase.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/laptops/2026-buying-guide-best-15-6-laptops-for-business-and.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -481,10 +481,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/robot-vacuums/best-robot-vacuum-mop-buying-guide-2026-reviews-specs-deals.html">Best Robot Vacuum &amp; Mop Buying Guide 2026 – Reviews, Specs &amp; Deals</a></h2>
         <p class="review-card__snippet">Our view: Great mid-range value that punches above its weight. We score every product on quality, features, ease of use.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="robot-vacuums">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="robot-vacuums" data-reaction-key="robot-vacuums">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/robot-vacuums/best-robot-vacuum-mop-buying-guide-2026-reviews-specs-deals.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -499,10 +499,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/smart-home/2026-smarthome-buying-guide-echo-shows-govee-lamp-more.html">2026 Smart‑Home Buying Guide: Echo Shows, Govee Lamp &amp; More</a></h2>
         <p class="review-card__snippet">Based on our research, yes for most people. Amazon Echo Show 5 (newest model) scored 6.6/10 on our rubric, which weighs reliability, ease of use, features in proportion to what real buyers care about.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="smart-home">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="smart-home" data-reaction-key="smart-home">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/smart-home/2026-smarthome-buying-guide-echo-shows-govee-lamp-more.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -517,10 +517,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/streaming-devices/best-streaming-sticks-2026-roku-hd-roku-plus-fire-tv-4k.html">Best Streaming Sticks 2026: Roku HD, Roku Plus, Fire TV 4K – Buying Guide</a></h2>
         <p class="review-card__snippet">In 2026, more than 70% of households rely on a streaming stick to power their TV. With so many choices, the decision can feel overwhelming. This guide cuts through the noise, builds trust, and shows you exactly which device matches your screen, budget, and viewing habits.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="streaming-devices">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="streaming-devices" data-reaction-key="streaming-devices">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/streaming-devices/best-streaming-sticks-2026-roku-hd-roku-plus-fire-tv-4k.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -535,10 +535,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/tv/roku-32-inch-select-series-smart-tv-2026-1080p-full-hd-tv.html">Buy Your First Roku 32‑Inch Smart TV: No Regrets Guide</a></h2>
         <p class="review-card__snippet">Buying a TV for the first time feels like stepping into a maze. You want the right screen without the trap of wasted money. This guide gives you straight facts and a safe path to the 32‑inch Roku 2026 full‑HD.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/tv/roku-32-inch-select-series-smart-tv-2026-1080p-full-hd-tv.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -553,10 +553,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html">2026 Webcam Buying Guide: Resolution, Price &amp; Performance</a></h2>
         <p class="review-card__snippet">Logitech Brio 101 Full HD 1080p Webcam for Streaming and Meetings - Black | 1080p with auto-light correction, built-in mic, privacy shutter, USB-A, compatible with Teams, Google Meet, Zoom and more ECOLOGO 1080P HD Webcam with Microphone, Privacy Cover, Wide-Angle Lens, Plug &amp;…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="webcams">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="webcams" data-reaction-key="webcams">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/webcams/2026-webcam-buying-guide-resolution-price-performance.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -571,10 +571,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2026-top-picks-for-every-budget-2026-11-12.html">Best Wireless Earbuds 2026: Top Picks for Every Budget</a></h2>
         <p class="review-card__snippet">Shopping for the best wireless earbuds 2026 feels harder than it should. Every brand promises crystal-clear calls, all-day battery, and noise cancellation that actually works—but most listings look the same. The real problem is sorting through the noise.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="wireless-earbuds">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="wireless-earbuds" data-reaction-key="wireless-earbuds">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2026-top-picks-for-every-budget-2026-11-12.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -652,30 +652,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>

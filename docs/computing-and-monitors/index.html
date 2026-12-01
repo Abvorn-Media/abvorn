@@ -293,7 +293,7 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         .review-card__footer .read-link:hover { color: var(--cat, var(--clr-accent-text)); color: color-mix(in srgb, var(--cat, var(--clr-accent-text)) 55%, #1a1200); }
         .review-card__reactions { display:flex; gap:6px; }
         .review-card__reactions .reaction-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border:1px solid var(--clr-light-gray); border-radius:999px; background:#fff; color:var(--clr-mid-gray); font-size:0.78rem; font-weight:600; font-family:var(--font-body); }
-        .review-card__reactions .reaction-btn.is-counter { cursor:default; }
+        .review-card__reactions .reaction-btn { cursor:pointer; }
         .review-card__reactions .reaction-icon { font-size:0.9rem; line-height:1; }
         .review-card__reactions .reaction-count { font-weight:700; min-width:14px; text-align:center; }
         .review-card__updated { display:block; font-size:0.72rem; color:#999; margin-bottom: var(--space-xs); }
@@ -389,10 +389,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-4k-smart-tv-buying-guide-top-picks-under-400.html">2026 4K Smart TV Buying Guide: Top Picks Under $400</a></h2>
         <p class="review-card__snippet">Feeling overwhelmed by the endless options? You’re not alone. With new screen sizes, cutting‑edge backlighting tech, and price points that swing from budget‑friendly to premium…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-4k-smart-tv-buying-guide-top-picks-under-400.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -407,10 +407,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-buying-guide-best-4k-smart-tvs-for-every-budget.html">2026 Buying Guide: Best 4K Smart TVs for Every Budget</a></h2>
         <p class="review-card__snippet">Choosing the right 4K Smart TV can feel overwhelming, but this guide breaks down the latest models, key features, and real‑world value so you can confidently pick the perfect…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-buying-guide-best-4k-smart-tvs-for-every-budget.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -425,10 +425,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-50-75-and-miniled-picks-for-every.html">2026 TV Buying Guide: 50&quot;, 75&quot;, and Mini‑LED Picks for Every Budget</a></h2>
         <p class="review-card__snippet">Picking a television isn’t just about the number on the box—it’s about how the screen feels in your living room, how well it reproduces the movies you love, and how much you’ll…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-50-75-and-miniled-picks-for-every.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -443,10 +443,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-compared.html">2026 TV Buying Guide: Best 4K Smart TVs Compared</a></h2>
         <p class="review-card__snippet">In 2026, choosing the right TV means balancing crystal‑clear 4K, a snappy smart platform, and price. Whether you need a compact Fire TV for a bedroom or a spacious Mini‑LED…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-compared.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -461,10 +461,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2024-dell-s2725qs-s2725qc-and-lg-27up650k-w-compared-2026-08-07.html">Best 4K Monitors 2026: Dell S2725QS, S2725QC, and LG 27UP650K-W Compared</a></h2>
         <p class="review-card__snippet">As 4K monitors become increasingly popular for both work and entertainment, choosing the right one can be overwhelming. This article compares three top contenders: the Dell…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2024-dell-s2725qs-s2725qc-and-lg-27up650k-w-compared-2026-08-07.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -479,10 +479,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2026-07-30.html">Best 4K Monitors</a></h2>
         <p class="review-card__snippet">Searching for a best 4K monitor that balances crisp visuals, smooth performance, and value can feel overwhelming. Whether you’re a creative professional, a gamer, or simply want…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2026-07-30.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -497,10 +497,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2026-2026-09-02.html">Best 4K Monitors 2026</a></h2>
         <p class="review-card__snippet">In 2026, the demand for crystal‑clear visuals has never been higher—whether you’re editing 4K video, diving into immersive games, or juggling multiple spreadsheets, a top‑tier 4K…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2026-2026-09-02.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -515,10 +515,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-s2725qc-lg-27up650k-w-compared-2026-08-24.html">Best 4k-Monitors 2026: Dell S2725QS, S2725QC &amp; LG 27UP650K-W Compared</a></h2>
         <p class="review-card__snippet">If you&#x27;re shopping for the best 4k-monitors 2026, the 27-inch 4K class is crowded with panels that promise sharp detail but hide real differences in refresh rate, color coverage…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-s2725qc-lg-27up650k-w-compared-2026-08-24.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -533,10 +533,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-s2725qc-lg-27up650k-w-compared-2026-08-31.html">Best 4k-monitors 2026: Dell S2725QS, S2725QC &amp; LG 27UP650K-W Compared</a></h2>
         <p class="review-card__snippet">In 2026, finding the best 4k monitors 2026 has to offer feels like navigating a spec sheet battlefield—every panel claims 3840 x 2160, but refresh rates, color accuracy, and…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-s2725qc-lg-27up650k-w-compared-2026-08-31.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -551,10 +551,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-vs-s2725qc-vs-lg-27up650k-w-review-2026-08-17.html">Best 4K Monitors 2026: Dell S2725QS vs S2725QC vs LG 27UP650K-W Review</a></h2>
         <p class="review-card__snippet">In the era of ultra-high-definition content and demanding creative workflows, a 4K monitor is no longer a luxury—it’s a necessity. But with so many options flooding the market…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="4k-monitors">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="4k-monitors" data-reaction-key="4k-monitors">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/4k-monitors/best-4k-monitors-2026-dell-s2725qs-vs-s2725qc-vs-lg-27up650k-w-review-2026-08-17.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -569,10 +569,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-15-6-laptops-2026-lenovo-vs-hp-vs-jumper-compared-2026-08-31.html">Best 15.6&quot; Laptops 2026: Lenovo vs HP vs jumper Compared</a></h2>
         <p class="review-card__snippet">with brands like Lenovo, HP, and jumper all competing for your attention with aggressive pricing and bold claims. Whether you need a machine for work, school, or everyday tasks…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/best-15-6-laptops-2026-lenovo-vs-hp-vs-jumper-compared-2026-08-31.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -587,10 +587,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-and-review-comparison-2026-08-22.html">Best Laptops 2026: A Comprehensive Buying Guide and Review Comparison</a></h2>
         <p class="review-card__snippet">In 2026, laptops have never been more powerful, stylish, or plentiful. From AI‑ready business machines to high‑refresh‑rate gaming rigs, the market offers endless choices—but also…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-and-review-comparison-2026-08-22.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -605,10 +605,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-3-picks-for-work-school-everyday-use-2026-09-02.html">Best Laptops 2026: Top 3 Picks for Work, School &amp; Everyday Use</a></h2>
         <p class="review-card__snippet">especially when you need a machine that handles work, school, or everyday tasks without breaking the bank.</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/best-laptops-2026-top-3-picks-for-work-school-everyday-use-2026-09-02.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -623,10 +623,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-business-and-everyday-options-2026-08-20.html">Best Laptops 2026: Top Business and Everyday Options</a></h2>
         <p class="review-card__snippet">Whether you need a reliable workhorse for small‑business operations, a lightweight machine for students and on‑the‑go professionals, or a high‑performance gaming laptop for the…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/best-laptops-2026-top-business-and-everyday-options-2026-08-20.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -641,10 +641,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/best-laptops-2026-top-picks-for-business-home-and-budget-2026-08-17.html">Best Laptops 2026: Top Picks for Business, Home, and Budget</a></h2>
         <p class="review-card__snippet">Whether you need a HP 15.6&quot; FHD for daily office tasks or a powerhouse for creative work, we&#x27;ve researched, ranked, and priced every category. Let us simplify your decision with…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/best-laptops-2026-top-picks-for-business-home-and-budget-2026-08-17.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -659,10 +659,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/laptops/the-ultimate-2026-guide-to-choosing-the-best-15-6-inch-laptop-lenovo-hp-and-jumper-showdown-2026-08-07.html">The Ultimate 2026 Guide to Choosing the Best 15.6-Inch Laptop: Lenovo, HP, and Jumper Showdown</a></h2>
         <p class="review-card__snippet">the Lenovo 15.6&quot; Business Laptop, HP 15.6&quot; FHD Laptop 2026 Edition, Jumper 15.6&quot; FHD Laptop, ASUS ROG Strix G16 Gaming Laptop, and the Apple MacBook Air 13-inch with M5 chip — so…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="laptops">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="laptops" data-reaction-key="laptops">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/laptops/the-ultimate-2026-guide-to-choosing-the-best-15-6-inch-laptop-lenovo-hp-and-jumper-showdown-2026-08-07.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -677,10 +677,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-4k-smart-tv-buying-guide-top-picks-under-400.html">2026 4K Smart TV Buying Guide: Top Picks Under $400</a></h2>
         <p class="review-card__snippet">Feeling overwhelmed by the endless options? You’re not alone. With new screen sizes, cutting‑edge backlighting tech, and price points that swing from budget‑friendly to premium…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-4k-smart-tv-buying-guide-top-picks-under-400.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -695,10 +695,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-buying-guide-best-4k-smart-tvs-for-every-budget.html">2026 Buying Guide: Best 4K Smart TVs for Every Budget</a></h2>
         <p class="review-card__snippet">Choosing the right 4K Smart TV can feel overwhelming, but this guide breaks down the latest models, key features, and real‑world value so you can confidently pick the perfect…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-buying-guide-best-4k-smart-tvs-for-every-budget.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -713,10 +713,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-50-75-and-miniled-picks-for-every.html">2026 TV Buying Guide: 50&quot;, 75&quot;, and Mini‑LED Picks for Every Budget</a></h2>
         <p class="review-card__snippet">Picking a television isn’t just about the number on the box—it’s about how the screen feels in your living room, how well it reproduces the movies you love, and how much you’ll…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-50-75-and-miniled-picks-for-every.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -731,10 +731,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-compared.html">2026 TV Buying Guide: Best 4K Smart TVs Compared</a></h2>
         <p class="review-card__snippet">In 2026, choosing the right TV means balancing crystal‑clear 4K, a snappy smart platform, and price. Whether you need a compact Fire TV for a bedroom or a spacious Mini‑LED…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-compared.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -749,10 +749,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-for-every-budget-2.html">2026 TV Buying Guide: Best 4K Smart TVs for Every Budget</a></h2>
         <p class="review-card__snippet">Finding a TV that fits your living space, budget, and tech expectations can feel overwhelming. In 2026 the market is saturated with everything from affordable 32‑inch Fire TVs to…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-for-every-budget-2.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -767,10 +767,10 @@ p { margin-bottom: var(--space-lg); max-width: 65ch; }
         <h2><a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-for-every-budget.html">2026 TV Buying Guide: Best 4K Smart TVs for Every Budget</a></h2>
         <p class="review-card__snippet">Choosing the right TV in 2026 means balancing picture quality, smart features, and price. This guide pinpoints the best 4K smart TVs—Insignia 50&quot;, Insignia 75&quot;, and LG 55&quot; Gallery…</p>
         <div class="review-card__footer">
-            <div class="review-card__reactions" data-review="tv">
-                <span class="reaction-btn is-counter" data-type="like"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></span>
-                <span class="reaction-btn is-counter" data-type="love"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></span>
-            </div>
+            <div class="review-card__reactions" data-review="tv" data-reaction-key="tv">
+    <button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+    <button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div>
             <a href="/reviews/tv/2026-tv-buying-guide-best-4k-smart-tvs-for-every-budget.html" class="read-link">Read review →</a>
         </div>
     </div>
@@ -848,30 +848,85 @@ async function submitCategorySubscribe(e) {
     } catch (err) { msg.innerText = 'Connection error. Please try later.'; }
 }
 (function(){
-// Read-only aggregate like/love counters on review cards.
-// Visitors react on the individual review page; cards only display the totals.
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var boxes = document.querySelectorAll('.review-card__reactions[data-review]');
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
 if (!boxes.length || !URLS) return;
-var slugs = [];
-boxes.forEach(function(b){ var s = b.getAttribute('data-review'); if (s && slugs.indexOf(s) === -1) slugs.push(s); });
-if (!slugs.length) return;
-fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reactions', slugs:slugs})})
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    if (!data || !data.success || !data.reactions) return;
-    var byReview = {};
-    (data.reactions||[]).forEach(function(r){ byReview[r.slug] = r; });
-    for (var i=0;i<boxes.length;i++){
-      var slug = boxes[i].getAttribute('data-review');
-      var row = byReview[slug]; if (!row) continue;
-      var like = boxes[i].querySelector('.reaction-btn[data-type="like"] .reaction-count');
-      var love = boxes[i].querySelector('.reaction-btn[data-type="love"] .reaction-count');
-      if (like) like.textContent = (row.like||0);
-      if (love) love.textContent = (row.love||0);
-    }
-  })
-  .catch(function(){});
+var VID_KEY = 'abvorn_visitor_id';
+if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
+var vid = localStorage.getItem(VID_KEY);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function refresh(){
+  if (!URLS) return;
+  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'reactions', slugs:keys})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+        if (like) like.textContent = (row.like||0);
+        if (love) love.textContent = (row.love||0);
+      });
+    })
+    .catch(function(){});
+}
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
+  });
+});
+paintVotes();
+setTimeout(refresh, 300);
 })();
 </script>
 </body>
