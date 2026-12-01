@@ -471,7 +471,7 @@ details { display: block; }
 }
 .product-shot figcaption { font-size: 8pt; color: #555; margin-top: 2pt; }
 
-.cta-banner, .reactions-bar, .share-row, .share-buttons, .related-cats,
+.cta-banner, .reactions-bar, .warm-product-card__reactions, .share-row, .share-buttons, .related-cats,
 .further-reading, canvas, svg, form, script, style { display: none !important; }
 """
 
@@ -491,6 +491,7 @@ _DOC_TPL = """<!DOCTYPE html>
 _CHROME_SELECTORS = (
     ".cta-banner",
     ".reactions-bar",
+    ".warm-product-card__reactions",
     ".share-row",
     ".share-buttons",
     ".related-cats",
