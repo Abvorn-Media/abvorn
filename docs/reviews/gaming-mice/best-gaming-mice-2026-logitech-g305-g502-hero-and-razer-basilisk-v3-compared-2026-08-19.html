@@ -365,6 +365,12 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 .warm-product-card__name{font-size:var(--text-base);line-height:1.35;color:#0a0a0a;margin-bottom:2px;font-family:var(--font-display);font-weight:600}
 .warm-product-card__price{color:#996015;font-weight:800;font-size:1.05rem;margin-bottom:0}
 .warm-product-card__summary{font-size:0.85rem;color:#5a5146;margin-bottom:6px}
+.warm-product-card__reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--space-md)}
+.warm-product-card__reactions .reaction-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #e8e8e8;border-radius:999px;background:#fff;color:#666;font-size:0.82rem;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+.warm-product-card__reactions .reaction-btn:hover{border-color:var(--clr-accent);color:#996015}
+.warm-product-card__reactions .reaction-btn.active{border-color:var(--clr-accent);background:var(--clr-accent);color:#0a0a0a}
+.warm-product-card__reactions .reaction-btn.loved{border-color:#c98a2c;color:#996015;background:#f6e7cf}
+.warm-product-card__reactions .reaction-count{font-weight:700;min-width:14px;text-align:center}
 .warm-product-card .cta-row{margin-top:auto;flex-wrap:wrap}
 .warm-product-card .cta-row .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0.6em 0.9em;font-size:0.8rem}
 
@@ -508,7 +514,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12</h3>
 <div class="warm-product-card__price">$29.99</div>
 <p class="warm-product-card__summary">Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12, Lightspeed 1ms Wireless, Up to 250h on 1xaa, 6 Programmable Buttons, 99g with Battery</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B07CMS5Q6P">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B07CMS5Q6P?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B07CMS5Q6P&name=Logitech+G305+Lightspeed+Wireless+Gaming+Mouse+-+Black+%7C+Hero+Sensor+12&price=%2429.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F51sg9BLSMTL._AC_SL1500_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB07CMS5Q6P&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -517,7 +526,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Logitech G502 Hero Wired Gaming Mouse - Black | High performance</h3>
 <div class="warm-product-card__price">$37.99</div>
 <p class="warm-product-card__summary">Logitech G502 Hero Wired Gaming Mouse - Black | High performance, 25,600 DPI, RGB, adjustable weights, 11 programmable buttons, on-board memory, PC/Mac</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B07GBZ4Q68">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B07GBZ4Q68?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B07GBZ4Q68&name=Logitech+G502+Hero+Wired+Gaming+Mouse+-+Black+%7C+High+performance&price=%2437.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61mpMH5TzkL._AC_SL1500_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB07GBZ4Q68&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -526,7 +538,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Razer Basilisk V3 Customizable RGB Wired Ergonomic Gaming Mouse</h3>
 <div class="warm-product-card__price">$34.98</div>
 <p class="warm-product-card__summary">Razer Basilisk V3 Customizable RGB Wired Ergonomic Gaming Mouse, Black | Fastest Gaming Mouse Switch, Chroma RGB Lighting, 26K DPI Optical Sensor, 11 Programmable Buttons, HyperScroll Tilt Wheel</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B09C13PZX7">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B09C13PZX7?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B09C13PZX7&name=Razer+Basilisk+V3+Customizable+RGB+Wired+Ergonomic+Gaming+Mouse&price=%2434.98&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61AcT0ZuO3L._AC_SL1500_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB09C13PZX7&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -535,7 +550,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Logitech G PRO X2 SUPERSTRIKE Wireless Gaming Mouse - Black/White | Customizable Rapid Trigger Magnetic Analog Switches</h3>
 <div class="warm-product-card__price">$179.99</div>
 <p class="warm-product-card__summary">Logitech G PRO X2 SUPERSTRIKE Wireless Gaming Mouse - Black/White | Customizable Rapid Trigger Magnetic Analog Switches, Adjustable Click Haptics, 61g Lightweight, USB-C, &lt;8K, For PC/Mac</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B0G12HGHGM">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B0G12HGHGM?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B0G12HGHGM&name=Logitech+G+PRO+X2+SUPERSTRIKE+Wireless+Gaming+Mouse+-+Black%2FWhite+%7C+Customizable+Rapid+Trigger+Magnetic+Analog+Switches&price=%24179.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F51%2B51Ur4jzL._AC_SL1500_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB0G12HGHGM&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -544,7 +562,10 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <h3 class="warm-product-card__name">Redragon M612 Wired RGB Optical Gaming Mouse 8000 DPI Remapping Keys | Stable Lag-Free Connection</h3>
 <div class="warm-product-card__price">$16.99</div>
 <p class="warm-product-card__summary">Redragon M612 Wired RGB Optical Gaming Mouse 8000 DPI Remapping Keys | Stable Lag-Free Connection, Redefine Keybinding Macro, Vibing Backlight, Ergonomic Grip Body Comfort</p>
-<div class="cta-row">
+<div class="warm-product-card__reactions" data-reaction-key="asin:B08SJ5Z8JL">
+<button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>
+<button type="button" class="reaction-btn" data-type="love" aria-label="Love this product"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button>
+</div><div class="cta-row">
 <a class="btn btn--accent" href="https://www.amazon.com/dp/B08SJ5Z8JL?tag=viraltestco-20" target="_blank" rel="sponsored" data-track="value">Check Price on Amazon &rarr;</a>
 <a class="btn btn--ghost" href="/compare.html?asin=B08SJ5Z8JL&name=Redragon+M612+Wired+RGB+Optical+Gaming+Mouse+8000+DPI+Remapping+Keys+%7C+Stable+Lag-Free+Connection&price=%2416.99&image=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61mF42mh00L._AC_SL1500_.jpg&url=https%3A%2F%2Fwww.amazon.com%2Fdp%2FB08SJ5Z8JL&score=&label=" data-track="compare">Compare &oplus;</a>
 </div>
@@ -567,7 +588,7 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 <a class="btn" href="https://www.amazon.com/s?k=gaming+mice&tag=viraltestco-20" target="_blank" rel="sponsored">Shop all picks on Amazon &rarr;</a>
 </div>
 <section class="faq-section" id="faq"><h2>Frequently Asked Questions</h2><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">What is the best gaming mice?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12 is our current top pick for Gaming Mice. It earned an Abvorn Verdict score of 6.8/10 for sensor performance, build quality, comfort &amp; grip, and at $29.99 it offers the strongest balance of sensor performance, build quality, comfort &amp; grip for the money.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">Is Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12 worth it?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Based on our research, yes for most people. Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12 scored 6.8/10 on our rubric, which weighs sensor performance, build quality, comfort &amp; grip in proportion to what real buyers care about. Logitech G305 Lightspeed Wireless Gaming Mouse - Black | Hero Sensor 12 excels in Value for Money but falls short on Software. Our view: The best bang for your buck — ideal if you&#x27;re watching your wallet.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">How much should I spend on gaming mice?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">You can get a genuinely good gaming mice for around $30. Spending more buys premium materials and extra features, but our top pick delivers the best combination of performance and value at its current price.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">What should I look for when buying gaming mice?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We score every product on sensor performance, build quality, comfort &amp; grip. Start by deciding which of those matters most to you, then compare products on that axis first — the Abvorn Verdict breakdown below each review shows exactly how every model scores on each one.</p></div></details><details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><summary itemprop="name">How does Abvorn test products?</summary><div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">We research real listings and verified customer feedback, then score each product against a category-specific rubric with weighted criteria. Scores are out of 10 and the full breakdown is shown on every review, so you can see exactly why one product beat another.</p></div></details></section>
-<div class="reactions-bar" data-review="gaming-mice"><span class="reactions-label">Did this review help?</span><button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button><button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button></div>
+<div class="reactions-bar" data-reaction-key="asin:B07CMS5Q6P"><span class="reactions-label">Did this review help?</span><button type="button" class="reaction-btn" data-type="like" aria-label="Like this review"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button><button type="button" class="reaction-btn" data-type="love" aria-label="Love this review"><span class="reaction-icon">&#x2764;&#xFE0F;</span><span class="reaction-count">0</span></button></div>
 <div class="share-row">
 <span class="share-label">Share:</span>
 <a class="share-btn" href="https://twitter.com/intent/tweet?text=Best gaming-mice 2026: Logitech G305, G502 Hero, and Razer Basilisk V3 Compared&url=https://abvorn.com/reviews/gaming-mice/&via=Abvorn" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
@@ -864,64 +885,84 @@ renderRPS(regret,primaryProduct.name,rpsData.products);
 </script>
 <script>
 (function(){
-// Interactive like/love on the review page. Records to the aggregate endpoint
-// and shows the current total. The visitor's own vote is remembered locally.
-var bar = document.querySelector('.reactions-bar[data-review]');
-if (!bar) return;
+// Shared interactive like/love counters for article bars, product cards and
+// review cards. Article bars and their first product card use the same key,
+// so their votes land in one tally.
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
-var slug = bar.getAttribute('data-review');
-var btns = [].slice.call(bar.querySelectorAll('.reaction-btn'));
+var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
+var boxes = [].slice.call(document.querySelectorAll(SEL));
+if (!boxes.length || !URLS) return;
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
-var RKEY = 'abvorn_reactions_' + slug;
-var mine = {};
-try { mine = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch(e) {}
-function paint(){
-  btns.forEach(function(btn){
-    var type = btn.getAttribute('data-type');
-    btn.classList.toggle('active', type === 'like' && !!mine.like);
-    btn.classList.toggle('loved', type === 'love' && !!mine.love);
+var keys = [];
+boxes.forEach(function(box){
+  var key = box.getAttribute('data-reaction-key') || box.getAttribute('data-review');
+  box.__reactionKey = key;
+  if (key && keys.indexOf(key) === -1) keys.push(key);
+});
+if (!keys.length) return;
+function paintVotes(){
+  boxes.forEach(function(box){
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('abvorn_reactions_' + box.__reactionKey) || '{}'); } catch(e) {}
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      var type = btn.getAttribute('data-type');
+      var on = !!(mine[type]||false);
+      btn.classList.toggle('active', type === 'like' && on);
+      btn.classList.toggle('loved', type === 'love' && on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   });
 }
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'reactions', slugs:[slug]})})
+    body:JSON.stringify({action:'reactions', slugs:keys})})
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if (!data || !data.success) return;
-      (data.reactions||[]).forEach(function(row){
-        if (row.slug !== slug) return;
-        var like = bar.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = bar.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+      if (!data || !data.success || !data.reactions) return;
+      var byKey = {};
+      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
+      boxes.forEach(function(box){
+        var row = byKey[box.__reactionKey]; if (!row) return;
+        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
         if (like) like.textContent = (row.like||0);
         if (love) love.textContent = (row.love||0);
       });
     })
     .catch(function(){});
 }
-btns.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if (!URLS) return;
-    var type = btn.getAttribute('data-type');
-    var on = !(mine[type]||false);
-    btn.disabled = true;
-    fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'reaction', slug:slug, type:type, visitor:vid})})
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        btn.disabled = false;
-        if (!data || !data.success) return;
-        mine[type] = on;
-        localStorage.setItem(RKEY, JSON.stringify(mine));
-        paint();
-        refresh();
-      })
-      .catch(function(){ btn.disabled = false; });
+boxes.forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = box.__reactionKey;
+      var type = btn.getAttribute('data-type');
+      if (!key || !type || btn.disabled) return;
+      var storeKey = 'abvorn_reactions_' + key;
+      var mine = {};
+      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      var on = !(mine[type]||false);
+      btn.disabled = true;
+      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false;
+          if (!data || !data.success) return;
+          mine[type] = on;
+          localStorage.setItem(storeKey, JSON.stringify(mine));
+          paintVotes();
+          refresh();
+        })
+        .catch(function(){ btn.disabled = false; });
+    });
   });
 });
-paint();
+paintVotes();
 setTimeout(refresh, 300);
 })();
 </script>
