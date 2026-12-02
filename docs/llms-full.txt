@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-01
+Generated: 2026-12-02
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -77,6 +77,7 @@ Generated: 2026-12-01
 - Ultimate Gaming Mice Buying Guide: Compare Performance, Features & Value — https://abvorn.com/reviews/gaming-mice/ultimate-gaming-mice-buying-guide-compare-performance-features-value-2026-08-07.html
 - 2026 Buying Guide: Best 15.6" Laptops for Business and Students — https://abvorn.com/reviews/laptops/2026-buying-guide-best-15-6-laptops-for-business-and.html
 - Best 15.6" Laptops 2026: Lenovo vs HP vs jumper Compared — https://abvorn.com/reviews/laptops/best-15-6-laptops-2026-lenovo-vs-hp-vs-jumper-compared-2026-08-31.html
+- Best Laptops 2026: 3 Top Picks Tested for Work, Study, and AI — https://abvorn.com/reviews/laptops/best-laptops-2026-3-top-picks-tested-for-work-study-and-ai-2026-12-01.html
 - Best Laptops 2026: A Comprehensive Buying Guide — https://abvorn.com/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-2026-11-11.html
 - Best Laptops 2026: A Comprehensive Buying Guide and Review Comparison — https://abvorn.com/reviews/laptops/best-laptops-2026-a-comprehensive-buying-guide-and-review-comparison-2026-08-22.html
 - Best Laptops 2026: Comprehensive Buying Guide & Product Comparison — https://abvorn.com/reviews/laptops/best-laptops-2026-comprehensive-buying-guide-product-comparison-2026-10-28.html
@@ -1566,7 +1567,7 @@ Generated: 2026-12-01
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best Laptops 2026: 3 Top Picks Tested for Work, Study, and AI — https://abvorn.com/reviews/laptops/
+- Best Streaming Devices 2026: Roku vs. Fire TV Buying Guide — https://abvorn.com/reviews/streaming-devices/
 
 ## Blog
 - Creating a Work Corner in a Shared Room at Home — https://abvorn.com/blog/creating-a-work-corner-in-a-shared-room-at-home/
