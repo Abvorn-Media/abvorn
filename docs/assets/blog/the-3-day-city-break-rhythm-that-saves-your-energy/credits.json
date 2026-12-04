@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-energy/hero.jpg",
+    "query": "The 3-Day City Break Rhythm That Saves Your Energy",
+    "alt": "A young woman stands on a rooftop, arms raised, overlooking a modern cityscape during sunset.",
+    "caption": "",
+    "photo_id": 32742179,
+    "photographer": "Zulfugar Karimov",
+    "photographer_url": "https://www.pexels.com/@zulfugarkarimov",
+    "pexels_url": "https://www.pexels.com/photo/young-woman-enjoying-cityscape-view-from-rooftop-32742179/",
+    "width": 6000,
+    "height": 4000,
+    "source": "Pexels",
+    "fetched": "2026-12-04T15:28:10"
+  },
+  "01": {
+    "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-energy/01.jpg",
+    "query": "travel",
+    "alt": "Two travelers exploring a charming European street, using a map for navigation.",
+    "caption": "Two travelers exploring a charming European street, using a map for navigation.",
+    "photo_id": 6181057,
+    "photographer": "Kampus Production",
+    "photographer_url": "https://www.pexels.com/@kampus",
+    "pexels_url": "https://www.pexels.com/photo/a-couple-looking-at-the-map-6181057/",
+    "width": 7075,
+    "height": 4722,
+    "source": "Pexels",
+    "fetched": "2026-12-04T15:28:10"
+  }
+}
