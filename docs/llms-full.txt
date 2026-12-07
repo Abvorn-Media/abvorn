@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-05
+Generated: 2026-12-07
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -46,6 +46,7 @@ Generated: 2026-12-05
 - 2026 Fitness Tracker Buying Guide – Best Picks Under $100 — https://abvorn.com/reviews/fitness-trackers/2026-fitness-tracker-buying-guide-best-picks-under-100.html
 - Best fitness-trackers 2026 — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-09-03.html
 - Best Fitness Trackers 2026 — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-10-30.html
+- Best Fitness Trackers 2026 — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-12-05.html
 - Best Fitness Trackers 2026: Compare Features & Find Your Ideal Health Tracker — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-compare-features-find-your-ideal-health-tracker-2026-08-23.html
 - Best Fitness Trackers 2026: Expert Reviews & Buying Guide — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-expert-reviews-buying-guide-2026-08-29.html
 - Best Fitness Trackers 2026: Google Fitbit Air vs. Fitness Tracker with 24/7 Heart Rate — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-google-fitbit-air-vs-fitness-tracker-with-24-7-heart-rate-2026-11-13.html
@@ -111,6 +112,7 @@ Generated: 2026-12-05
 - Mechanical Gaming Keyboard Showdown: Redragon vs AULA - Which One Wins? — https://abvorn.com/reviews/mechanical-keyboards/mechanical-gaming-keyboard-showdown-redragon-vs-aula-which-one-wins-2026-08-08.html
 - The Ultimate Buying Guide to Mechanical Keyboards: Expert Tips and Recommendations — https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-buying-guide-to-mechanical-keyboards-expert-tips-and-recommendations-2026-07-27.html
 - The Ultimate Mechanical Keyboard Buying Guide: Redragon K668 vs K552 vs AULA F75 Pro Reviewed — https://abvorn.com/reviews/mechanical-keyboards/the-ultimate-mechanical-keyboard-buying-guide-redragon-k668-vs-k552-vs-aula-f75-pro-reviewed-2026-08-13.html
+- Ultimate Mechanical Keyboard Buying Guide 2026 — https://abvorn.com/reviews/mechanical-keyboards/ultimate-mechanical-keyboard-buying-guide-2026.html
 - 2026 Robot Vacuum Buying Guide: Best Combo & AI Models Reviewed — https://abvorn.com/reviews/robot-vacuums/2026-robot-vacuum-buying-guide-best-combo-ai-models-reviewed.html
 - 2026 Robot Vacuum Buying Guide: Best Combo Models Compared — https://abvorn.com/reviews/robot-vacuums/2026-robot-vacuum-buying-guide-best-combo-models-compared-2.html
 - 2026 Robot Vacuum Buying Guide: Best Combo Models Compared — https://abvorn.com/reviews/robot-vacuums/2026-robot-vacuum-buying-guide-best-combo-models-compared.html
@@ -1532,6 +1534,7 @@ Generated: 2026-12-05
 - Ultimate Wireless Earbuds Buying Guide: Compare, Choose, and Save — https://abvorn.com/reviews/wireless-earbuds/ultimate-wireless-earbuds-buying-guide-compare-choose-and-save-2026-08-11.html
 - Wireless Earbuds Buying Guide 2026: HAOYUYAN vs Apple AirPods Pro 3 Compared — https://abvorn.com/reviews/wireless-earbuds/wireless-earbuds-buying-guide-2024-haoyuyan-vs-apple-airpods-pro-3-compared-2026-08-16.html
 - 2026 Wireless Headphones Buying Guide – Best Picks & Tips — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-picks-tips.html
+- 2026 Wireless Headphones Buying Guide: Best Picks Under $200 — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-picks-under-200.html
 - Best Wireless Headphones 2026: A Comparison Guide to Find Your Perfect Pair — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2024-a-comparison-guide-to-find-your-perfect-pair-2026-08-03.html
 - Best Wireless Headphones 2026: Noise Cancelling, Long Battery Life & Premium Sound Compared — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2024-noise-cancelling-long-battery-life-premium-sound-compared-2026-08-04.html
 - Best Wireless Headphones 2026: Our Top Picks for Sound Quality, Battery Life & Noise Cancelling — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2024-our-top-picks-for-sound-quality-battery-life-noise-cancelling-2026-07-31.html
@@ -1570,7 +1573,7 @@ Generated: 2026-12-05
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best Fitness Trackers 2026 — https://abvorn.com/reviews/fitness-trackers/
+- Best Webcams 2026: A Complete Buying Guide — https://abvorn.com/reviews/webcams/
 
 ## Blog
 - Creating a Work Corner in a Shared Room at Home — https://abvorn.com/blog/creating-a-work-corner-in-a-shared-room-at-home/
