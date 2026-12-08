@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-07
+Generated: 2026-12-08
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -973,6 +973,7 @@ Generated: 2026-12-07
 - Your 2026 Robot‑Vacuum Buying Guide: Best Models & Price Tips — https://abvorn.com/reviews/robot-vacuums/your-2026-robotvacuum-buying-guide-best-models-price-tips.html
 - 2026 Smart‑Home Buying Guide: Echo Shows, Govee Lamp & More — https://abvorn.com/reviews/smart-home/2026-smarthome-buying-guide-echo-shows-govee-lamp-more.html
 - Best smart-home 2026 — https://abvorn.com/reviews/smart-home/best-smart-home-2026-2026-08-30.html
+- Best Smart Home 2026: Echo Show 11, Echo Show 5, and Govee RGBIC Floor Lamp — https://abvorn.com/reviews/smart-home/best-smart-home-2026-echo-show-11-echo-show-5-and-govee-rgbic-floor-lamp-2026-12-07.html
 - Best Smart Home 2026: Expert Buying Guide — https://abvorn.com/reviews/smart-home/best-smart-home-2026-expert-buying-guide-2026-10-31.html
 - Best Smart Home 2026: The Ultimate Buying Guide — https://abvorn.com/reviews/smart-home/best-smart-home-2026-the-ultimate-buying-guide-2026-11-28.html
 - Best Smart Home 2026: Top Devices, Features, and Buying Tips — https://abvorn.com/reviews/smart-home/best-smart-home-2026-top-devices-features-and-buying-tips-2026-11-09.html
@@ -1574,7 +1575,7 @@ Generated: 2026-12-07
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best Smart Home 2026: Echo Show 11, Echo Show 5, and Govee RGBIC Floor Lamp — https://abvorn.com/reviews/smart-home/
+- Best Wireless Headphones 2026: Top Picks for Noise Cancelling, Battery Life, and Value — https://abvorn.com/reviews/wireless-headphones/
 
 ## Blog
 - Creating a Work Corner in a Shared Room at Home — https://abvorn.com/blog/creating-a-work-corner-in-a-shared-room-at-home/
