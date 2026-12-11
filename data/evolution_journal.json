@@ -809,7 +809,16 @@
       "narrative": "Search Console insight — Top performing content: https://abvorn.com/; Highest CTR: 0.00% for https://abvorn.com/",
       "graph_nodes": 3425,
       "graph_edges": 5435
+    },
+    {
+      "timestamp": "2026-12-11T07:31:56.273935",
+      "generation": 1,
+      "drive_score": 0.0,
+      "action": "insight",
+      "narrative": "Search Console insight — Top performing content: https://abvorn.com/; Highest CTR: 0.00% for https://abvorn.com/",
+      "graph_nodes": 3425,
+      "graph_edges": 5435
     }
   ],
-  "last_update": "2026-12-09T19:07:50.582734"
+  "last_update": "2026-12-11T07:31:56.273935"
 }
