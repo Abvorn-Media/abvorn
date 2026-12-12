@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "file": "assets/blog/the-three-day-rhythm-rest-not-rush/hero.jpg",
+    "query": "The Three-Day Rhythm: Rest, Not Rush",
+    "alt": "A vibrant triple hourglass with yellow, orange, and green sand set in a lush grassy meadow.",
+    "caption": "",
+    "photo_id": 34012551,
+    "photographer": "Alexas Fotos",
+    "photographer_url": "https://www.pexels.com/@alexasfotos",
+    "pexels_url": "https://www.pexels.com/photo/colorful-triple-hourglass-in-lush-grass-34012551/",
+    "width": 8022,
+    "height": 5348,
+    "source": "Pexels",
+    "fetched": "2026-12-12T00:13:22"
+  },
+  "01": {
+    "file": "assets/blog/the-three-day-rhythm-rest-not-rush/01.jpg",
+    "query": "travel",
+    "alt": "Two travelers exploring a charming European street, using a map for navigation.",
+    "caption": "Two travelers exploring a charming European street, using a map for navigation.",
+    "photo_id": 6181057,
+    "photographer": "Kampus Production",
+    "photographer_url": "https://www.pexels.com/@kampus",
+    "pexels_url": "https://www.pexels.com/photo/a-couple-looking-at-the-map-6181057/",
+    "width": 7075,
+    "height": 4722,
+    "source": "Pexels",
+    "fetched": "2026-12-12T00:13:23"
+  }
+}
