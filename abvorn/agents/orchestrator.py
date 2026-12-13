@@ -418,8 +418,8 @@ class SiteDeployer:
                 for n in niches
             ]}
             reviews = self._reviews(niches, posts)
-            from src.deployment import build_homepage
-            html = build_homepage(state, form_url=os.environ.get("APPS_SCRIPT_URL", ""),
+            from src.deployment import build_homepage, reaction_endpoint
+            html = build_homepage(state, form_url=reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", "")),
                                   reviews=reviews)
             self.deployer.deploy_html(html, "index.html")
             logger.info("[SiteDeployer] Deployed premium root index")
@@ -535,7 +535,7 @@ class SiteDeployer:
         try:
             all_categories = all_categories or []
             from run_cycle import build_article_page, _SITE_URL, apply_ai_seo_page
-            from src.deployment import niche_relevance
+            from src.deployment import niche_relevance, reaction_endpoint
             today = datetime.now().strftime("%Y-%m-%d")
             products = content.get("products") or []
             # Daily per-niche publish cap: a niche may mint at most N article
@@ -607,7 +607,7 @@ class SiteDeployer:
                 list(all_categories),
                 products=products or None,
                 amazon_tag=_amazon_tag(),
-                form_url=os.environ.get("APPS_SCRIPT_URL", ""),
+                form_url=reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", "")),
                 related_niches=related,
                 published_date=today,
                 updated_date=today,

@@ -34,6 +34,7 @@ from src.infrastructure import infra_reporter
 from src.energy_accounting import energy_accounting
 from src.content_generation import generate_outline, write_draft
 from src.deployment import build_homepage, rewrite_affiliate_urls, build_category_dropdown, MEGA_MENU_CSS, CATEGORY_MAP, category_color, build_category_listing_page, build_reviews_hub_page, build_categories_hub_page, scan_published_reviews, niche_relevance, _overlay_review, _category_slug, _title_slug, build_site_header, build_site_footer, SITE_CHROME_CSS, REACTIONS_JS_BODY, ARTICLE_REACTIONS_JS, review_card, CATEGORY_TAGLINES, DESIGN_SYSTEM_CSS, FONT_LINK
+from src.deployment import reaction_endpoint
 from src.click_tracker import register_articles_batch
 from src.article_design import (PROD_SHOT_CSS, upgrade_product_image, sanitize_article_html, inject_product_photos,
                                 build_faq, render_article_body, price_floor_for, enforce_amazon_tag)
@@ -1452,7 +1453,7 @@ def build_category_page(niche_slug, niche_name, reviews, all_slugs, affiliate_ta
 
     nav_dd = build_category_dropdown(b)
     footer_chrome = build_site_footer(b)
-    form_url = os.environ.get("APPS_SCRIPT_URL", "")
+    form_url = reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", ""))
 
     title_escaped = html_mod.escape(niche_name)
     blog_title = f"Best {title_escaped} Reviews"
@@ -2061,6 +2062,7 @@ def _repoint_hub_canonical(html, niche_slug):
 
 def build_article_page(niche_slug, niche_name, post_title, article_html, intro, product_name, meta_desc, all_slugs, products=None, pexels_key="", amazon_tag="", form_url="", hero_img="", google_client_id="", related_niches=None, published_date=None, updated_date=None, article_id=None, pdf_url="", canonical_url=""):
     b = SITE_BASE
+    form_url = reaction_endpoint(form_url)
     t = amazon_tag or os.environ.get("AMAZON_TAG", "viraltestco-20")
     # A dated article is its own canonical page; only the hub index keeps the
     # /reviews/<slug>/ canonical (see write_files / rebuild_reviews mirror).
@@ -3791,7 +3793,7 @@ def main(forced_niche=None, force=False, batch_mode=False):
     write_files(niche_slug, articles, state,
                 pexels_key=secrets.get("PEXELS_KEY", ""),
                 amazon_tag=secrets.get("AMAZON_TAG", "viraltestco-20"),
-                form_url=secrets.get("APPS_SCRIPT_URL", ""),
+                form_url=reaction_endpoint(secrets.get("APPS_SCRIPT_URL", "")),
                 hero_images=hero_images,
                 google_client_id=secrets.get("GOOGLE_CLIENT_ID", ""))
 
