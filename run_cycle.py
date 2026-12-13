@@ -39,6 +39,7 @@ from src.article_design import (PROD_SHOT_CSS, upgrade_product_image, sanitize_a
                                 build_faq, render_article_body, price_floor_for, enforce_amazon_tag)
 from src.warm_editorial import (WARM_EDITORIAL_CSS, WARM_TOKEN_SHIM_CSS, WARM_PRODUCT_GRID_CSS,
                                 WARM_SHARE_HTML_T, warm_hero_pick_html, warm_product_card_html,
+                                card_ready_products,
                                 warm_shop_cta_banner, warm_heading_ids, build_review_rail,
                                 WARM_NICHE_SUBSCRIBE_JS, WARM_EMAIL_GUIDE_JS, reaction_key)
 from src.review_pdf import build_review_page_pdf
@@ -2066,6 +2067,12 @@ def build_article_page(niche_slug, niche_name, post_title, article_html, intro, 
     # /reviews/<slug>/ canonical (see write_files / rebuild_reviews mirror).
     article_url = canonical_url or f"{_SITE_URL}/reviews/{niche_slug}/"
     share = WARM_SHARE_HTML_T.replace("TITLE_T", html_mod.escape(post_title)).replace("URL_T", article_url)
+    # A product card with no visible copy is not a card. Partial payloads
+    # (name/url only) arrive from stale state, legacy caches and hand-edited
+    # content, and used to render blank tiles with data-description="". Filter
+    # once here so the grid, hero pick, decision matrix, FAQ, JSON-LD and rail
+    # TOC all agree on the same product set.
+    products = card_ready_products(products)
     # Sanitize AI-generated content up front: strip duplicated chart fragments,
     # embedded document wrappers, mojibake, and duplicated Introduction headings.
     intro = sanitize_article_html(intro)

@@ -39,9 +39,20 @@ def _check_page(path):
         opening_tag = fragment[: tag_end + 1] if tag_end >= 0 else fragment
         desc_match = DESC_RE.search(opening_tag)
         if not desc_match:
+            problems.append(
+                f"{path.relative_to(ROOT)}: card has no data-description"
+            )
             continue
         description = _normalized(desc_match.group(1))
         if not description:
+            # This is the shape that shipped 9 blank cards on 5 pages: a card
+            # for a partial product payload (name only) has an empty
+            # data-description and therefore no visible snippet. It used to be
+            # skipped here, so the guard never saw it.
+            problems.append(
+                f"{path.relative_to(ROOT)}: card has no product copy "
+                "(empty data-description)"
+            )
             continue
         summary = SUMMARY_RE.search(fragment)
         if summary is None:

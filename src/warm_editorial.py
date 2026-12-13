@@ -459,6 +459,26 @@ def warm_hero_pick_html(product, overall, label, affiliate_url, base="", niche_s
     </aside>"""
 
 
+def card_summary(product):
+    """Visible snippet for a product card, or "" when the payload has none.
+
+    Catalog sources (Open Web Ninja, amazon_catalog, Tavily) always set
+    ``description``. A payload without one is partial — name only, sometimes a
+    url — and a card built from it used to ship as a blank tile with
+    ``data-description=""``. Keep the definition in one place so the renderer,
+    the page builder and the publish gate agree on what is renderable.
+    """
+    return str((product or {}).get("description") or "").strip()
+
+
+def card_ready_products(products):
+    """Products that can render a complete card (i.e. carry visible copy)."""
+    return [
+        product for product in (products or [])
+        if isinstance(product, dict) and card_summary(product)
+    ]
+
+
 def warm_product_card_html(product, affiliate_url="", base="", overall="", label=""):
     """Warm product card for the Products Mentioned grid.
 
@@ -470,7 +490,11 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
         return ""
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price") or "Check price"
-    summary = product.get("description", "") or ""
+    summary = card_summary(product)
+    # No summary, no card. A partial payload (name/url only) must never render a
+    # snippet-less tile; callers filter with card_ready_products().
+    if not summary:
+        return ""
     image = upgrade_product_image(product.get("image", ""))
     if image:
         media = (
@@ -487,7 +511,7 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
     # what readers see. f1d98bd0e dropped both the paragraph and its CSS.
     summary_html = (
         f'<p class="warm-product-card__summary">{html_mod.escape(summary)}</p>'
-        if summary.strip() else ""
+        if summary else ""
     )
     key = html_mod.escape(reaction_key(product))
     reactions_html = f"""<div class="warm-product-card__reactions" data-reaction-key="{key}">
