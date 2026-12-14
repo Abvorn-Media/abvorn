@@ -581,6 +581,32 @@ class SiteDeployer:
                     niche, len(products),
                 )
                 return ""
+            # A card with no visible copy is not a card. Partial products
+            # (name/url only) reach this boundary from stale state, legacy
+            # caches and hand-edited payloads; they shipped as blank tiles
+            # (9 cards on 5 published pages) because the placeholder check only
+            # fired when *every* product was fake. Drop them here so the page,
+            # the hub mirror and the card grid all see the same real products.
+            from src.warm_editorial import card_ready_products
+            card_products = card_ready_products(products)
+            if products and not card_products:
+                logger.warning(
+                    "[SiteDeployer] Refusing to publish %s: %d product(s) and "
+                    "none carries a description, so every card would render "
+                    "without its snippet — keeping the currently published "
+                    "page instead of shipping a copy-less product grid",
+                    niche, len(products),
+                )
+                return ""
+            if len(card_products) != len(products):
+                logger.warning(
+                    "[SiteDeployer] Dropping %d partial product(s) from %s: "
+                    "no description means the card would ship with no snippet",
+                    len(products) - len(card_products), niche,
+                )
+            if card_products:
+                products = card_products
+                content["products"] = products
             post_title = content.get("post_title", "") or ""
             relevance = niche_relevance(niche, post_title, products)
             if not relevance["relevant"]:

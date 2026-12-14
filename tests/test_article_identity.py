@@ -38,6 +38,8 @@ REAL_PRODUCT = {
     "url": "https://www.amazon.com/dp/B0F1GF1KFC?tag=viraltestco-20",
     # A real AmazonCatalogClient scrape always carries the product photo too.
     "image": "https://m.media-amazon.com/images/I/71abc._AC_SL1500_.jpg",
+    # ...and a description (catalog sources set it from the product title).
+    "description": "65-inch OLED TV with Mini LED brightness and Google TV.",
 }
 
 

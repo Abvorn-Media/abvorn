@@ -31,9 +31,76 @@ def test_product_card_shows_description_as_visible_summary():
     assert summary.get_text(strip=True) == "Sharp 1080p video with a privacy cover."
 
 
-def test_product_card_without_description_renders_no_empty_paragraph():
-    card = _card("")
-    assert card.select_one("p.warm-product-card__summary") is None
+def test_product_card_without_description_is_not_rendered():
+    """A card with no snippet is not a card.
+
+    Partial payloads (name only, sometimes a url) still reach the grid from
+    stale state and legacy caches. The renderer used to emit them as a card with
+    an empty data-description and a "Product" tile, which is how 9 cards on 5
+    published pages shipped with no copy at all.
+    """
+    html = warm_product_card_html(
+        {"name": "Soundcore by Anker Q20i", "price": "Check price"},
+        affiliate_url="https://www.amazon.com/dp/B0C3HCD34R",
+        base="https://abvorn.com",
+    )
+    assert html == ""
+
+
+def test_product_card_with_whitespace_description_is_not_rendered():
+    html = warm_product_card_html(
+        {
+            "name": "Soundcore by Anker Q20i",
+            "description": "   ",
+            "image": "https://m.media-amazon.com/images/I/test.jpg",
+            "url": "https://www.amazon.com/dp/B0C3HCD34R",
+        },
+        affiliate_url="https://www.amazon.com/dp/B0C3HCD34R",
+        base="https://abvorn.com",
+    )
+    assert html == ""
+
+
+def test_build_article_page_omits_partial_product_cards():
+    """The page builder must never ship a card the renderer would refuse."""
+    from run_cycle import build_article_page
+
+    products = [
+        {
+            "name": "Real Cam",
+            "description": "Sharp 1080p video with a privacy cover.",
+            "price": "$19.99",
+            "image": "https://m.media-amazon.com/images/I/real.jpg",
+            "url": "https://www.amazon.com/dp/B000000001",
+        },
+        {
+            "name": "Ghost Cam",
+            "price": "Check price",
+            "url": "https://www.amazon.com/dp/B000000002",
+        },
+    ]
+    html = build_article_page(
+        "webcams", "Webcams", "Best Webcams 2026", "<p>Body</p>", "<p>Intro</p>",
+        "Real Cam", "Meta", [], products=products,
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    names = [h.get_text(strip=True) for h in soup.select("h3.warm-product-card__name")]
+    assert names == ["Real Cam"]
+    assert 'data-description=""' not in html
+    summaries = soup.select("p.warm-product-card__summary")
+    assert len(summaries) == len(names)
+
+
+def test_build_article_page_omits_products_section_when_no_card_can_render():
+    from run_cycle import build_article_page
+
+    html = build_article_page(
+        "webcams", "Webcams", "Best Webcams 2026", "<p>Body</p>", "<p>Intro</p>",
+        "Ghost Cam", "Meta", [],
+        products=[{"name": "Ghost Cam", "price": "Check price"}],
+    )
+    assert '<div class="warm-product-section">' not in html
+    assert '<h2 class="warm-grid-heading" id="products">' not in html
 
 
 def test_reaction_key_uses_explicit_asin():
