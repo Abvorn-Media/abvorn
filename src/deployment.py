@@ -21,6 +21,33 @@ logger = logging.getLogger(__name__)
 # Helpers shared with run_cycle.py
 SITE_BASE = "https://abvorn.com"
 
+# Live Apps Script web-app used by like/love reactions, email capture, and
+# other site forms. The previously embedded deployment 404s and omits CORS,
+# so buttons render but clicks fail silently. Keep this as the default when
+# a page has no configured endpoint or carries the retired deployment.
+LIVE_APPS_SCRIPT_URL = (
+    "https://script.google.com/macros/s/"
+    "AKfycbz5ig_KUJojrqoVK6M6vqx8IQHr6VnlOWf_FozrwkhB_5I9UVbCrvX3Wkrj7gUki4BB_g/exec"
+)
+RETIRED_APPS_SCRIPT_URLS = {
+    "https://script.google.com/macros/s/"
+    "AKfycbxtu2kQ_OeFLE9Kz6cFUBsuqbLQEy_WiYBQaWALSNqsTtRqOM8s_7lL1pGYBK-LA2wL/exec",
+}
+
+
+def reaction_endpoint(form_url: str = "") -> str:
+    """Return the Apps Script endpoint to embed in generated pages.
+
+    Empty or retired deployments fall back to LIVE_APPS_SCRIPT_URL so reaction
+    buttons remain functional. Explicit non-retired endpoints are preserved to
+    keep tests and controlled overrides working.
+    """
+    value = (form_url or "").strip()
+    if not value or value in RETIRED_APPS_SCRIPT_URLS:
+        return LIVE_APPS_SCRIPT_URL
+    return value
+
+
 # Canonical font link — every page type must use this exact string so the site
 # loads one consistent type system (Libre Franklin display, Inter body,
 # JetBrains Mono for data labels).
@@ -1715,7 +1742,7 @@ def build_category_page(niche_slug, niche_name, posts, all_slugs, affiliate_tag=
     footer_chrome = build_site_footer(b)
 
     # Subscribe form action
-    form_url = os.environ.get("APPS_SCRIPT_URL", "")
+    form_url = reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", ""))
 
     title_escaped = html_mod.escape(niche_name)
     _year_str = str(datetime.now().year)
@@ -2212,7 +2239,7 @@ def build_category_listing_page(category_name, category_slug, items, all_slugs, 
     footer_chrome = build_site_footer(b)
 
     # Subscribe form action
-    form_url = os.environ.get("APPS_SCRIPT_URL", "")
+    form_url = reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", ""))
 
     title_escaped = html_mod.escape(category_name)
     _year_str = str(datetime.now().year)
@@ -2945,7 +2972,7 @@ def build_reviews_hub_page(reviews, all_slugs, base=None, affiliate_tag=""):
     hero_html = _build_category_hero(
         "Reviews", "reviews", reviews, accent, tagline, heading="All Abvorn Reviews"
     )
-    form_url = os.environ.get("APPS_SCRIPT_URL", "")
+    form_url = reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", ""))
     sections_html = _hub_sections(
         reviews, b, accent,
         group_key=lambda r: r["slug"],
@@ -2980,7 +3007,7 @@ def build_categories_hub_page(reviews, all_slugs, base=None, affiliate_tag=""):
     hero_html = _build_category_hero(
         "Categories", "categories", reviews, accent, tagline, heading="Browse by Category"
     )
-    form_url = os.environ.get("APPS_SCRIPT_URL", "")
+    form_url = reaction_endpoint(os.environ.get("APPS_SCRIPT_URL", ""))
     sections_html = _hub_sections(
         reviews, b, accent,
         group_key=lambda r: _owner_category_for_niche(r["slug"]),
