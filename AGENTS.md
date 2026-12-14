@@ -141,6 +141,38 @@ LLM call or publish a page from a demand-less opportunity.
 - GSC demand parsing lives in `abvorn/core/gsc_ingestor.py::category_evidence`.
   Tests: `tests/test_evidence_gate.py`, `tests/test_discovery.py`.
 
+## Product cards: no visible copy, no card
+
+Nine cards shipped on five pages as blank tiles — a product name, a "Product"
+placeholder image, a Check Price button and no snippet. Every one was a partial
+product payload (name/url, no `description`). Four holes compounded:
+
+1. `warm_product_card_html()` wrote the summary paragraph only when
+   `description` was truthy, so a partial product still produced a card.
+2. `run_cycle.build_article_page()` rendered a "Products Mentioned" heading +
+   grid for any non-empty product list, even when nothing was renderable.
+3. `SiteDeployer.deploy_content()` only refused a payload when *every* product
+   was a placeholder (`all()`, not `any()`), so mixed payloads shipped stubs.
+4. `tests/test_published_product_summaries.py` skipped cards whose
+   `data-description` was empty — exactly the broken shape — so CI stayed green.
+
+The invariant is now enforced once, at every layer: **a product card without
+visible copy is not a card.**
+
+- `src/warm_editorial.py`: `card_summary()` + `card_ready_products()` are the
+  single definition; the renderer returns `""` for a partial product.
+- `run_cycle.build_article_page()`: filters the product set once, so the grid,
+  hero pick, decision matrix, FAQ, JSON-LD and rail TOC always agree.
+- `abvorn/agents/orchestrator.py::deploy_content()`: drops partial products and
+  refuses an all-partial fresh publish (keeps the published page instead).
+- `tests/test_published_product_summaries.py` now fails on an empty
+  `data-description`; `tests/test_warm_product_card.py` covers mixed payloads.
+- Repair: `scripts/backfill_blank_product_cards.py` looks each blank card up in
+  the Amazon catalog by ASIN/name, verifies the catalog title actually matches
+  the card (one page's LG card pointed at a Dell ASIN), rewrites image/price/copy
+  with the official data, preserves the affiliate tag, and drops cards it cannot
+  verify. Run it with `--apply` after any report of blank cards.
+
 ## Daemon operations
 
 The daemon is not a background process you spawn — it is owned by Windows Task
