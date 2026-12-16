@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-15
+Generated: 2026-12-16
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -103,6 +103,7 @@ Generated: 2026-12-15
 - Best Mechanical Keyboards — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-08-29.html
 - Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-02.html
 - Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-11-07.html
+- Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-12-15.html
 - Best Mechanical Keyboards 2026: A Detailed Comparison Guide — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-a-detailed-comparison-guide-2026-08-25.html
 - Best Mechanical Keyboards 2026 Buying Guide — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide.html
 - Best Mechanical Keyboards 2026: Compare, Review, and Buy the Right One — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-compare-review-and-buy-the-right-one-2026-08-18.html
@@ -1586,7 +1587,7 @@ Generated: 2026-12-15
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/
+- Best Wireless Earbuds 2026 — https://abvorn.com/reviews/wireless-earbuds/
 
 ## Blog
 - Creating a Work Corner in a Shared Room at Home — https://abvorn.com/blog/creating-a-work-corner-in-a-shared-room-at-home/
