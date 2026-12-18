@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "file": "assets/blog/the-three-day-city-break-rhythm-that-saves-your-energy/hero.jpg",
+    "query": "open book on a hotel bed with natural morning light",
+    "alt": "Person reading a book in bed by a window, creating a cozy and peaceful atmosphere.",
+    "caption": "",
+    "photo_id": 7879387,
+    "photographer": "William Choquette",
+    "photographer_url": "https://www.pexels.com/@willpicturethis",
+    "pexels_url": "https://www.pexels.com/photo/hand-holding-a-book-7879387/",
+    "width": 6024,
+    "height": 4016,
+    "source": "Pexels",
+    "fetched": "2026-12-18T13:36:32"
+  },
+  "01": {
+    "file": "assets/blog/the-three-day-city-break-rhythm-that-saves-your-energy/01.jpg",
+    "query": "hand holding a small ceramic cup in a cafe window",
+    "alt": "Enjoying Turkish coffee served in ornate cups on an autumn day in Istanbul.",
+    "caption": "Enjoying Turkish coffee served in ornate cups on an autumn day in Istanbul.",
+    "photo_id": 28486843,
+    "photographer": "Ahmed ؜",
+    "photographer_url": "https://www.pexels.com/@mutecevvil",
+    "pexels_url": "https://www.pexels.com/photo/turkish-coffee-in-traditional-setting-in-istanbul-28486843/",
+    "width": 6536,
+    "height": 4357,
+    "source": "Pexels",
+    "fetched": "2026-12-18T13:36:33"
+  },
+  "02": {
+    "file": "assets/blog/the-three-day-city-break-rhythm-that-saves-your-energy/02.jpg",
+    "query": "yellow taxi front view on a wet city street at dusk",
+    "alt": "A lone woman walks under an umbrella on a rainy city street, surrounded by urban lights.",
+    "caption": "A lone woman walks under an umbrella on a rainy city street, surrounded by urban lights.",
+    "photo_id": 14119744,
+    "photographer": "Zeeshaan Shabbir",
+    "photographer_url": "https://www.pexels.com/@zeeshaanshabbir",
+    "pexels_url": "https://www.pexels.com/photo/a-woman-walking-on-the-street-during-night-time-14119744/",
+    "width": 6356,
+    "height": 4237,
+    "source": "Pexels",
+    "fetched": "2026-12-18T13:36:34"
+  }
+}
