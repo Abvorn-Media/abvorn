@@ -536,8 +536,24 @@ class SiteDeployer:
             all_categories = all_categories or []
             from run_cycle import build_article_page, _SITE_URL, apply_ai_seo_page
             from src.deployment import niche_relevance
+            from src.warm_editorial import card_ready_products
             today = datetime.now().strftime("%Y-%m-%d")
-            products = content.get("products") or []
+            raw_products = content.get("products") or []
+            products = card_ready_products(raw_products)
+            dropped = len(raw_products) - len(products)
+            if dropped:
+                logger.warning(
+                    "Dropping %s partial/name-only product(s) for %s (no visible card copy)",
+                    dropped, niche,
+                )
+                content = dict(content)
+                content["products"] = products
+            if require_products and not products:
+                logger.warning(
+                    "Refusing to deploy %s: no renderable products (would publish cards with no copy)",
+                    niche,
+                )
+                return ""
             # Daily per-niche publish cap: a niche may mint at most N article
             # pages per day (default 1). This is the single choke point
             # every publish path funnels through (the daemon's run_full_cycle

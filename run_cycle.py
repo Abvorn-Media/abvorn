@@ -40,7 +40,8 @@ from src.article_design import (PROD_SHOT_CSS, upgrade_product_image, sanitize_a
 from src.warm_editorial import (WARM_EDITORIAL_CSS, WARM_TOKEN_SHIM_CSS, WARM_PRODUCT_GRID_CSS,
                                 WARM_SHARE_HTML_T, warm_hero_pick_html, warm_product_card_html,
                                 warm_shop_cta_banner, warm_heading_ids, build_review_rail,
-                                WARM_NICHE_SUBSCRIBE_JS, WARM_EMAIL_GUIDE_JS, reaction_key)
+                                WARM_NICHE_SUBSCRIBE_JS, WARM_EMAIL_GUIDE_JS, reaction_key,
+                                card_ready_products)
 from src.review_pdf import build_review_page_pdf
 
 logger = logging.getLogger("run_cycle")
@@ -313,10 +314,13 @@ def render_price_sparkline(history: list, width: int = 200, height: int = 60) ->
 
 def product_card_html(product, pexels_key="", amazon_tag=""):
     """HTML for a product card with real Amazon image + affiliate buy button."""
+    from src.warm_editorial import card_summary
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price", "Check price")
     features = product.get("features", [])
-    summary = product.get("description", "")
+    summary = card_summary(product)
+    if not summary:
+        return ""
     product_url = product.get("url", "")
     product_image = product.get("image", "")
     asin = product.get("asin") or _title_slug(name)
@@ -2079,9 +2083,10 @@ def build_article_page(niche_slug, niche_name, post_title, article_html, intro, 
     # Assign stable h2 ids and build the rail TOC from the article headings.
     article_html, toc_items = warm_heading_ids(article_html)
     product_cards = ""
-    if products:
+    renderable_products = card_ready_products(products) if products else []
+    if renderable_products:
         product_cards = '<h2 class="warm-grid-heading" id="products">Products Mentioned</h2><div class="warm-product-section">'
-        for prod in products:
+        for prod in renderable_products:
             aff_url = _product_aff_url(prod, niche_slug, t)
             product_cards += warm_product_card_html(prod, affiliate_url=aff_url, base=b, overall=prod.get("verdict_score", ""), label=prod.get("verdict_label", ""))
         product_cards += "</div>"

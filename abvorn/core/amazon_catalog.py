@@ -19,6 +19,7 @@ import html
 import json
 import logging
 import os
+import re
 from pathlib import Path
 
 logger = logging.getLogger("abvorn.amazon")
@@ -52,8 +53,28 @@ def _clean_name(raw: str) -> str:
     ``INSIGNIA 50" Class F50 Series LED 4K UHD``. Without this the escaped
     entities ship straight into product names on a live page.
     """
-    text = str(raw or "").split(",")[0].strip()
+    text = re.split(r"\s*[,|]\s*", str(raw or "").strip())[0].strip()
     return html.unescape(text)
+
+
+def _full_title(raw: str) -> str:
+    """Full HTML-unescaped Amazon title, whitespace-collapsed."""
+    return re.sub(r"\s+", " ", html.unescape(str(raw or "").strip())).strip()
+
+
+def _norm_text(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+
+def _informative_description(product: dict) -> bool:
+    """True when description carries more than the product name repeated."""
+    desc = str((product or {}).get("description") or "").strip()
+    name = str((product or {}).get("name") or "").strip()
+    if not desc:
+        return False
+    if name and _norm_text(desc) == _norm_text(name):
+        return False
+    return len(desc) >= max(25, len(name) + 8)
 
 
 class AmazonCatalogClient:
@@ -87,8 +108,14 @@ class AmazonCatalogClient:
 
     @staticmethod
     def _normalize(raw: dict) -> dict:
+        name = _clean_name(raw.get("product_title", ""))
+        full = _full_title(raw.get("product_title", ""))
+        # The full Amazon title carries spec detail (size, resolution, panel,
+        # refresh rate...) that the short name drops. Use it as the card snippet
+        # so cards don't ship with the product name repeated as "description".
+        description = full if len(full) >= len(name) + 8 else (full or name)
         return {
-            "name": _clean_name(raw.get("product_title", "")),
+            "name": name,
             "price": str(raw.get("product_price", "") or ""),
             "original_price": str(raw.get("product_original_price", "") or ""),
             "rating": str(raw.get("product_star_rating", "") or ""),
@@ -96,7 +123,7 @@ class AmazonCatalogClient:
             "image": str(raw.get("product_photo", "") or ""),
             "url": str(raw.get("product_url", "") or ""),
             "asin": str(raw.get("asin", "") or "").strip(),
-            "description": _clean_name(raw.get("product_title", "")),
+            "description": description,
             "features": [],
             "is_best_seller": bool(raw.get("is_best_seller", False)),
             "is_amazon_choice": bool(raw.get("is_amazon_choice", False)),
@@ -121,15 +148,21 @@ class AmazonCatalogClient:
                     p for p in cached
                     if str(p.get("asin") or "").strip() and str(p.get("image") or "").strip()
                 ]
-                if buyable:
+                if buyable and any(_informative_description(p) for p in buyable):
                     logger.info(
                         f"Amazon catalog cache hit for '{niche}': {len(buyable)} products"
                     )
                     return buyable[:max_products]
-                logger.warning(
-                    f"Amazon catalog cache entry for '{niche}' has no ASIN/photo; "
-                    "refetching instead of returning unusable products"
-                )
+                if buyable:
+                    logger.warning(
+                        f"Amazon catalog cache entry for '{niche}' has name-only "
+                        "descriptions; refetching for an informative snippet"
+                    )
+                else:
+                    logger.warning(
+                        f"Amazon catalog cache entry for '{niche}' has no ASIN/photo; "
+                        "refetching instead of returning unusable products"
+                    )
 
         if not self.available:
             logger.warning("Amazon catalog: no OPENWEB_NINJA_KEY configured")

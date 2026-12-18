@@ -459,6 +459,78 @@ def warm_hero_pick_html(product, overall, label, affiliate_url, base="", niche_s
     </aside>"""
 
 
+def _norm_card_text(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+
+def _structured_summary(product, name):
+    features = [str(f).strip() for f in (product.get("features") or []) if str(f).strip()]
+    if features:
+        joined = ". ".join(features[:3])
+        if not joined.endswith("."):
+            joined += "."
+        return f"{name}. {joined}" if name else joined
+    rating = str(product.get("rating") or "").strip()
+    count = product.get("ratings_count") or product.get("reviews_count") or ""
+    price = str(product.get("price") or "").strip()
+    bits = []
+    if rating:
+        bits.append(f"Rated {rating}/5" + (f" from {count} reviews" if count else " by Amazon shoppers"))
+    if price and price.lower() not in {"check price", "n/a", "", "none"}:
+        bits.append(f"listed at {price}")
+    if bits and name:
+        return f"{name} — " + ", ".join(bits) + "."
+    if bits:
+        return ", ".join(bits).capitalize() + "."
+    return ""
+
+
+def card_summary(product):
+    """Visible snippet for a product card, or "" when the payload has none.
+
+    Catalog sources (Open Web Ninja, amazon_catalog, Tavily) always set
+    ``description``. A payload without one is partial — name only, sometimes a
+    url — and a card built from it used to ship as a blank tile with
+    ``data-description=""``. A description that merely repeats the product name
+    is also not a real snippet (it rendered as duplicate name text). Keep the
+    definition in one place so the renderer, the page builder and the publish
+    gate agree on what is renderable.
+    """
+    product = product or {}
+    name = str(product.get("name") or "").strip()
+    desc = str(product.get("description") or "").strip()
+    has_identity = any(str(product.get(k) or "").strip() for k in ("asin", "image", "url"))
+
+    if not desc:
+        structured = _structured_summary(product, name)
+        if structured:
+            return structured
+        if name and has_identity:
+            return f"{name} — see current price, specs, and availability on Amazon."
+        return ""
+
+    name_only = bool(name) and _norm_card_text(desc) == _norm_card_text(name)
+    if name_only:
+        structured = _structured_summary(product, name)
+        if structured:
+            return structured
+        if name and has_identity:
+            return f"{name} — see current price, specs, and availability on Amazon."
+        return ""
+
+    # Real description: keep it.
+    if len(desc) >= max(24, len(name) + 6) or (len(desc) >= 24 and not name):
+        return desc
+    if name and len(desc.split()) >= 4:
+        return desc
+    return desc
+
+
+def card_ready_products(products):
+    """Products that can render a complete card (i.e. have a visible snippet)."""
+    return [product for product in (products or []) if card_summary(product)]
+
+
 def warm_product_card_html(product, affiliate_url="", base="", overall="", label=""):
     """Warm product card for the Products Mentioned grid.
 
@@ -470,7 +542,9 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
         return ""
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price") or "Check price"
-    summary = product.get("description", "") or ""
+    summary = card_summary(product)
+    if not summary:
+        return ""
     image = upgrade_product_image(product.get("image", ""))
     if image:
         media = (
@@ -485,10 +559,8 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
     compare_href = f"{base}/compare.html?{_compare_qs(product, overall, label)}"
     # data-description stays for the PDF renderer; the visible paragraph is
     # what readers see. f1d98bd0e dropped both the paragraph and its CSS.
-    summary_html = (
-        f'<p class="warm-product-card__summary">{html_mod.escape(summary)}</p>'
-        if summary.strip() else ""
-    )
+    summary_html = f'<p class="warm-product-card__summary">{html_mod.escape(summary)}</p>'
+
     key = html_mod.escape(reaction_key(product))
     reactions_html = f"""<div class="warm-product-card__reactions" data-reaction-key="{key}">
 <button type="button" class="reaction-btn" data-type="like" aria-label="Like this product"><span class="reaction-icon">&#x1F44D;</span><span class="reaction-count">0</span></button>

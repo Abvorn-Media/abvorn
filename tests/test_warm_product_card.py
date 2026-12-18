@@ -31,9 +31,44 @@ def test_product_card_shows_description_as_visible_summary():
     assert summary.get_text(strip=True) == "Sharp 1080p video with a privacy cover."
 
 
-def test_product_card_without_description_renders_no_empty_paragraph():
-    card = _card("")
-    assert card.select_one("p.warm-product-card__summary") is None
+def test_product_card_without_description_but_real_identity_gets_truthful_snippet():
+    product = {
+        "name": "Test Webcam",
+        "price": "$19.99",
+        "description": "",
+        "image": "https://m.media-amazon.com/images/I/test.jpg",
+        "url": "https://www.amazon.com/dp/B000000001",
+    }
+    html = warm_product_card_html(
+        product,
+        affiliate_url="https://example.com/buy",
+        base="https://abvorn.com",
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    summary = soup.select_one("p.warm-product-card__summary")
+    assert summary is not None
+    text = summary.get_text(" ", strip=True)
+    assert text != "Test Webcam"
+    assert "Test Webcam" in text
+
+
+def test_product_card_without_identity_or_copy_is_not_rendered():
+    html = warm_product_card_html(
+        {"name": "Mystery Thing", "price": "Check price", "description": ""},
+        affiliate_url="",
+        base="https://abvorn.com",
+    )
+    assert html == ""
+
+
+def test_product_card_name_only_description_gets_real_snippet():
+    card = _card("Test Webcam")
+    summary = card.select_one("p.warm-product-card__summary")
+    assert summary is not None
+    text = summary.get_text(" ", strip=True)
+    assert text != "Test Webcam"
+    assert "Test Webcam" in text
+    assert len(text) >= 30
 
 
 def test_reaction_key_uses_explicit_asin():

@@ -227,10 +227,13 @@ def extract_asin(product_url: str) -> str:
 def product_card_html(product, pexels_key="", amazon_tag="", include_compare: bool = True):
     """Minimal product card HTML for standalone deployment use."""
     from abvorn.core.verdict import clean_product_name
+    from src.warm_editorial import card_summary
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price", "Check price")
     _features = product.get("features", [])
-    summary = product.get("description", "")
+    summary = card_summary(product)
+    if not summary:
+        return ""
     product_url = product.get("url", "")
     product_image = product.get("image", "")
     verdict_score = product.get("verdict_score", "")
