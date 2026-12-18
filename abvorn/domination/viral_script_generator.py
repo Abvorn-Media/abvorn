@@ -158,6 +158,18 @@ def _niche_for_template(template: str, niche: str) -> str:
     return _singular_niche_label(label)
 
 
+def _counted_niche(count: int, niche: str) -> str:
+    """Count + noun with correct agreement: '1 TV', '4 TVs'."""
+    label = _humanize_niche(niche)
+    try:
+        n = int(count)
+    except Exception:
+        n = 0
+    if n == 1:
+        return f"1 {_singular_niche_label(label)}"
+    return f"{n} {label}"
+
+
 # Token-level case fixes applied after humanization so brand-ish tokens keep
 # their canonical spelling instead of being flattened by .capitalize().
 _NICHE_CASE_FIXES = {
@@ -246,7 +258,7 @@ class ViralScriptGenerator:
         if products:
             # Honest, product-first hook — references the real comparison set.
             count = len(products)
-            hook_variants.insert(0, f"We compared {count} {_humanize_niche(niche)}. Here's what we'd actually buy.")
+            hook_variants.insert(0, f"We compared {_counted_niche(count, niche)}. Here's what we'd actually buy.")
         learned_hooks = self._learned_hooks(learner, niche, platform)
         persona_variants = self._persona_hooks(niche, persona, len(products or []))
         if persona_variants:
@@ -342,7 +354,7 @@ class ViralScriptGenerator:
 
         if product_count and pain:
             hooks.append(
-                f"Tired of {pain}? We compared {product_count} {niche_label} "
+                f"Tired of {pain}? We compared {_counted_niche(product_count, niche)} "
                 f"so you don\u2019t have to guess. Here\u2019s the pick that finally "
                 f"addresses it."
             )
@@ -406,7 +418,7 @@ class ViralScriptGenerator:
             if want:
                 bits.append(f"and just want {want}")
             compare = (
-                f"we compared {product_count} {niche_label} side by side"
+                f"we compared {_counted_niche(product_count, niche)} side by side"
                 if product_count
                 else f"these {niche_label} got compared side by side"
             )
@@ -420,7 +432,7 @@ class ViralScriptGenerator:
         )
         want_line = f"Most buyers want {want} \u2014 and that\u2019s exactly the bar these {niche_label} were measured against." if want else ""
         compare_line = (
-            f"We compared {product_count} {niche_label} on the specs, prices, and "
+            f"We compared {_counted_niche(product_count, niche)} on the specs, prices, and "
             f"real owner feedback that actually matter."
             if product_count
             else f"These {niche_label} were compared on specs, prices, and real owner feedback."
