@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-18
+Generated: 2026-12-19
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -40,6 +40,7 @@ Generated: 2026-12-18
 - Best 4K Monitors 2026: Top Picks for Gaming, Productivity, and Creative Work — https://abvorn.com/reviews/4k-monitors/best-4k-monitors-2026-top-picks-for-gaming-productivity-and-creative-work-2026-11-30.html
 - Best 4K Monitors 2026: Top Picks for Ultimate Clarity and Performance — https://abvorn.com/reviews/4k-monitors/best-4k-monitors-2026-top-picks-for-ultimate-clarity-and-performance-2026-08-22.html
 - Best 4K Monitors 2026: Top Picks for Work, Gaming, and Creative Tasks — https://abvorn.com/reviews/4k-monitors/best-4k-monitors-2026-top-picks-for-work-gaming-and-creative-tasks-2026-11-05.html
+- Best 4K Monitors 2026: Top Picks for Work, Gaming & Creative Pros — https://abvorn.com/reviews/4k-monitors/best-4k-monitors-2026-top-picks-for-work-gaming-creative-pros-2026-12-18.html
 - Best 4K Monitors of 2026: Dell S2725QS vs S2725QC vs LG 27UP650K-W Compared — https://abvorn.com/reviews/4k-monitors/best-4k-monitors-of-2024-dell-s2725qs-vs-s2725qc-vs-lg-27up650k-w-compared-2026-08-15.html
 - The Ultimate 4K Monitor Buying Guide 2026: Compare Dell S2725QS, Dell S2725QC & LG 27UP650K-W — https://abvorn.com/reviews/4k-monitors/the-ultimate-4k-monitor-buying-guide-2024-compare-dell-s2725qs-dell-s2725qc-lg-27up650k-w-2026-08-10.html
 - The Ultimate 4K Monitor Buying Guide: Compare Top Picks — https://abvorn.com/reviews/4k-monitors/the-ultimate-4k-monitor-buying-guide-compare-top-picks-2026-08-12.html
@@ -1595,7 +1596,7 @@ Generated: 2026-12-18
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best 4K Monitors 2026: Top Picks for Work, Gaming & Creative Pros — https://abvorn.com/reviews/4k-monitors/
+- Best Laptops 2026: Compare, Choose, and Buy — https://abvorn.com/reviews/laptops/
 
 ## Blog
 - Creating a Work Corner in a Shared Room at Home — https://abvorn.com/blog/creating-a-work-corner-in-a-shared-room-at-home/
@@ -1608,6 +1609,7 @@ Generated: 2026-12-18
 - The Rhythm for a Restorative Three-Day City Break — https://abvorn.com/blog/the-rhythm-for-a-restorative-three-day-city-break/
 - The Rhythm of Rest: A Three-Day City Break Guide — https://abvorn.com/blog/the-rhythm-of-rest-a-three-day-city-break-guide/
 - The Three-Day City Break Rhythm That Banks Energy — https://abvorn.com/blog/the-three-day-city-break-rhythm-that-banks-energy/
+- The Three-Day City Break Rhythm That Saves Your Energy — https://abvorn.com/blog/the-three-day-city-break-rhythm-that-saves-your-energy/
 - The Three-Day Rhythm: Rest, Not Rush — https://abvorn.com/blog/the-three-day-rhythm-rest-not-rush/
 
 ## Comparisons
