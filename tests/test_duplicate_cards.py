@@ -35,6 +35,7 @@ def _reviews():
                 "title": f"{slug.title()} Review {i}",
                 "updated": f"2026-09-0{i + 1}",
                 "rel": f"/reviews/{slug}/2026090{i + 1}-review-{i}.html",
+                "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
                 "snippet": "s",
             })
     return out
@@ -111,7 +112,8 @@ def test_category_page_never_renders_the_same_review_twice():
             "updated": f"2026-10-{n:02d}",
             "rel": f"/reviews/tv/guide-{n}.html",
             "snippet": f"Guide number {n} explains the trade-offs in plain words.",
-            "image": "", "score": 8.0, "breakdown": {}, "label": "Great",
+            "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
+            "score": 8.0, "breakdown": {}, "label": "Great",
             "product_name": "Insignia 50 inch",
         }
 

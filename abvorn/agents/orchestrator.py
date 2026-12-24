@@ -366,16 +366,22 @@ class SiteDeployer:
             # card for a page already in the list -- one copy of which has
             # snippet="" and renders with no description at all. Enrich the
             # scanned card instead; its copy is already correct.
+            from src.warm_editorial import has_real_product_image
             scanned_i = seen_by_rel.get(rel)
             if scanned_i is not None:
                 row = reviews[scanned_i]
-                if p.get("image") and not row.get("image"):
-                    row["image"] = p["image"]
+                if p.get("image") and not has_real_product_image(row.get("image")):
+                    if has_real_product_image(p["image"]):
+                        row["image"] = p["image"]
                 if p.get("product_name") and not row.get("product_name"):
                     row["product_name"] = p["product_name"]
                 if quality and not row.get("score"):
                     row["score"] = quality
                 seen[(slug, title)] = scanned_i
+                continue
+            if not has_real_product_image(p.get("image")):
+                logger.info("[SiteDeployer] Skipping card %r: no real product image", title)
+                seen[(slug, title)] = len(reviews)
                 continue
             reviews.append({
                 "slug": slug,
@@ -592,9 +598,10 @@ class SiteDeployer:
             if products and not card_products:
                 logger.warning(
                     "[SiteDeployer] Refusing to publish %s: %d product(s) and "
-                    "none carries a description, so every card would render "
-                    "without its snippet — keeping the currently published "
-                    "page instead of shipping a copy-less product grid",
+                    "none carries real copy and an actual product image, so "
+                    "every card would render without its snippet or with a "
+                    "placeholder — keeping the currently published page "
+                    "instead of shipping a broken product grid",
                     niche, len(products),
                 )
                 return ""

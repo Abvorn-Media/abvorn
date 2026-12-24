@@ -315,10 +315,13 @@ def render_price_sparkline(history: list, width: int = 200, height: int = 60) ->
 
 def product_card_html(product, pexels_key="", amazon_tag=""):
     """HTML for a product card with real Amazon image + affiliate buy button."""
+    from src.warm_editorial import card_summary, has_real_product_image, upgrade_product_image
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price", "Check price")
     features = product.get("features", [])
-    summary = product.get("description", "")
+    summary = card_summary(product)
+    if not summary or not has_real_product_image(upgrade_product_image(product.get("image", ""))):
+        return ""
     product_url = product.get("url", "")
     product_image = product.get("image", "")
     asin = product.get("asin") or _title_slug(name)

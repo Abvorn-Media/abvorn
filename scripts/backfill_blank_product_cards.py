@@ -102,6 +102,23 @@ def _card_details(page, start, end):
     return {"name": name, "asin": asin, "description": description, "tag": tag}
 
 
+def _norm_text(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+
+def _needs_copy(details: dict, fragment: str = "") -> bool:
+    desc = str(details.get("description") or "").strip()
+    name = str(details.get("name") or "").strip()
+    if not desc:
+        return True
+    if bool(name) and _norm_text(desc) == _norm_text(name):
+        return True
+    # Description exists but visible summary element is missing.
+    if desc and fragment and 'class="warm-product-card__summary"' not in fragment:
+        return True
+    return False
+
+
 def repair_page(page, lookup):
     """Return ``(page, {"filled": n, "dropped": n})`` for a published page.
 
@@ -117,8 +134,31 @@ def repair_page(page, lookup):
     last = 0
     for start, end in spans:
         details = _card_details(page, start, end)
-        if details["description"]:
+        fragment = page[start:end]
+        if not _needs_copy(details, fragment):
             continue
+        # Fast path: good description exists but summary element missing.
+        desc = str(details.get("description") or "").strip()
+        name = str(details.get("name") or "").strip()
+        if desc and (not name or _norm_text(desc) != _norm_text(name)) and 'class="warm-product-card__summary"' not in fragment:
+            summary_html = f'<p class="warm-product-card__summary">{html_mod.escape(desc)}</p>\n'
+            # insert after price div if present, else after name
+            ins = fragment.find('</div>', fragment.find('warm-product-card__price'))
+            if ins == -1:
+                ins = fragment.find('</h3>')
+                if ins != -1:
+                    ins = fragment.find('>', ins) + 1
+            if ins != -1:
+                # move to end of the line/div
+                if fragment[ins:ins+6] == '</div>':
+                    ins = ins + 6
+                replacement = fragment[:ins] + "\n" + summary_html + fragment[ins:]
+                pieces.append(page[last:start])
+                pieces.append(replacement)
+                last = end
+                filled += 1
+                continue
+
         product = lookup({"name": details["name"], "asin": details["asin"]})
         if product and title_matches(details["name"], product.get("name", "")):
             tag = (
@@ -131,6 +171,33 @@ def repair_page(page, lookup):
                 affiliate_url=affiliate_url(product.get("url", ""), tag),
             )
             if replacement:
+                pieces.append(page[last:start])
+                pieces.append(replacement)
+                last = end
+                filled += 1
+                continue
+        # No catalog match: for verifiable name-only cards, keep the real
+        # product but replace the duplicate-name snippet with a truthful note.
+        if details.get("asin") or details.get("name"):
+            tag = details["tag"] or os.environ.get("AMAZON_TAG") or DEFAULT_TAG
+            frag = page[start:end]
+            img_m = re.search(r'<img[^>]+src="([^"]+)"', frag)
+            price_m = re.search(r'class="warm-product-card__price">([^<]*)<', frag)
+            url_m = re.search(r'href="(https://www\.amazon\.com[^"]+)"', frag)
+            existing_img = html_mod.unescape(img_m.group(1)) if img_m else ""
+            existing_price = html_mod.unescape(price_m.group(1)).strip() if price_m else "Check price"
+            existing_url = html_mod.unescape(url_m.group(1)) if url_m else (f"https://www.amazon.com/dp/{details['asin']}" if details.get('asin') else "")
+            fallback = {
+                "name": details["name"],
+                "asin": details.get("asin", ""),
+                "url": existing_url,
+                "price": existing_price or "Check price",
+                "image": existing_img,
+                "description": "",
+            }
+            aff = affiliate_url(fallback.get("url", ""), tag) if fallback.get("url") else ""
+            replacement = warm_product_card_html(fallback, affiliate_url=aff)
+            if replacement and (details.get("asin") or (details.get("name") and existing_url)):
                 pieces.append(page[last:start])
                 pieces.append(replacement)
                 last = end
@@ -177,16 +244,24 @@ def main(argv=None):
         "--path", type=Path, action="append", default=[],
         help="repair only these files (default: every card page under --root)",
     )
+    parser.add_argument(
+        "--no-catalog", action="store_true",
+        help="skip Amazon catalog lookup; use truthful fallback for verifiable cards",
+    )
     args = parser.parse_args(argv)
 
-    from abvorn.core.amazon_catalog import AmazonCatalogClient
-    from abvorn.core.secrets import load_secrets
+    if args.no_catalog:
+        lookup = lambda card: None
+    else:
+        from abvorn.core.amazon_catalog import AmazonCatalogClient
+        from abvorn.core.secrets import load_secrets
 
-    client = AmazonCatalogClient(load_secrets().get("OPENWEB_NINJA_KEY", ""))
-    if not client.available:
-        print("OPENWEB_NINJA_KEY is not configured; cannot verify products")
-        return 2
-    lookup = catalog_lookup(client)
+        client = AmazonCatalogClient(load_secrets().get("OPENWEB_NINJA_KEY", ""))
+        if not client.available:
+            print("OPENWEB_NINJA_KEY is not configured; using truthful fallback for verifiable name-only cards")
+            lookup = lambda card: None
+        else:
+            lookup = catalog_lookup(client)
 
     paths = args.path or sorted(args.root.rglob("*.html"))
     changed = []
@@ -205,7 +280,15 @@ def main(argv=None):
             f"{path}: filled {stats['filled']}, dropped {stats['dropped']}"
         )
         if args.apply:
-            write_checked(path, updated, label=str(path))
+            try:
+                write_checked(path, updated, label=str(path))
+            except Exception as exc:
+                print(f"SKIP {path}: {exc}")
+                totals["filled"] -= stats["filled"]
+                totals["dropped"] -= stats["dropped"]
+                if changed and changed[-1] == path:
+                    changed.pop()
+                continue
 
     verb = "APPLIED" if args.apply else "DRY RUN"
     print(

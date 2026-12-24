@@ -303,6 +303,7 @@ def test_card_renders_no_markup_and_ends_on_a_sentence():
             "name": "TV",
             "title": "2026 TV Buying Guide",
             "rel": "/reviews/tv/buy.html",
+            "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
             "snippet": (
                 "<p>Mini-LED beats OLED for HDR. "
                 "It holds brightness in a bright living room. "
@@ -327,6 +328,7 @@ def test_featured_card_gets_more_copy_than_a_regular_card():
         "name": "TV",
         "title": "2026 TV Buying Guide",
         "rel": "/reviews/tv/buy.html",
+        "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
         "snippet": (
             "Mini-LED beats OLED for HDR in a bright room. "
             "It sustains peak brightness without clipping highlights. "
@@ -355,6 +357,7 @@ def test_card_without_usable_copy_renders_no_empty_snippet():
             "slug": "tv",
             "name": "TV",
             "title": "Coming soon",
+            "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
             "snippet": "",
             "score": None,
         },

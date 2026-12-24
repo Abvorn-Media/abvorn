@@ -38,12 +38,26 @@ BLANK_CARD = """<div class="warm-product-card" data-description="">
 </div>
 </div>"""
 
+BLANK_CARD_WITH_IMAGE = BLANK_CARD.replace(
+    '<div class="warm-product-card__media"><span style="color:var(--clr-mid-gray);font-size:.8rem;text-align:center;padding:20px">Product</span></div>',
+    '<div class="warm-product-card__media"><img src="https://m.media-amazon.com/images/I/q20i.jpg" alt="Soundcore by Anker Q20i Hybrid Active Noise Cancelling Headphones" loading="lazy" width="400" height="400"></div>',
+)
+
 PAGE = (
     "<html><head><style>.warm-product-card__summary{color:#5a5146}</style></head><body>"
     '<div class="warm-product-section">\n'
     + GOOD_CARD
     + "\n"
     + BLANK_CARD
+    + "\n</div><footer>site footer</footer></body></html>"
+)
+
+PAGE_WITH_IMAGE = (
+    "<html><head><style>.warm-product-card__summary{color:#5a5146}</style></head><body>"
+    '<div class="warm-product-section">\n'
+    + GOOD_CARD
+    + "\n"
+    + BLANK_CARD_WITH_IMAGE
     + "\n</div><footer>site footer</footer></body></html>"
 )
 
@@ -85,15 +99,30 @@ def test_blank_card_is_rewritten_with_official_product_data():
     assert 'data-description=""' not in updated
 
 
-def test_unverifiable_card_is_removed_instead_of_shipped_blank():
-    updated, stats = repair_page(PAGE, lambda card: None)
+def test_unverifiable_card_with_identity_gets_truthful_fallback_not_dropped():
+    updated, stats = repair_page(PAGE_WITH_IMAGE, lambda card: None)
 
+    assert stats == {"filled": 1, "dropped": 0}
+    assert "Soundcore by Anker Q20i" in updated
+    assert 'data-description=""' not in updated
+    # Must not repeat the name as the visible snippet.
+    assert 'class="warm-product-card__summary"' in updated
+    # The real product identity/CTA must survive.
+    assert 'B0C3HCD34R' in updated
+    assert updated.count('class="warm-product-card"') == 2
+    assert "site footer" in updated
+
+
+def test_unverifiable_card_without_identity_is_removed():
+    page = '''<html><body><div class="warm-product-section">
+<div class="warm-product-card" data-description="">
+<h3 class="warm-product-card__name">Mystery Thing</h3>
+<div class="warm-product-card__price">Check price</div>
+</div>
+</div></body></html>'''
+    updated, stats = repair_page(page, lambda card: None)
     assert stats == {"filled": 0, "dropped": 1}
-    assert "Soundcore by Anker Q20i" not in updated
-    assert "Good Cam" in updated
-    assert updated.count('class="warm-product-card"') == 1
-    assert updated.rstrip().endswith("</html>")
-    assert "site footer" in updated, "card removal must not eat the rest of the page"
+    assert "Mystery Thing" not in updated
 
 
 def test_cards_with_copy_are_untouched_and_repair_is_idempotent():

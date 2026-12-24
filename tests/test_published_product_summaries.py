@@ -1,9 +1,10 @@
-"""Guard: every published product card must show its description to readers.
+"""Guard: every published product card must show real copy and a real photo.
 
 The snippet regression happened once through a generator change and again
 because a backfill only covered the pages in its own branch tree. This test
 checks the published tree itself, so a stale branch merge cannot ship cards
-whose copy is still hidden in data-description.
+whose copy is still hidden in data-description, repeated from the product name,
+corrupted, or whose image is a generic fallback.
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,13 +16,24 @@ REVIEW_PAGES = ROOT / "docs" / "reviews"
 CSS_MARKER = ".warm-product-card__summary{"
 CARD_RE = re.compile(r'<div class="warm-product-card"')
 DESC_RE = re.compile(r'\sdata-description="([^"]*)"')
+NAME_RE = re.compile(r'<h3 class="warm-product-card__name">(.*?)</h3>', re.S)
 SUMMARY_RE = re.compile(
     r'<p class="warm-product-card__summary">(.*?)</p>', re.S
 )
+IMAGE_RE = re.compile(
+    r'<div class="warm-product-card__media"><img[^>]+src="([^"]+)"'
+)
+MOJIBAKE_SIGNATURES = ("\ufffd", "â€", "Ã¢", "Â")
 
 
 def _normalized(text):
     return " ".join(html_mod.unescape(text).split())
+
+
+def _name_only(desc, name):
+    d = re.sub(r'[^a-z0-9]+', ' ', _normalized(desc).lower()).strip()
+    n = re.sub(r'[^a-z0-9]+', ' ', _normalized(name).lower()).strip()
+    return bool(d) and d == n
 
 
 def _check_page(path):
@@ -44,14 +56,26 @@ def _check_page(path):
             )
             continue
         description = _normalized(desc_match.group(1))
+        name_match = NAME_RE.search(fragment)
+        name = _normalized(name_match.group(1)) if name_match else ""
         if not description:
             # This is the shape that shipped 9 blank cards on 5 pages: a card
             # for a partial product payload (name only) has an empty
-            # data-description and therefore no visible snippet. It used to be
-            # skipped here, so the guard never saw it.
+            # data-description and therefore no visible snippet.
             problems.append(
                 f"{path.relative_to(ROOT)}: card has no product copy "
                 "(empty data-description)"
+            )
+            continue
+        if name and _name_only(description, name):
+            problems.append(
+                f"{path.relative_to(ROOT)}: card summary repeats product name "
+                f"({name[:80]!r})"
+            )
+            continue
+        if any(sig in description for sig in MOJIBAKE_SIGNATURES):
+            problems.append(
+                f"{path.relative_to(ROOT)}: card summary has encoding corruption"
             )
             continue
         summary = SUMMARY_RE.search(fragment)
@@ -62,6 +86,20 @@ def _check_page(path):
                 f"{path.relative_to(ROOT)}: visible summary differs from "
                 "data-description"
             )
+        elif name and _name_only(summary.group(1), name):
+            problems.append(
+                f"{path.relative_to(ROOT)}: visible summary repeats product name "
+                f"({name[:80]!r})"
+            )
+        image_match = IMAGE_RE.search(fragment)
+        if not image_match:
+            problems.append(f"{path.relative_to(ROOT)}: card has no product image")
+        else:
+            src = html_mod.unescape(image_match.group(1)).strip()
+            if not src.lower().startswith(("http://", "https://")) or "/assets/" in src:
+                problems.append(
+                    f"{path.relative_to(ROOT)}: card uses generic/missing image {src[:80]!r}"
+                )
     return problems, len(starts)
 
 

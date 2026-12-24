@@ -9,6 +9,7 @@ def _card():
         "slug": "best-webcam",
         "title": "Best Webcams",
         "name": "Test Webcam",
+        "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
         "snippet": "We tested eight webcams.",
     }
     html = review_card(item, "Webcams", "https://abvorn.com")
@@ -28,6 +29,7 @@ def test_review_card_escapes_slug_in_reaction_attributes():
         "slug": 'best"webcam',
         "title": "Best Webcams",
         "name": "Test Webcam",
+        "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
         "snippet": "We tested eight webcams.",
     }
     html = review_card(item, "Webcams", "https://abvorn.com")
