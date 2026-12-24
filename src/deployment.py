@@ -254,10 +254,13 @@ def extract_asin(product_url: str) -> str:
 def product_card_html(product, pexels_key="", amazon_tag="", include_compare: bool = True):
     """Minimal product card HTML for standalone deployment use."""
     from abvorn.core.verdict import clean_product_name
+    from src.warm_editorial import card_summary, has_real_product_image
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price", "Check price")
     _features = product.get("features", [])
-    summary = product.get("description", "")
+    summary = card_summary(product)
+    if not summary or not has_real_product_image(product.get("image", "")):
+        return ""
     product_url = product.get("url", "")
     product_image = product.get("image", "")
     verdict_score = product.get("verdict_score", "")
@@ -911,7 +914,8 @@ def page_has_products(html: str) -> bool:
     pages (reviews/wireless-earbuds/index.html) carry the product set only in
     the RPS JSON, so the /dp/ check alone is not sufficient.
     """
-    if _AMAZON_DP_RE.search(html) or _COMPARE_ASIN_RE.search(html):
+    if ('class="warm-product-card"' in html
+            or _AMAZON_DP_RE.search(html) or _COMPARE_ASIN_RE.search(html)):
         return True
     m = _RPS_DATA_RE.search(html)
     if m:
@@ -1009,6 +1013,15 @@ def scan_published_reviews(docs_dir="docs"):
                     m = _NICHE_HERO_IMG_RE.search(html)
                 if m:
                     hero_img = html_mod.unescape(m.group(1))
+            if not hero_img:
+                from src.warm_editorial import has_real_product_image
+                m_prod = re.search(
+                    r'warm-product-card__media"><img[^>]+src="([^"]+)"', html
+                )
+                if m_prod:
+                    cand = html_mod.unescape(m_prod.group(1))
+                    if has_real_product_image(cand):
+                        hero_img = cand
             breakdown, bd_overall, bd_label, bd_product = _parse_verdict_data(html)
             # Dated article pages carry the niche's canonical verdict from
             # index.html as fallback, so hero cards always have criteria.
@@ -1251,6 +1264,11 @@ def review_card(item, category, b, featured=False):
     universal photography treatment carries through to cards; falls back to the
     generated niche hero image otherwise.
     """
+    from src.warm_editorial import has_real_product_image
+    if not has_real_product_image(item.get("image")):
+        # Generic /assets/<niche>.png artwork is not the product. Omit the card
+        # rather than ship a wrong image on the homepage or a niche hub.
+        return ""
     title = html_mod.escape(item["title"])
     _slug = item.get("slug", "")
     _rel = item.get("rel")
@@ -1270,10 +1288,7 @@ def review_card(item, category, b, featured=False):
     snippet_html = (
         f'<p class="review-card__snippet">{html_mod.escape(snippet)}</p>' if snippet else ""
     )
-    if item.get("image"):
-        card_img = product_shot_html(item["image"], item["title"], size="card")
-    else:
-        card_img = f'<img src="{review_img(item["slug"], b)}" alt="{title}" loading="lazy">'
+    card_img = product_shot_html(item["image"], item["title"], size="card")
 
     # Verdict score badge — the single strongest trust signal on the card.
     score = item.get("score")

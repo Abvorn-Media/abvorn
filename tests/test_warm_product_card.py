@@ -47,7 +47,9 @@ def test_product_card_without_description_is_not_rendered():
     assert html == ""
 
 
-def test_product_card_with_whitespace_description_is_not_rendered():
+def test_product_card_with_whitespace_description_gets_truthful_snippet():
+    """A verifiable product with no catalog copy still gets honest, non-duplicate
+    copy instead of a blank card or a repeated product name."""
     html = warm_product_card_html(
         {
             "name": "Soundcore by Anker Q20i",
@@ -58,7 +60,14 @@ def test_product_card_with_whitespace_description_is_not_rendered():
         affiliate_url="https://www.amazon.com/dp/B0C3HCD34R",
         base="https://abvorn.com",
     )
-    assert html == ""
+    card = BeautifulSoup(html, "html.parser").select_one("div.warm-product-card")
+    assert card is not None
+    summary = card.select_one("p.warm-product-card__summary")
+    assert summary is not None
+    text = summary.get_text(" ", strip=True)
+    assert text != "Soundcore by Anker Q20i"
+    assert "Soundcore by Anker Q20i" in text
+    assert "Amazon" in text
 
 
 def test_build_article_page_omits_partial_product_cards():
@@ -128,3 +137,14 @@ def test_product_card_renders_clickable_reactions_keyed_to_product():
     assert all(b.get("type") == "button" for b in buttons)
     counts = [b.select_one(".reaction-count") for b in buttons]
     assert [c.get_text(strip=True) for c in counts] == ["0", "0"]
+
+
+def test_product_card_name_only_description_gets_real_snippet():
+    card = _card("Test Webcam")
+    summary = card.select_one("p.warm-product-card__summary")
+    assert summary is not None
+    text = summary.get_text(" ", strip=True)
+    assert text != "Test Webcam"
+    assert "Test Webcam" in text
+    assert len(text) >= 30
+    assert "\ufffd" not in text and "â€" not in text

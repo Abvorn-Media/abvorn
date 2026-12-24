@@ -459,23 +459,82 @@ def warm_hero_pick_html(product, overall, label, affiliate_url, base="", niche_s
     </aside>"""
 
 
+def _norm_card_text(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+
+def has_real_product_image(url):
+    """True only for an external product photo, never generic site artwork.
+
+    A missing photo used to make warm cards fall back to a "Product" placeholder
+    and hub review cards fall back to /assets/<niche>.png or hero/<niche>.jpg.
+    Neither is the actual product, so both are rejected here.
+    """
+    value = str(url or "").strip()
+    if not value.lower().startswith(("http://", "https://")):
+        return False
+    if "/assets/" in value or "hero-home" in value:
+        return False
+    return True
+
+
+def _structured_summary(product, name):
+    features = [str(f).strip() for f in (product.get("features") or []) if str(f).strip()]
+    if features:
+        joined = ". ".join(features[:3])
+        if not joined.endswith("."):
+            joined += "."
+        return f"{name}. {joined}" if name else joined
+    rating = str(product.get("rating") or "").strip()
+    count = product.get("ratings_count") or product.get("reviews_count") or ""
+    price = str(product.get("price") or "").strip()
+    bits = []
+    if rating:
+        bits.append(f"Rated {rating}/5" + (f" from {count} reviews" if count else " by Amazon shoppers"))
+    if price and price.lower() not in {"check price", "n/a", "", "none"}:
+        bits.append(f"listed at {price}")
+    if bits and name:
+        return f"{name} - " + ", ".join(bits) + "."
+    if bits:
+        return ", ".join(bits).capitalize() + "."
+    return ""
+
+
 def card_summary(product):
     """Visible snippet for a product card, or "" when the payload has none.
 
     Catalog sources (Open Web Ninja, amazon_catalog, Tavily) always set
     ``description``. A payload without one is partial — name only, sometimes a
     url — and a card built from it used to ship as a blank tile with
-    ``data-description=""``. Keep the definition in one place so the renderer,
-    the page builder and the publish gate agree on what is renderable.
+    ``data-description=""``. A description that merely repeats the product name
+    is equally invalid: it rendered as duplicate name text. Keep the definition
+    in one place so the renderer, the page builder and the publish gate agree
+    on what is renderable.
     """
-    return str((product or {}).get("description") or "").strip()
+    product = product or {}
+    name = str(product.get("name") or "").strip()
+    desc = str(product.get("description") or "").strip()
+    has_identity = any(str(product.get(k) or "").strip() for k in ("asin", "image", "url"))
+
+    if not desc or (name and _norm_card_text(desc) == _norm_card_text(name)):
+        structured = _structured_summary(product, name)
+        if structured:
+            return structured
+        if name and has_identity:
+            return f"{name} - see current price, specs, and availability on Amazon."
+        return ""
+
+    # Real description: keep it (stray replacement chars are repaired upstream).
+    return desc
 
 
 def card_ready_products(products):
-    """Products that can render a complete card (i.e. carry visible copy)."""
+    """Products that can render a complete card (real copy AND real photo)."""
     return [
         product for product in (products or [])
-        if isinstance(product, dict) and card_summary(product)
+        if isinstance(product, dict)
+        and card_summary(product)
+        and has_real_product_image(upgrade_product_image(product.get("image", "")))
     ]
 
 
@@ -491,21 +550,15 @@ def warm_product_card_html(product, affiliate_url="", base="", overall="", label
     name = clean_product_name(product.get("name", "Product"))
     price = product.get("price") or "Check price"
     summary = card_summary(product)
-    # No summary, no card. A partial payload (name/url only) must never render a
-    # snippet-less tile; callers filter with card_ready_products().
-    if not summary:
-        return ""
     image = upgrade_product_image(product.get("image", ""))
-    if image:
-        media = (
-            f'<div class="warm-product-card__media"><img src="{html_mod.escape(image)}" '
-            f'alt="{html_mod.escape(name)}" loading="lazy" width="400" height="400"></div>'
-        )
-    else:
-        media = (
-            '<div class="warm-product-card__media"><span style="color:var(--clr-mid-gray);'
-            'font-size:.8rem;text-align:center;padding:20px">Product</span></div>'
-        )
+    # No copy or no actual product photo: no card. Never ship a "Product"
+    # placeholder tile or a duplicated product name as the visible snippet.
+    if not summary or not has_real_product_image(image):
+        return ""
+    media = (
+        f'<div class="warm-product-card__media"><img src="{html_mod.escape(image)}" '
+        f'alt="{html_mod.escape(name)}" loading="lazy" width="400" height="400"></div>'
+    )
     compare_href = f"{base}/compare.html?{_compare_qs(product, overall, label)}"
     # data-description stays for the PDF renderer; the visible paragraph is
     # what readers see. f1d98bd0e dropped both the paragraph and its CSS.
