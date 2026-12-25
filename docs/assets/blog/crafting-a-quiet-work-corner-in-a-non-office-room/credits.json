@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "file": "assets/blog/crafting-a-quiet-work-corner-in-a-non-office-room/hero.jpg",
+    "query": "sunlit bedroom corner with a small desk and laptop",
+    "alt": "A woman intensely working on a laptop at her home office desk, surrounded by decor.",
+    "caption": "",
+    "photo_id": 35730080,
+    "photographer": "khezez  | خزاز",
+    "photographer_url": "https://www.pexels.com/@khezez",
+    "pexels_url": "https://www.pexels.com/photo/focused-woman-working-at-home-desk-with-laptop-35730080/",
+    "width": 9504,
+    "height": 6336,
+    "source": "Pexels",
+    "fetched": "2026-12-25T14:28:38"
+  },
+  "01": {
+    "file": "assets/blog/crafting-a-quiet-work-corner-in-a-non-office-room/01.jpg",
+    "query": "cozy kitchen table at midday with a laptop and notebook",
+    "alt": "Comfortable home office setup featuring a laptop, house plants, and stationery on a wooden desk.",
+    "caption": "Comfortable home office setup featuring a laptop, house plants, and stationery on a wooden desk.",
+    "photo_id": 7888648,
+    "photographer": "RDNE Stock project",
+    "photographer_url": "https://www.pexels.com/@rdne",
+    "pexels_url": "https://www.pexels.com/photo/laptop-on-desk-7888648/",
+    "width": 6622,
+    "height": 4415,
+    "source": "Pexels",
+    "fetched": "2026-12-25T14:28:39"
+  },
+  "02": {
+    "file": "assets/blog/crafting-a-quiet-work-corner-in-a-non-office-room/02.jpg",
+    "query": "soft rug under a work desk near a window in the evening",
+    "alt": "Bright and stylish home office with modern decor, featuring elegant furniture and a large window.",
+    "caption": "Bright and stylish home office with modern decor, featuring elegant furniture and a large window.",
+    "photo_id": 36777844,
+    "photographer": "Curtis Adams",
+    "photographer_url": "https://www.pexels.com/@curtis-adams-1694007",
+    "pexels_url": "https://www.pexels.com/photo/modern-home-office-interior-with-stylish-decor-36777844/",
+    "width": 8000,
+    "height": 5336,
+    "source": "Pexels",
+    "fetched": "2026-12-25T14:28:40"
+  }
+}
