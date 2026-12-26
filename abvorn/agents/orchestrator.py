@@ -340,22 +340,37 @@ class SiteDeployer:
                         continue
                 except Exception as e:
                     logger.warning(f"[SiteDeployer] Could not verify {rel} (fail-open): {e}")
+            # Read the published article when the deployer can serve remote
+            # content. The daemon pushes via the GitHub API without updating
+            # docs/ locally, so a state-only row has no local page to supply
+            # either its product gate or its card snippet.
+            remote_html = ""
+            read_file = getattr(self.deployer, "read_file", None)
+            if read_file is not None:
+                try:
+                    content = read_file(f"reviews/{slug}/{filename}")
+                    if isinstance(content, str):
+                        remote_html = content
+                except Exception as e:
+                    logger.warning(f"[SiteDeployer] Could not read {rel} (fail-open): {e}")
             # A state row can outlive its article page. scan_published_reviews()
             # already drops pages with no real product (page_has_products), but
             # this fallback only checked file_exists(). Product-less shells -- the
             # two TV "first-time buyer" pages, with no ASIN/product card/Amazon
             # image -- therefore still got cards with image="", which rendered the
             # generic niche artwork instead of a real product photo. Apply the
-            # same product gate here. A page not yet mirrored into docs/ fails
-            # open: the remote file_exists gate above already confirmed it exists.
+            # same product gate here, against the remote page when docs/ lags.
             local_page = os.path.join(self.docs_dir, "reviews", slug, filename.lstrip("/"))
+            page_html = ""
             if os.path.isfile(local_page):
                 try:
                     with open(local_page, encoding="utf-8", errors="replace") as fh:
-                        has_products = page_has_products(fh.read())
+                        page_html = fh.read()
                 except OSError:
-                    has_products = True
-                if not has_products:
+                    page_html = ""
+            page_html = page_html or remote_html
+            if page_html:
+                if not page_has_products(page_html):
                     logger.info("[SiteDeployer] Skipping card %r: page has no products", title)
                     seen[(slug, title)] = len(reviews)
                     continue
@@ -383,13 +398,28 @@ class SiteDeployer:
                 logger.info("[SiteDeployer] Skipping card %r: no real product image", title)
                 seen[(slug, title)] = len(reviews)
                 continue
+            # Never append a name-only tile. Prefer the published page's meta
+            # description, then its prose; if neither is available, omit the
+            # card rather than render a title with no snippet.
+            from src.deployment import review_snippet, _plain_copy
+            import html as html_mod
+            md = re.search(r'<meta name="description" content="([^"]*)"', page_html or "")
+            snippet = _plain_copy(html_mod.unescape(md.group(1))) if md else ""
+            if not snippet:
+                snippet = review_snippet(page_html or "")
+            if not snippet:
+                snippet = _plain_copy(p.get("snippet") or "")
+            if not snippet:
+                logger.info("[SiteDeployer] Skipping card %r: no published copy", title)
+                seen[(slug, title)] = len(reviews)
+                continue
             reviews.append({
                 "slug": slug,
                 "name": self._niche_name(slug),
                 "title": title,
                 "updated": (p.get("created_at") or "")[:10] or today,
                 "rel": rel,
-                "snippet": "",
+                "snippet": snippet,
                 "image": p.get("image") or "",
                 "score": quality if quality else None,
                 "breakdown": {},

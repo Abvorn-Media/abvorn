@@ -1285,6 +1285,11 @@ def review_card(item, category, b, featured=False):
     # card is markup until proven otherwise.
     cleaned = _plain_copy(raw_snippet) if raw_snippet else ""
     snippet = _complete_sentences(cleaned, budget, cap) if cleaned else ""
+    if not snippet:
+        # A card with a real photo but no usable copy is a name-only tile.
+        # Omit it instead of shipping an empty snippet block on the homepage
+        # or a niche hub.
+        return ""
     snippet_html = (
         f'<p class="review-card__snippet">{html_mod.escape(snippet)}</p>' if snippet else ""
     )

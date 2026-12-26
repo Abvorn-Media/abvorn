@@ -176,6 +176,39 @@ class GitHubDeployer:
         rel = repo_relative_path.replace("\\", "/")
         return rel.lstrip("/") in self._remote_paths()
 
+    def read_file(self, repo_relative_path: str) -> str:
+        """UTF-8 text of a file on the remote branch, or "" when absent.
+
+        The daemon deploys through the GitHub API without updating its local
+        docs/ tree, so state-post cards whose article is not in the local scan
+        still need the published page's copy to avoid rendering as name-only
+        tiles. Cached per path for the life of the deployer. Real transport
+        errors raise so callers can fail open.
+        """
+        import base64
+        from github import Github
+
+        rel = repo_relative_path.replace("\\", "/").lstrip("/")
+        cache = getattr(self, "_file_cache", None)
+        if cache is None:
+            cache = self._file_cache = {}
+        if rel in cache:
+            return cache[rel]
+        g = Github(self.token)
+        repo = g.get_repo(self.repo)
+        ref_name = self._branch_ref_name(repo)
+        repo_path = (str(self.site_dir) + "/" + rel).replace("\\", "/")
+        try:
+            content = repo.get_contents(repo_path, ref=ref_name)
+        except Exception as exc:
+            if getattr(exc, "status", None) == 404:
+                cache[rel] = ""
+                return ""
+            raise
+        text = base64.b64decode(content.content).decode("utf-8", "replace")
+        cache[rel] = text
+        return text
+
     def _branch_ref_name(self, repo) -> str:
         """The ref to deploy onto, falling back to main if the configured
         branch does not exist."""

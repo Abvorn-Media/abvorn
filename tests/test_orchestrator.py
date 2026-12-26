@@ -11,6 +11,19 @@ def _deployer():
     return d
 
 
+def _published_article_html():
+    """Minimal published review page: a real product and informative prose."""
+    return (
+        '<html><head><meta name="description" '
+        'content="Hands-on review covering build quality, battery life, and value '
+        'for money, with measured results and a clear verdict."></head>'
+        '<body><h1>Published Review</h1>'
+        '<a href="https://www.amazon.com/dp/B000000001?tag=viraltestco-20">Buy</a>'
+        '<p>We tested the product in everyday conditions and compared it with '
+        'the alternatives in this price range.</p></body></html>'
+    )
+
+
 def test_deploy_root_index_skips_when_empty_state():
     """With no niches or posts the daemon must not deploy a 'coming soon' homepage."""
     deployer = _deployer()
@@ -31,6 +44,9 @@ def test_reviews_gates_phantom_post_cards():
             }
         def file_exists(self, rel):
             return rel.lstrip("/") in self.existing
+
+        def read_file(self, rel):
+            return _published_article_html() if self.file_exists(rel) else ""
 
     sd = SiteDeployer(ExistenceDeployer(), None)
     posts = [
@@ -155,6 +171,9 @@ def test_reviews_skips_posts_with_no_article_page():
         def file_exists(self, rel):
             return True
 
+        def read_file(self, rel):
+            return _published_article_html()
+
     sd = SiteDeployer(EverythingExists(), None)
     posts = [
         # soft-unpublished: page deleted, filename cleared
@@ -218,6 +237,7 @@ def test_deploy_category_page_deploys_with_posts():
 def test_deploy_category_page_links_article_file():
     """Read-full-review link must point at the article file when recorded."""
     deployer = _deployer()
+    deployer.read_file.return_value = _published_article_html()
     sd = SiteDeployer(deployer, None)
     ok = sd.deploy_category_page("tv", posts=[{
         "title": "Insignia 50 Fire TV Review",
@@ -234,6 +254,7 @@ def test_deploy_category_page_links_article_file():
 def test_deploy_category_hub_writes_canonical_reviews_path():
     """Brand-new category hubs deploy at the canonical /reviews/<niche>/ location."""
     deployer = _deployer()
+    deployer.read_file.return_value = _published_article_html()
     sd = SiteDeployer(deployer, None)
     ok = sd.deploy_category_hub("tv", posts=[{
         "title": "Insignia 50 Fire TV Review",
@@ -767,6 +788,9 @@ def test_two_state_posts_for_one_page_produce_one_card(monkeypatch):
         def file_exists(self, rel):
             return True
 
+        def read_file(self, rel):
+            return _published_article_html()
+
     sd = SiteDeployer(Deployer(), None)
     posts = [
         {"niche_slug": "tv", "title": "Insignia 55 F50 Smart TV Buyer Guide",
@@ -782,3 +806,56 @@ def test_two_state_posts_for_one_page_produce_one_card(monkeypatch):
     assert len(out) == 1, "duplicate state rows minted two cards for one page"
     assert out[0]["rel"] == "/reviews/tv/insignia-55.html"
     assert out[0]["image"] == "https://example.com/insignia.jpg"
+
+
+def test_state_post_snippet_is_read_from_remote_article(monkeypatch):
+    """A state-only review card must carry real copy from its published page.
+
+    The daemon pushes HTML straight to GitHub, so docs/ on the VPS lags behind.
+    When a state post points at a remote page that is not in the local scan,
+    _reviews() used to append it with snippet="" -- and review_card() then
+    rendered a name-only tile on the live homepage and hub.
+    """
+    monkeypatch.setattr("src.deployment.scan_published_reviews", lambda *a, **k: [])
+
+    article = (
+        '<html><head><meta name="description" '
+        'content="Compare the Insignia 55-inch F50 and LG 55-inch smart TVs on '
+        'HDR brightness, gaming latency, and value for money."></head>'
+        '<body><h1>Insignia 55 F50 Smart TV Review</h1>'
+        '<a href="https://www.amazon.com/dp/B000000001?tag=viraltestco-20">Buy</a>'
+        '<div class="warm-product-card__media"><img '
+        'src="https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg"></div>'
+        '<p>We measured input lag and peak brightness in a bright living room. '
+        'The F50 holds its price well for budget buyers.</p></body></html>'
+    )
+
+    class Deployer:
+        def __init__(self):
+            self.read = []
+
+        def file_exists(self, rel):
+            return True
+
+        def read_file(self, rel):
+            self.read.append(rel)
+            return article
+
+    deployer = Deployer()
+    sd = SiteDeployer(deployer, None)
+    posts = [{
+        "niche_slug": "tv",
+        "title": "Insignia 55 F50 Smart TV Buyer Guide",
+        "filename": "insignia-55.html",
+        "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
+        "created_at": "2026-12-26T07:37:55",
+    }]
+
+    out = sd._reviews(["tv"], posts)
+    assert len(out) == 1
+    assert deployer.read == ["reviews/tv/insignia-55.html"]
+    assert out[0]["snippet"].strip(), "card has no snippet"
+    assert "Insignia" in out[0]["snippet"]
+    from src.deployment import review_card
+    html = review_card(out[0], "Computing & Monitors", "https://abvorn.com")
+    assert '<p class="review-card__snippet">' in html

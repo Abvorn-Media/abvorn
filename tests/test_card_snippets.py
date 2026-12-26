@@ -351,7 +351,14 @@ def test_featured_card_gets_more_copy_than_a_regular_card():
     assert TERMINAL.search(r) and TERMINAL.search(f)
 
 
-def test_card_without_usable_copy_renders_no_empty_snippet():
+def test_card_without_usable_copy_is_omitted_entirely():
+    """A card with a real photo but no snippet must not ship as name-only copy.
+
+    State-post fallback rows can carry an empty snippet when their article page
+    is not in the local docs tree; review_card() used to emit the whole card
+    with no <p class="review-card__snippet"> at all, leaving a title-only tile
+    on the homepage and niche hubs.
+    """
     html = review_card(
         {
             "slug": "tv",
@@ -364,8 +371,8 @@ def test_card_without_usable_copy_renders_no_empty_snippet():
         "TV",
         "",
     )
+    assert html == ""
     assert '<p class="review-card__snippet">' not in html
-    assert 'class="review-card__snippet"></p>' not in html
 
 
 def test_line_clamp_can_show_the_card_budget():

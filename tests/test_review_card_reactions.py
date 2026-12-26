@@ -10,7 +10,7 @@ def _card():
         "title": "Best Webcams",
         "name": "Test Webcam",
         "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
-        "snippet": "We tested eight webcams.",
+        "snippet": "We tested eight webcams in low light. The best pick balances sharp video with a clean microphone.",
     }
     html = review_card(item, "Webcams", "https://abvorn.com")
     return BeautifulSoup(html, "html.parser").select_one(".review-card__reactions")
@@ -30,7 +30,7 @@ def test_review_card_escapes_slug_in_reaction_attributes():
         "title": "Best Webcams",
         "name": "Test Webcam",
         "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
-        "snippet": "We tested eight webcams.",
+        "snippet": "We tested eight webcams in low light. The best pick balances sharp video with a clean microphone.",
     }
     html = review_card(item, "Webcams", "https://abvorn.com")
     box = BeautifulSoup(html, "html.parser").select_one(".review-card__reactions")
