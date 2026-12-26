@@ -36,7 +36,10 @@ def _reviews():
                 "updated": f"2026-09-0{i + 1}",
                 "rel": f"/reviews/{slug}/2026090{i + 1}-review-{i}.html",
                 "image": "https://m.media-amazon.com/images/I/71TEST._AC_SL1500_.jpg",
-                "snippet": "s",
+                "snippet": (
+                    "We measured brightness, contrast, and input lag across the range. "
+                    "The mid-tier pick offers the best balance for most buyers."
+                ),
             })
     return out
 
