@@ -43,7 +43,8 @@ def reaction_endpoint(form_url: str = "") -> str:
     keep tests and controlled overrides working.
     """
     value = (form_url or "").strip()
-    if not value or value in RETIRED_APPS_SCRIPT_URLS:
+    if (not value or value in RETIRED_APPS_SCRIPT_URLS
+            or "__APPS_SCRIPT_URL__" in value):
         return LIVE_APPS_SCRIPT_URL
     return value
 
@@ -1563,6 +1564,7 @@ def build_homepage(state, form_url="", reviews=None, base=None):
     niches = sorted(state["niches"], key=lambda n: n["name"].lower())
     _all_slugs = sorted([n["slug"] for n in niches], key=lambda s: _slugify_title(s).lower())
     b = base or SITE_BASE
+    form_url = reaction_endpoint(form_url)
 
     # Published reviews — one card per review page (up to 3 per category).
     review_list = reviews if reviews is not None else scan_published_reviews()
@@ -2727,6 +2729,7 @@ def _hub_page(b, meta_title, meta_desc, canonical_path, hero_html, index_nav, se
     """Assemble a full top-level hub page (/reviews/, /categories/) in the same
     chrome as a category listing page: shared CSS, mega-menu header, hero, an
     optional contents rail, grouped review sections, footer and scripts."""
+    form_url = reaction_endpoint(form_url)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3071,10 +3074,14 @@ REACTIONS_JS_BODY = """(function(){
 // Shared interactive like/love counters for article bars, product cards and
 // review cards. Article bars and their first product card use the same key,
 // so their votes land in one tally.
-var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
+var LIVE_URL = '__LIVE_APPS_SCRIPT_URL__';
+var RETIRED_IDS = __RETIRED_IDS_JSON__;
+var URLS = (typeof APPS_SCRIPT_URL !== 'undefined' && typeof APPS_SCRIPT_URL === 'string') ? APPS_SCRIPT_URL.trim() : '';
+var retiredHit = RETIRED_IDS.some(function(id){ return URLS.indexOf(id) !== -1; });
+if (!URLS || URLS.indexOf('__APPS' + '_SCRIPT_URL__') !== -1 || retiredHit) URLS = LIVE_URL;
 var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
 var boxes = [].slice.call(document.querySelectorAll(SEL));
-if (!boxes.length || !URLS) return;
+if (!boxes.length) return;
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
@@ -3099,6 +3106,28 @@ function paintVotes(){
     });
   });
 }
+function paintReactions(rows){
+  var byKey = {};
+  (rows||[]).forEach(function(row){ byKey[row.slug] = row; });
+  boxes.forEach(function(box){
+    var row = byKey[box.__reactionKey]; if (!row) return;
+    var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+    var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+    if (like) like.textContent = (row.like||0);
+    if (love) love.textContent = (row.love||0);
+  });
+}
+function adjustCount(key, type, delta){
+  var sel = '.reaction-btn[data-type="' + type + '"] .reaction-count';
+  boxes.forEach(function(box){
+    if (box.__reactionKey !== key) return;
+    var el = box.querySelector(sel);
+    if (!el) return;
+    var n = parseInt(el.textContent, 10);
+    if (isNaN(n)) n = 0;
+    el.textContent = Math.max(0, n + delta);
+  });
+}
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -3106,15 +3135,7 @@ function refresh(){
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (!data || !data.success || !data.reactions) return;
-      var byKey = {};
-      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
-      boxes.forEach(function(box){
-        var row = byKey[box.__reactionKey]; if (!row) return;
-        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
-        if (like) like.textContent = (row.like||0);
-        if (love) love.textContent = (row.love||0);
-      });
+      paintReactions(data.reactions);
     })
     .catch(function(){});
 }
@@ -3130,15 +3151,19 @@ boxes.forEach(function(box){
       try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
       var on = !(mine[type]||false);
       btn.disabled = true;
+      // Optimistic paint: update every box sharing this key immediately so the
+      // count and active state never depend on a second refresh round-trip.
+      mine[type] = on;
+      try { localStorage.setItem(storeKey, JSON.stringify(mine)); } catch(e) {}
+      adjustCount(key, type, on ? 1 : -1);
+      paintVotes();
       fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid, active:on})})
         .then(function(r){ return r.json(); })
         .then(function(data){
           btn.disabled = false;
           if (!data || !data.success) return;
-          mine[type] = on;
-          localStorage.setItem(storeKey, JSON.stringify(mine));
-          paintVotes();
+          if (data.reactions) paintReactions(data.reactions);
           refresh();
         })
         .catch(function(){ btn.disabled = false; });
@@ -3147,7 +3172,10 @@ boxes.forEach(function(box){
 });
 paintVotes();
 setTimeout(refresh, 300);
-})();"""
+})();""".replace("__LIVE_APPS_SCRIPT_URL__", LIVE_APPS_SCRIPT_URL).replace(
+    "__RETIRED_IDS_JSON__",
+    json.dumps(sorted(u.split("/macros/s/")[-1].split("/")[0] for u in RETIRED_APPS_SCRIPT_URLS)),
+)
 REACTIONS_JS = "<script>\n" + REACTIONS_JS_BODY + "\n</script>"
 ARTICLE_REACTIONS_JS = REACTIONS_JS
 

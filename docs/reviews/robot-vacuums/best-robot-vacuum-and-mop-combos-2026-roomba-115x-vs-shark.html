@@ -679,7 +679,7 @@ header { background:#0a0a0a; padding:18px 0; border-bottom:1px solid #2a2a2a; po
 </div></footer>
 
 <script>
-const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbxtu2kQ_OeFLE9Kz6cFUBsuqbLQEy_WiYBQaWALSNqsTtRqOM8s_7lL1pGYBK-LA2wL/exec";
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz5ig_KUJojrqoVK6M6vqx8IQHr6VnlOWf_FozrwkhB_5I9UVbCrvX3Wkrj7gUki4BB_g/exec";
 const CATEGORY_SLUG = "robot-vacuums";
 
 (function() {
@@ -919,10 +919,14 @@ renderRPS(regret,primaryProduct.name,rpsData.products);
 // Shared interactive like/love counters for article bars, product cards and
 // review cards. Article bars and their first product card use the same key,
 // so their votes land in one tally.
-var URLS = (typeof APPS_SCRIPT_URL !== 'undefined') ? APPS_SCRIPT_URL : '';
+var LIVE_URL = 'https://script.google.com/macros/s/AKfycbz5ig_KUJojrqoVK6M6vqx8IQHr6VnlOWf_FozrwkhB_5I9UVbCrvX3Wkrj7gUki4BB_g/exec';
+var RETIRED_IDS = ["AKfycbxtu2kQ_OeFLE9Kz6cFUBsuqbLQEy_WiYBQaWALSNqsTtRqOM8s_7lL1pGYBK-LA2wL"];
+var URLS = (typeof APPS_SCRIPT_URL !== 'undefined' && typeof APPS_SCRIPT_URL === 'string') ? APPS_SCRIPT_URL.trim() : '';
+var retiredHit = RETIRED_IDS.some(function(id){ return URLS.indexOf(id) !== -1; });
+if (!URLS || URLS.indexOf('__APPS' + '_SCRIPT_URL__') !== -1 || retiredHit) URLS = LIVE_URL;
 var SEL = '.review-card__reactions[data-reaction-key], .review-card__reactions[data-review], .reactions-bar[data-reaction-key], .reactions-bar[data-review], .warm-product-card__reactions[data-reaction-key]';
 var boxes = [].slice.call(document.querySelectorAll(SEL));
-if (!boxes.length || !URLS) return;
+if (!boxes.length) return;
 var VID_KEY = 'abvorn_visitor_id';
 if (!localStorage.getItem(VID_KEY)) localStorage.setItem(VID_KEY, 'v' + Math.random().toString(36).slice(2));
 var vid = localStorage.getItem(VID_KEY);
@@ -947,6 +951,28 @@ function paintVotes(){
     });
   });
 }
+function paintReactions(rows){
+  var byKey = {};
+  (rows||[]).forEach(function(row){ byKey[row.slug] = row; });
+  boxes.forEach(function(box){
+    var row = byKey[box.__reactionKey]; if (!row) return;
+    var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
+    var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
+    if (like) like.textContent = (row.like||0);
+    if (love) love.textContent = (row.love||0);
+  });
+}
+function adjustCount(key, type, delta){
+  var sel = '.reaction-btn[data-type="' + type + '"] .reaction-count';
+  boxes.forEach(function(box){
+    if (box.__reactionKey !== key) return;
+    var el = box.querySelector(sel);
+    if (!el) return;
+    var n = parseInt(el.textContent, 10);
+    if (isNaN(n)) n = 0;
+    el.textContent = Math.max(0, n + delta);
+  });
+}
 function refresh(){
   if (!URLS) return;
   fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -954,15 +980,7 @@ function refresh(){
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (!data || !data.success || !data.reactions) return;
-      var byKey = {};
-      (data.reactions||[]).forEach(function(row){ byKey[row.slug] = row; });
-      boxes.forEach(function(box){
-        var row = byKey[box.__reactionKey]; if (!row) return;
-        var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
-        var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
-        if (like) like.textContent = (row.like||0);
-        if (love) love.textContent = (row.love||0);
-      });
+      paintReactions(data.reactions);
     })
     .catch(function(){});
 }
@@ -978,15 +996,19 @@ boxes.forEach(function(box){
       try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
       var on = !(mine[type]||false);
       btn.disabled = true;
+      // Optimistic paint: update every box sharing this key immediately so the
+      // count and active state never depend on a second refresh round-trip.
+      mine[type] = on;
+      try { localStorage.setItem(storeKey, JSON.stringify(mine)); } catch(e) {}
+      adjustCount(key, type, on ? 1 : -1);
+      paintVotes();
       fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid})})
+        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid, active:on})})
         .then(function(r){ return r.json(); })
         .then(function(data){
           btn.disabled = false;
           if (!data || !data.success) return;
-          mine[type] = on;
-          localStorage.setItem(storeKey, JSON.stringify(mine));
-          paintVotes();
+          if (data.reactions) paintReactions(data.reactions);
           refresh();
         })
         .catch(function(){ btn.disabled = false; });

@@ -279,6 +279,34 @@ class SiteDeployer:
         from src.deployment import scan_published_reviews, _overlay_review, page_has_products
         today = datetime.now().strftime("%Y-%m-%d")
         reviews = scan_published_reviews(self.docs_dir)
+        if self.deployer is not None and hasattr(self.deployer, "file_exists"):
+            # Daemon pushes via the GitHub API and never updates local docs/, so
+            # local docs/ can hold pages already deleted on the live tree (or
+            # miss newer ones). Drop scanned cards whose page is not in the
+            # remote published tree. file_exists reads one cached git tree (no
+            # per-card API call); transport errors fail open and keep the card.
+            remote_kept = []
+            for r in reviews:
+                rel_remote = (r.get("rel") or "").lstrip("/")
+                if not rel_remote:
+                    remote_kept.append(r)
+                    continue
+                if rel_remote.endswith("/"):
+                    rel_remote = rel_remote + "index.html"
+                try:
+                    if not self.deployer.file_exists(rel_remote):
+                        logger.info(
+                            "[SiteDeployer] Skipping stale local card %r: %s "
+                            "is not in the remote published tree",
+                            r.get("title"), rel_remote,
+                        )
+                        continue
+                except Exception as e:
+                    logger.warning(
+                        f"[SiteDeployer] Could not verify {rel_remote} (fail-open): {e}"
+                    )
+                remote_kept.append(r)
+            reviews = remote_kept
         seen = {(r["slug"], r["title"]): i for i, r in enumerate(reviews)}
         seen_by_rel = {(r.get("rel") or ""): i for i, r in enumerate(reviews)}
         if self._last_content and self._last_niche:
@@ -368,7 +396,9 @@ class SiteDeployer:
                         page_html = fh.read()
                 except OSError:
                     page_html = ""
-            page_html = page_html or remote_html
+            # Remote published tree is the source of truth; local docs/ may lag
+            # with an older or stub version of the page.
+            page_html = remote_html or page_html
             if page_html:
                 if not page_has_products(page_html):
                     logger.info("[SiteDeployer] Skipping card %r: page has no products", title)
