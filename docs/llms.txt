@@ -1,6 +1,6 @@
 # Abvorn
 
-Generated: 2026-12-29
+Generated: 2026-12-30
 
 > Independent product reviews and buying guides. We research before we recommend — verdicts are based on real specs, real prices, and verified owner feedback, not spec sheets.
 
@@ -25,6 +25,7 @@ Generated: 2026-12-29
 
 ## Latest reviews
 - Best Mechanical Keyboard Buying Guide 2026 – Top Picks & Tips — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboard-buying-guide-2026-top-picks-tips.html
+- Best Smart Home 2026: Govee Smart Plug, Echo Show 5, and Echo Show 15 Review — https://abvorn.com/reviews/smart-home/best-smart-home-2026-govee-smart-plug-echo-show-5-and-echo-show-15-review-2026-12-29.html
 - 2026 Wireless Headphones Buying Guide – Best Picks & How to Choose — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-picks-how-to.html
 - Best Fitness Trackers 2026: Fitbit Inspire 3, Screenless Air & More Compared — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-fitbit-inspire-3-screenless-air-more-compared-2026-12-28.html
 - Best Mechanical Keyboards Buying Guide 2026 – Reviews & Deals — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-reviews-deals.html
@@ -33,6 +34,7 @@ Generated: 2026-12-29
 - 2026 Wireless Headphones Buying Guide – Best On‑Ear & Earbud Picks — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-onear-earbud.html
 - Best Mechanical Keyboards 2026 Buying Guide – Reviews & Rankings — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide-reviews-rankings.html
 - 2026 Buying Guide: Best Wireless Headphones for Every Budget — https://abvorn.com/reviews/wireless-headphones/2026-buying-guide-best-wireless-headphones-for-every-budget.html
+- Best Wireless Headphones 2026 — https://abvorn.com/reviews/wireless-headphones/
 - 2026 Mechanical Keyboard Buying Guide – Find Your Perfect Switch — https://abvorn.com/reviews/mechanical-keyboards/2026-mechanical-keyboard-buying-guide-find-your-perfect.html
 - 2026 Wireless Headphones Buying Guide – Best On‑Ear & In‑Ear Picks — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-onear-inear-picks.html
 - Best Mechanical Keyboards 2026 Buying Guide – Top Picks & Reviews — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-buying-guide-top-picks.html
@@ -53,7 +55,6 @@ Generated: 2026-12-29
 - 2026 Smart Home Buying Guide: Top Picks for Echo Show 11, Govee Lamps & Bulbs — https://abvorn.com/reviews/smart-home/2026-smart-home-buying-guide-top-picks-for-echo-show-11-govee-lamps-bulbs-2026-12-17.html
 - Best Webcams 2026: Top Picks and Buying Guide — https://abvorn.com/reviews/webcams/best-webcams-2026-top-picks-and-buying-guide-2026-12-17.html
 - Best Wireless Headphones 2026: Your Ultimate Buying Guide — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2026-your-ultimate-buying-guide-2026-12-17.html
-- Best Smart Home 2026: Govee Smart Plug, Echo Show 5, and Echo Show 15 Review — https://abvorn.com/reviews/smart-home/
 - Best Fitness Trackers 2026: Top Picks Reviewed & Compared — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-top-picks-reviewed-compared-2026-12-16.html
 - Best Wireless Earbuds 2026 — https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-12-16.html
 - Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-12-15.html
@@ -73,7 +74,6 @@ Generated: 2026-12-29
 - Ultimate Mechanical Keyboard Buying Guide 2026 — https://abvorn.com/reviews/mechanical-keyboards/ultimate-mechanical-keyboard-buying-guide-2026.html
 - Best Fitness Trackers 2026 — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2026-2026-12-05.html
 - Best Mechanical Keyboards 2026: Top Picks for Gaming & Typing — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-typing-2026-12-04.html
-- Best Wireless Earbuds 2026: Top Picks for Every Buyer — https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2026-top-picks-for-every-buyer-2026-12-04.html
 
 ## Blog
 - Crafting a Quiet Work Corner in a Non-Office Room — https://abvorn.com/blog/crafting-a-quiet-work-corner-in-a-non-office-room/
