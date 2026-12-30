@@ -89,7 +89,11 @@ function handleReaction_(body) {
   try {
     var votes = readReactions_();
     votes[slug] = votes[slug] || { like:{}, love:{} };
-    votes[slug][type][visitor] = true;   // idempotent add; toggling is client-side
+    if (body.active === false) {
+      delete votes[slug][type][visitor];  // unlike: remove this visitor's vote
+    } else {
+      votes[slug][type][visitor] = true;  // idempotent add (active omitted = true)
+    }
     writeReactions_(votes);
     return returnReads_(votes, slug);    // return updated counts for this slug
   } catch (err) {

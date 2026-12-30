@@ -10,11 +10,19 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.deployment import reaction_endpoint, write_checked
+from src.deployment import REACTIONS_JS, REACTIONS_JS_BODY, reaction_endpoint, write_checked
 
 ASSIGNMENT_RE = re.compile(
     r"(?P<prefix>\bAPPS_SCRIPT_URL\s*=\s*)"
     r"(?P<quote>[\"'])(?P<value>[^\"']*)(?P=quote)"
+)
+STANDALONE_REACTION_SCRIPT_RE = re.compile(
+    r"<script>\s*\(function\(\)\{\s*//\s*Shared interactive like/love counters.*?</script>",
+    re.S,
+)
+REACTION_IIFE_RE = re.compile(
+    r"\(function\(\)\{\s*//\s*Shared interactive like/love counters.*?\}\)\(\);",
+    re.S,
 )
 
 
@@ -27,8 +35,42 @@ def _replace(match):
 
 
 def backfill_page(html):
-    """Return the page with empty/retired Apps Script endpoints repointed."""
-    return ASSIGNMENT_RE.sub(_replace, html)
+    """Return the page with its Apps Script endpoint and reaction JS refreshed.
+
+    Only touches the ``APPS_SCRIPT_URL = ...`` assignment(s) and the shared
+    reaction IIFE (standalone ``<script>`` or appended to a hub ``<script>``).
+    """
+    page = STANDALONE_REACTION_SCRIPT_RE.sub(lambda _m: REACTIONS_JS, html)
+    page = REACTION_IIFE_RE.sub(lambda _m: REACTIONS_JS_BODY, page)
+    return ASSIGNMENT_RE.sub(_replace, page)
+
+
+def run(docs_root: Path, apply: bool = False) -> list:
+    """Backfill all HTML pages under ``docs_root``; return changed paths.
+
+    Refuses ``apply=True`` while the human content review gate is enabled:
+    write_checked() would divert pages into data/review_queue/ instead of
+    updating docs/, silently leaving the published tree on retired endpoints.
+    """
+    docs_root = Path(docs_root)
+    if apply:
+        from abvorn.core.review_gate import is_content_review_enabled
+        if is_content_review_enabled():
+            raise RuntimeError(
+                "content review gate is ON; refusing endpoint backfill because "
+                "write_checked would stage pages outside docs/"
+            )
+
+    changed = []
+    for path in sorted(docs_root.rglob("*.html")):
+        original = path.read_text(encoding="utf-8")
+        updated = backfill_page(original)
+        if updated == original:
+            continue
+        changed.append(path)
+        if apply:
+            write_checked(path, updated, label=str(path))
+    return changed
 
 
 def main(argv=None):
@@ -37,15 +79,7 @@ def main(argv=None):
     parser.add_argument("--root", type=Path, default=Path("docs"))
     args = parser.parse_args(argv)
 
-    changed = []
-    for path in sorted(args.root.rglob("*.html")):
-        original = path.read_text(encoding="utf-8")
-        updated = backfill_page(original)
-        if updated == original:
-            continue
-        changed.append(path)
-        if args.apply:
-            write_checked(path, updated, label=str(path))
+    changed = run(args.root, apply=args.apply)
 
     verb = "APPLIED" if args.apply else "DRY RUN"
     print(f"{verb}: {len(changed)} page(s)")

@@ -859,3 +859,76 @@ def test_state_post_snippet_is_read_from_remote_article(monkeypatch):
     from src.deployment import review_card
     html = review_card(out[0], "Computing & Monitors", "https://abvorn.com")
     assert '<p class="review-card__snippet">' in html
+
+
+def test_reviews_drops_local_pages_missing_from_remote_tree(tmp_path):
+    """Local docs/ never updates when daemon deploys via GitHub API. A page
+    still on local disk but deleted on the remote published tree must not
+    reappear as a homepage/hub card; API errors must fail open (keep card)."""
+    real_img = "https://m.media-amazon.com/images/I/81TESTIMAGE._AC_SL1500_.jpg"
+    docs = tmp_path / "docs"
+    d = docs / "reviews" / "tv"
+    d.mkdir(parents=True)
+    for name, title in [("gone.html", "Deleted Remote TV Review"), ("kept.html", "Still Live TV Review")]:
+        (d / name).write_text(
+            f'<html><head><meta name="description" content="Measured picture quality, input lag, and HDR performance compared across rivals."></head>'
+            f'<body><h1>{title}</h1><img src="{real_img}">'
+            f'<a href="https://www.amazon.com/dp/B0TEST1234">Buy</a></body></html>',
+            encoding="utf-8",
+        )
+
+    class PartialRemote:
+        def file_exists(self, rel):
+            return rel.lstrip("/") == "reviews/tv/kept.html"
+
+        def read_file(self, rel):
+            return ""
+
+    sd = SiteDeployer(PartialRemote(), None, docs_dir=str(docs))
+    reviews = sd._reviews(["tv"], [])
+    titles = [r["title"] for r in reviews]
+    assert "Still Live TV Review" in titles
+    assert "Deleted Remote TV Review" not in titles
+
+    class DownRemote(PartialRemote):
+        def file_exists(self, rel):
+            raise RuntimeError("github api unavailable")
+
+    sd_down = SiteDeployer(DownRemote(), None, docs_dir=str(docs))
+    titles_down = [r["title"] for r in sd_down._reviews(["tv"], [])]
+    assert "Deleted Remote TV Review" in titles_down
+
+
+def test_reviews_prefers_remote_html_over_stale_local_page(tmp_path):
+    """When local docs/ holds a stale stub and the live remote page has the real
+    product and copy, _reviews() must judge and describe the remote page."""
+    real_img = "https://m.media-amazon.com/images/I/81TESTIMAGE._AC_SL1500_.jpg"
+    docs = tmp_path / "docs"
+    d = docs / "reviews" / "tv"
+    d.mkdir(parents=True)
+    (d / "item.html").write_text(
+        "<html><body><h1>Stale Stub</h1><p>Coming soon</p></body></html>",
+        encoding="utf-8",
+    )
+    remote_html = (
+        '<html><head><meta name="description" content="Fresh remote verdict on OLED contrast, input lag, and HDMI 2.1 gaming."></head>'
+        f'<body><h1>Live Item Review</h1><aside class="hero-pick"><img src="{real_img}"></aside>'
+        '<a href="https://www.amazon.com/dp/B0TEST1234">Buy</a></body></html>'
+    )
+
+    class RemoteDeployer:
+        def file_exists(self, rel):
+            return rel.lstrip("/") == "reviews/tv/item.html"
+
+        def read_file(self, rel):
+            return remote_html if rel.lstrip("/") == "reviews/tv/item.html" else ""
+
+    sd = SiteDeployer(RemoteDeployer(), None, docs_dir=str(docs))
+    posts = [{
+        "niche_slug": "tv", "title": "Live Item Review", "filename": "item.html",
+        "quality_score": 8.7, "image": real_img, "created_at": "2026-12-01T00:00:00",
+    }]
+    reviews = sd._reviews(["tv"], posts)
+    match = [r for r in reviews if r.get("rel") == "/reviews/tv/item.html" or r["title"] == "Live Item Review"]
+    assert match, f"expected live remote review card to be present, got {reviews}"
+    assert "Fresh remote verdict" in (match[0].get("snippet") or "")

@@ -208,6 +208,7 @@ def test_article_reaction_bar_uses_first_product_key():
     products = [{
         "name": "Test Webcam",
         "url": "https://www.amazon.com/dp/B000000001",
+        "image": "https://m.media-amazon.com/images/I/71TESTCAM._AC_SL1500_.jpg",
         "price": "$19.99",
         "description": "Sharp 1080p video.",
     }]
@@ -215,9 +216,31 @@ def test_article_reaction_bar_uses_first_product_key():
         "webcams", "Webcams", "Test", "<p>Body</p>", "Intro", "Test", "Meta",
         [], products=products,
     )
-    bar = BeautifulSoup(html, "html.parser").select_one(".reactions-bar")
+    soup = BeautifulSoup(html, "html.parser")
+    bar = soup.select_one(".reactions-bar")
     assert bar is not None
     assert bar.get("data-reaction-key") == "asin:B000000001"
+    card_reactions = soup.select_one(".warm-product-card__reactions")
+    assert card_reactions is not None, "first renderable product card must be present"
+    assert card_reactions.get("data-reaction-key") == bar.get("data-reaction-key")
+
+
+def test_article_reaction_bar_falls_back_to_review_key_when_no_product_card():
+    html = run_cycle.build_article_page(
+        "webcams", "Webcams", "Test", "<p>Body</p>", "Intro", "Test", "Meta",
+        [], products=[{
+            "name": "Imageless Webcam",
+            "url": "https://www.amazon.com/dp/B000000001",
+            "price": "$19.99",
+            "description": "Sharp 1080p video.",
+        }],
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    bar = soup.select_one(".reactions-bar")
+    assert bar is not None
+    assert soup.select_one(".warm-product-card__reactions") is None
+    assert bar.get("data-reaction-key") is None
+    assert bar.get("data-review") == "webcams"
 
 
 def test_shared_js_tallies_article_and_product_with_one_vote():
@@ -276,3 +299,238 @@ def test_shared_js_toggles_across_containers_and_isolates_hub_votes():
     assert json.loads(result["stored"]["abvorn_reactions_review-slug"]) == {
         "love": True
     }
+
+
+CUSTOM_HARNESS = r"""
+var APPS_SCRIPT_URL = __APPS_URL__;
+var calls = [];
+var store = {};
+__STORE_SEED__
+
+global.localStorage = {
+  getItem: function (k) {
+    return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null;
+  },
+  setItem: function (k, v) { store[k] = String(v); }
+};
+
+function CountNode(initial) { this._text = String(initial); }
+Object.defineProperty(CountNode.prototype, 'textContent', {
+  get: function () { return this._text; },
+  set: function (value) { this._text = String(value); }
+});
+
+function ClassList() { this.items = []; }
+ClassList.prototype.toggle = function (name, on) {
+  var i = this.items.indexOf(name);
+  if (on && i === -1) this.items.push(name);
+  if (!on && i !== -1) this.items.splice(i, 1);
+};
+ClassList.prototype.contains = function (name) {
+  return this.items.indexOf(name) !== -1;
+};
+
+function Button(type, count) {
+  this.attrs = {'data-type': type};
+  this.classList = new ClassList();
+  this.disabled = false;
+  this.handlers = [];
+  this.count = new CountNode(count);
+}
+Button.prototype.getAttribute = function (name) {
+  return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null;
+};
+Button.prototype.addEventListener = function (type, fn) {
+  if (type === 'click') this.handlers.push(fn);
+};
+Button.prototype.click = function () {
+  for (var i = 0; i < this.handlers.length; i++) this.handlers[i]();
+};
+Button.prototype.querySelector = function (sel) {
+  return /\.reaction-count/.test(sel) ? this.count : null;
+};
+Button.prototype.setAttribute = function (name, value) {
+  this.attrs[name] = String(value);
+};
+
+function Container(classes, attrs, counts) {
+  this.classes = classes;
+  this.attrs = attrs;
+  this.classList = new ClassList();
+  this.buttons = {
+    like: new Button('like', counts.like),
+    love: new Button('love', counts.love)
+  };
+}
+Container.prototype.getAttribute = function (name) {
+  return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null;
+};
+Container.prototype.matches = function (selector) {
+  var self = this;
+  return selector.split(',').map(function (s) { return s.trim(); }).some(function (part) {
+    var classTokens = part.match(/\.[A-Za-z0-9_-]+/g) || [];
+    var classOk = classTokens.some(function (token) {
+      return self.classes.indexOf(token.slice(1)) !== -1;
+    });
+    var keyOk = part.indexOf('[data-reaction-key]') === -1 ||
+      self.getAttribute('data-reaction-key') !== null;
+    var reviewOk = part.indexOf('[data-review]') === -1 ||
+      self.getAttribute('data-review') !== null;
+    return classOk && keyOk && reviewOk;
+  });
+};
+Container.prototype.querySelectorAll = function (selector) {
+  return selector === '.reaction-btn' ? [this.buttons.like, this.buttons.love] : [];
+};
+Container.prototype.querySelector = function (selector) {
+  var match = selector.match(/data-type="([^"]+)"\]\s+\.reaction-count/);
+  if (!match) return null;
+  var btn = this.buttons[match[1]];
+  return btn ? btn.count : null;
+};
+
+var article = new Container(['reactions-bar'], {'data-reaction-key': 'asin:B000000001'}, __INIT_COUNTS__);
+var product = new Container(['warm-product-card__reactions'], {'data-reaction-key': 'asin:B000000001'}, __INIT_COUNTS__);
+var containers = [article, product];
+
+global.document = {
+  querySelectorAll: function (selector) {
+    return containers.filter(function (c) { return c.matches(selector); });
+  },
+  querySelector: function (selector) {
+    var found = containers.filter(function (c) { return c.matches(selector); });
+    return found.length ? found[0] : null;
+  }
+};
+
+var MODE = __MODE__;
+global.fetch = function (url, options) {
+  var body = JSON.parse(options.body);
+  calls.push({url: String(url), body: body});
+  if (MODE === 'never_resolve') {
+    return new Promise(function () {});
+  }
+  if (MODE === 'post_only' && body.action !== 'reaction') {
+    return new Promise(function () {});
+  }
+  return Promise.resolve({
+    json: function () {
+      return Promise.resolve(MODE === 'post_only'
+        ? {success: true, reactions: [{slug: body.slug, like: 42, love: 9}]}
+        : {success: true, reactions: [
+            {slug: 'asin:B000000001', like: 6, love: 2},
+            {slug: 'review-slug', like: 4, love: 1}
+          ]});
+    }
+  });
+};
+
+__JS_BODY__
+
+var targets = {article: article, product: product};
+__STEPS__.forEach(function (step) {
+  setTimeout(function () { targets[step[1]].buttons[step[2]].click(); }, step[0]);
+});
+setTimeout(function () {
+  process.stdout.write(JSON.stringify({
+    calls: calls.map(function (c) {
+      return {url: c.url, action: c.body.action, slug: c.body.slug, type: c.body.type, active: c.body.active};
+    }),
+    counts: {
+      articleLike: article.buttons.like.count.textContent,
+      productLike: product.buttons.like.count.textContent,
+      productLove: product.buttons.love.count.textContent
+    },
+    productLikeActive: product.buttons.like.classList.contains('active'),
+    productLoveActive: product.buttons.love.classList.contains('loved'),
+    ariaPressed: product.buttons.like.attrs['aria-pressed']
+  }));
+  process.exit(0);
+}, __READ_AT__);
+"""
+
+
+def _run_custom_js(
+    js_body,
+    *,
+    apps_script_url="https://example.invalid/apps-script",
+    mode="never_resolve",
+    steps=None,
+    init_counts=None,
+    store_seed="",
+    read_at=120,
+):
+    import json as _json
+
+    script = (
+        CUSTOM_HARNESS.replace("__APPS_URL__", _json.dumps(apps_script_url))
+        .replace("__STORE_SEED__", store_seed)
+        .replace("__INIT_COUNTS__", _json.dumps(init_counts or {"like": 10, "love": 4}))
+        .replace("__MODE__", _json.dumps(mode))
+        .replace("__JS_BODY__", js_body)
+        .replace("__STEPS__", _json.dumps(steps or [[20, "product", "like"]]))
+        .replace("__READ_AT__", str(read_at))
+    )
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "reactions_custom.js"
+        path.write_text(script, encoding="utf-8")
+        proc = subprocess.run(
+            ["node", str(path)], capture_output=True, text=True, timeout=30, check=False
+        )
+    assert proc.returncode == 0, proc.stderr
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
+def test_click_optimistically_increments_like_and_paints_shared_boxes():
+    out = _run_custom_js(REACTIONS_JS_BODY, mode="never_resolve")
+    assert out["counts"]["productLike"] == "11"
+    assert out["counts"]["articleLike"] == "11"
+    assert out["productLikeActive"] is True
+    assert out["ariaPressed"] == "true"
+
+
+def test_click_optimistically_decrements_unlike_when_already_liked():
+    seed = "store['abvorn_reactions_asin:B000000001'] = JSON.stringify({like: true});"
+    out = _run_custom_js(
+        REACTIONS_JS_BODY,
+        mode="never_resolve",
+        store_seed=seed,
+        init_counts={"like": 11, "love": 4},
+    )
+    assert out["counts"]["productLike"] == "10"
+    assert out["counts"]["articleLike"] == "10"
+    assert out["productLikeActive"] is False
+    assert out["ariaPressed"] == "false"
+
+
+def test_click_paints_counts_from_reaction_post_response_without_refresh():
+    out = _run_custom_js(
+        REACTIONS_JS_BODY,
+        mode="post_only",
+        init_counts={"like": 0, "love": 0},
+        steps=[[50, "product", "like"]],
+        read_at=200,
+    )
+    assert out["counts"]["productLike"] == "42"
+    assert out["counts"]["articleLike"] == "42"
+
+
+def test_js_falls_back_to_live_endpoint_when_page_endpoint_unusable():
+    from src.deployment import LIVE_APPS_SCRIPT_URL, RETIRED_APPS_SCRIPT_URLS
+
+    retired = next(iter(RETIRED_APPS_SCRIPT_URLS))
+    for bad_url in ("", retired, "__APPS_SCRIPT_URL__"):
+        out = _run_custom_js(
+            REACTIONS_JS_BODY,
+            apps_script_url=bad_url,
+            mode="immediate",
+            steps=[[30, "product", "like"]],
+            read_at=500,
+            init_counts={"like": 0, "love": 0},
+        )
+        assert out["calls"], f"expected fetch calls for APPS_SCRIPT_URL={bad_url!r}"
+        assert all(c["url"] == LIVE_APPS_SCRIPT_URL for c in out["calls"]), (
+            f"fetch went to wrong URL for APPS_SCRIPT_URL={bad_url!r}: {out['calls'][:2]}"
+        )
+        assert out["counts"]["productLike"] == "6"
+        assert out["counts"]["productLove"] == "2"
