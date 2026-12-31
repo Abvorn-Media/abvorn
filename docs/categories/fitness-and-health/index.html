@@ -852,7 +852,7 @@ async function submitCategorySubscribe(e) {
 (function(){
 // Shared interactive like/love counters for article bars, product cards and
 // review cards. Article bars and their first product card use the same key,
-// so their votes land in one tally.
+// so their votes land in one tally. Totals are shared across all visitors.
 var LIVE_URL = 'https://script.google.com/macros/s/AKfycbz5ig_KUJojrqoVK6M6vqx8IQHr6VnlOWf_FozrwkhB_5I9UVbCrvX3Wkrj7gUki4BB_g/exec';
 var RETIRED_IDS = ["AKfycbxtu2kQ_OeFLE9Kz6cFUBsuqbLQEy_WiYBQaWALSNqsTtRqOM8s_7lL1pGYBK-LA2wL"];
 var URLS = (typeof APPS_SCRIPT_URL !== 'undefined' && typeof APPS_SCRIPT_URL === 'string') ? APPS_SCRIPT_URL.trim() : '';
@@ -871,6 +871,12 @@ boxes.forEach(function(box){
   if (key && keys.indexOf(key) === -1) keys.push(key);
 });
 if (!keys.length) return;
+var pending = {};
+var keyPending = {};
+var changeSeq = 0;
+var lastKeySeq = {};
+var refreshInFlight = false;
+var lastRefreshOk = 0;
 function paintVotes(){
   boxes.forEach(function(box){
     var mine = {};
@@ -885,15 +891,22 @@ function paintVotes(){
     });
   });
 }
-function paintReactions(rows){
-  var byKey = {};
-  (rows||[]).forEach(function(row){ byKey[row.slug] = row; });
+function paintRow(row){
   boxes.forEach(function(box){
-    var row = byKey[box.__reactionKey]; if (!row) return;
+    if (box.__reactionKey !== row.slug) return;
     var like = box.querySelector('.reaction-btn[data-type="like"] .reaction-count');
     var love = box.querySelector('.reaction-btn[data-type="love"] .reaction-count');
     if (like) like.textContent = (row.like||0);
     if (love) love.textContent = (row.love||0);
+  });
+}
+function paintReactions(rows, startSeq){
+  (rows||[]).forEach(function(row){
+    if (!row || !row.slug) return;
+    if (typeof startSeq === 'number') {
+      if (keyPending[row.slug] || (lastKeySeq[row.slug] || 0) > startSeq) return;
+    }
+    paintRow(row);
   });
 }
 function adjustCount(key, type, delta){
@@ -907,16 +920,31 @@ function adjustCount(key, type, delta){
     el.textContent = Math.max(0, n + delta);
   });
 }
+function setPendingButtons(key, type, isDisabled){
+  boxes.forEach(function(box){
+    if (box.__reactionKey !== key) return;
+    var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
+    btns.forEach(function(btn){
+      if (btn.getAttribute('data-type') === type) btn.disabled = isDisabled;
+    });
+  });
+}
+function post(body){
+  return fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+}
 function refresh(){
-  if (!URLS) return;
-  fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'reactions', slugs:keys})})
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if (!data || !data.success || !data.reactions) return;
-      paintReactions(data.reactions);
-    })
-    .catch(function(){});
+  if (!URLS || refreshInFlight) return;
+  refreshInFlight = true;
+  var startSeq = changeSeq;
+  post({action:'reactions', slugs:keys}).then(function(data){
+    refreshInFlight = false;
+    if (!data || !data.success || !data.reactions) return;
+    lastRefreshOk = new Date().getTime();
+    paintReactions(data.reactions, startSeq);
+  }, function(){
+    refreshInFlight = false;
+  });
 }
 boxes.forEach(function(box){
   var btns = [].slice.call(box.querySelectorAll('.reaction-btn'));
@@ -924,31 +952,65 @@ boxes.forEach(function(box){
     btn.addEventListener('click', function(){
       var key = box.__reactionKey;
       var type = btn.getAttribute('data-type');
-      if (!key || !type || btn.disabled) return;
+      var pKey = key + '\n' + type;
+      if (!key || !type || btn.disabled || pending[pKey]) return;
       var storeKey = 'abvorn_reactions_' + key;
+      var prevMine = {};
+      try { prevMine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
       var mine = {};
-      try { mine = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) {}
+      for (var k in prevMine) { if (Object.prototype.hasOwnProperty.call(prevMine, k)) mine[k] = prevMine[k]; }
       var on = !(mine[type]||false);
-      btn.disabled = true;
-      // Optimistic paint: update every box sharing this key immediately so the
-      // count and active state never depend on a second refresh round-trip.
+
+      changeSeq++;
+      lastKeySeq[key] = changeSeq;
+      pending[pKey] = true;
+      keyPending[key] = (keyPending[key] || 0) + 1;
+      setPendingButtons(key, type, true);
+
+      // Optimistic paint across every box sharing this key immediately.
       mine[type] = on;
       try { localStorage.setItem(storeKey, JSON.stringify(mine)); } catch(e) {}
       adjustCount(key, type, on ? 1 : -1);
       paintVotes();
-      fetch(URLS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({action:'reaction', slug:key, type:type, visitor:vid, active:on})})
-        .then(function(r){ return r.json(); })
-        .then(function(data){
-          btn.disabled = false;
-          if (!data || !data.success) return;
-          if (data.reactions) paintReactions(data.reactions);
-          refresh();
-        })
-        .catch(function(){ btn.disabled = false; });
+
+      function rollback(){
+        try { localStorage.setItem(storeKey, JSON.stringify(prevMine)); } catch(e) {}
+        paintVotes();
+        refresh();
+      }
+      function settle(){
+        pending[pKey] = false;
+        keyPending[key] = Math.max(0, (keyPending[key] || 1) - 1);
+        setPendingButtons(key, type, false);
+      }
+
+      post({action:'reaction', slug:key, type:type, visitor:vid, active:on}).then(function(data){
+        settle();
+        if (!data || !data.success) { rollback(); return; }
+        if (data.reactions) paintReactions(data.reactions);
+        refresh();
+      }, function(){
+        settle();
+        rollback();
+      });
     });
   });
 });
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) refresh();
+  });
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('focus', function(){
+    if (new Date().getTime() - lastRefreshOk > 10000) refresh();
+  });
+}
+if (typeof setInterval === 'function') {
+  setInterval(function(){
+    if (typeof document === 'undefined' || !document.hidden) refresh();
+  }, 30000);
+}
 paintVotes();
 setTimeout(refresh, 300);
 })();

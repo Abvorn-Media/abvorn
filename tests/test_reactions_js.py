@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import pytest
 from bs4 import BeautifulSoup
 
 import run_cycle
@@ -534,3 +535,335 @@ def test_js_falls_back_to_live_endpoint_when_page_endpoint_unusable():
         )
         assert out["counts"]["productLike"] == "6"
         assert out["counts"]["productLove"] == "2"
+
+
+SYNC_HARNESS = r"""
+var APPS_SCRIPT_URL = 'https://example.invalid/apps-script';
+var MODE = __MODE__;
+var store = {};
+var calls = [];
+var voteBodies = [];
+var pendingReads = [];
+var intervals = [];
+var docListeners = {};
+var winListeners = {};
+
+global.localStorage = {
+  getItem: function (k) {
+    return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null;
+  },
+  setItem: function (k, v) { store[k] = String(v); }
+};
+
+function CountNode(initial) { this._text = String(initial); }
+Object.defineProperty(CountNode.prototype, 'textContent', {
+  get: function () { return this._text; },
+  set: function (value) { this._text = String(value); }
+});
+
+function ClassList() { this.items = []; }
+ClassList.prototype.toggle = function (name, on) {
+  var i = this.items.indexOf(name);
+  if (on && i === -1) this.items.push(name);
+  if (!on && i !== -1) this.items.splice(i, 1);
+};
+ClassList.prototype.contains = function (name) {
+  return this.items.indexOf(name) !== -1;
+};
+
+function Button(type, count) {
+  this.attrs = {'data-type': type, 'aria-pressed': 'false'};
+  this.classList = new ClassList();
+  this.disabled = false;
+  this.handlers = [];
+  this.count = new CountNode(count);
+}
+Button.prototype.getAttribute = function (name) {
+  return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null;
+};
+Button.prototype.addEventListener = function (type, fn) {
+  if (type === 'click') this.handlers.push(fn);
+};
+Button.prototype.click = function () {
+  for (var i = 0; i < this.handlers.length; i++) this.handlers[i]();
+};
+Button.prototype.setAttribute = function (name, value) {
+  this.attrs[name] = String(value);
+};
+
+function Container(classes, attrs, counts) {
+  this.classes = classes;
+  this.attrs = attrs;
+  this.classList = new ClassList();
+  this.buttons = {
+    like: new Button('like', counts.like),
+    love: new Button('love', counts.love)
+  };
+}
+Container.prototype.getAttribute = function (name) {
+  return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null;
+};
+Container.prototype.matches = function (selector) {
+  var self = this;
+  return selector.split(',').map(function (s) { return s.trim(); }).some(function (part) {
+    var classTokens = part.match(/\.[A-Za-z0-9_-]+/g) || [];
+    var classOk = classTokens.some(function (token) {
+      return self.classes.indexOf(token.slice(1)) !== -1;
+    });
+    var keyOk = part.indexOf('[data-reaction-key]') === -1 ||
+      self.getAttribute('data-reaction-key') !== null;
+    var reviewOk = part.indexOf('[data-review]') === -1 ||
+      self.getAttribute('data-review') !== null;
+    return classOk && keyOk && reviewOk;
+  });
+};
+Container.prototype.querySelectorAll = function (selector) {
+  return selector === '.reaction-btn'
+    ? [this.buttons.like, this.buttons.love]
+    : [];
+};
+Container.prototype.querySelector = function (selector) {
+  var match = selector.match(/data-type="([^"]+)"\]\s+\.reaction-count/);
+  if (!match) return null;
+  var btn = this.buttons[match[1]];
+  return btn ? btn.count : null;
+};
+
+var INIT = __INIT_COUNTS__;
+var article = new Container(['reactions-bar'], {'data-reaction-key': 'asin:B000000001'}, INIT);
+var product = new Container(['warm-product-card__reactions'], {'data-reaction-key': 'asin:B000000001'}, INIT);
+var containers = [article, product];
+
+global.document = {
+  hidden: false,
+  querySelectorAll: function (selector) {
+    return containers.filter(function (c) { return c.matches(selector); });
+  },
+  querySelector: function (selector) {
+    var found = containers.filter(function (c) { return c.matches(selector); });
+    return found.length ? found[0] : null;
+  },
+  addEventListener: function (type, fn) { docListeners[type] = fn; }
+};
+
+global.window = {
+  addEventListener: function (type, fn) { winListeners[type] = fn; }
+};
+
+global.setInterval = function (fn, ms) {
+  intervals.push({fn: fn, ms: ms});
+  return intervals.length;
+};
+
+function jsonResponse(payload) {
+  return Promise.resolve({
+    json: function () { return Promise.resolve(payload); }
+  });
+}
+
+var serverCounts = {like: INIT.like, love: INIT.love};
+
+global.fetch = function (url, options) {
+  var body = JSON.parse(options.body);
+  calls.push(body);
+  if (body.action === 'reaction') {
+    voteBodies.push(body);
+    if (MODE === 'double_click') {
+      return new Promise(function () {});
+    }
+    if (MODE === 'http_fail') {
+      return jsonResponse({success: false, message: 'server error: quota'});
+    }
+    if (MODE === 'network_fail') {
+      return Promise.reject(new Error('network down'));
+    }
+    if (MODE === 'stale_refresh') {
+      return jsonResponse({success: true, reactions: [{slug: body.slug, like: 15, love: 4}]});
+    }
+    return jsonResponse({success: true, reactions: [
+      {slug: body.slug, like: serverCounts.like, love: serverCounts.love}
+    ]});
+  }
+  if (MODE === 'stale_refresh') {
+    return new Promise(function (resolve) {
+      pendingReads.push(function (rows) {
+        resolve({json: function () {
+          return Promise.resolve({success: true, reactions: rows});
+        }});
+      });
+    });
+  }
+  return jsonResponse({
+    success: true,
+    reactions: [{slug: 'asin:B000000001', like: serverCounts.like, love: serverCounts.love}]
+  });
+};
+
+__JS_BODY__
+
+var out = {};
+function snap() {
+  return {
+    articleLike: article.buttons.like.count.textContent,
+    productLike: product.buttons.like.count.textContent,
+    productLove: product.buttons.love.count.textContent
+  };
+}
+
+if (MODE === 'background_refresh') {
+  setTimeout(function () {
+    out.beforeOtherVote = snap();
+    serverCounts.like = 6; // another visitor voted elsewhere
+  }, 400);
+  setTimeout(function () {
+    if (docListeners['visibilitychange']) docListeners['visibilitychange']();
+  }, 420);
+  setTimeout(function () {
+    out.afterVisibility = snap();
+    out.visibilityReadCount = calls.filter(function (c) { return c.action === 'reactions'; }).length;
+  }, 470);
+  setTimeout(function () {
+    serverCounts.like = 7;
+    if (intervals.length) intervals[0].fn();
+  }, 500);
+  setTimeout(function () {
+    out.afterInterval = snap();
+    out.intervalMs = intervals.length ? intervals[0].ms : 0;
+    document.hidden = true;
+    serverCounts.like = 99;
+  }, 550);
+  var readsBeforeHiddenInterval = 0;
+  setTimeout(function () {
+    readsBeforeHiddenInterval = calls.filter(function (c) { return c.action === 'reactions'; }).length;
+    if (intervals.length) intervals[0].fn();
+  }, 560);
+  setTimeout(function () {
+    out.whileHidden = snap();
+    out.readsDuringHiddenInterval =
+      calls.filter(function (c) { return c.action === 'reactions'; }).length - readsBeforeHiddenInterval;
+    process.stdout.write(JSON.stringify(out));
+    process.exit(0);
+  }, 620);
+} else if (MODE === 'stale_refresh') {
+  setTimeout(function () {
+    out.pendingReadsAt300 = pendingReads.length;
+    product.buttons.like.click();
+  }, 350);
+  setTimeout(function () {
+    out.afterClickPost = snap();
+    // Stale read that started at t=300 (before the t=350 click) finally returns.
+    if (pendingReads[0]) {
+      pendingReads[0]([{slug: 'asin:B000000001', like: 10, love: 4}]);
+    }
+  }, 400);
+  setTimeout(function () {
+    out.final = snap();
+    out.productLikeActive = product.buttons.like.classList.contains('active');
+    process.stdout.write(JSON.stringify(out));
+    process.exit(0);
+  }, 460);
+} else if (MODE === 'double_click') {
+  setTimeout(function () { product.buttons.like.click(); }, 20);
+  setTimeout(function () { product.buttons.like.click(); }, 40);
+  setTimeout(function () { article.buttons.like.click(); }, 60);
+  setTimeout(function () {
+    out.loveDisabledWhileLikePending = product.buttons.love.disabled;
+    out.articleLikeDisabledWhilePending = article.buttons.like.disabled;
+    out.productLikeDisabledWhilePending = product.buttons.like.disabled;
+    out.countsAt80 = snap();
+  }, 80);
+  setTimeout(function () { product.buttons.love.click(); }, 100);
+  setTimeout(function () {
+    out.voteBodies = voteBodies;
+    out.final = snap();
+    process.stdout.write(JSON.stringify(out));
+    process.exit(0);
+  }, 180);
+} else if (MODE === 'http_fail' || MODE === 'network_fail') {
+  setTimeout(function () { product.buttons.like.click(); }, 20);
+  setTimeout(function () {
+    out.at80 = {
+      counts: snap(),
+      active: product.buttons.like.classList.contains('active'),
+      aria: product.buttons.like.attrs['aria-pressed'],
+      disabled: product.buttons.like.disabled,
+      stored: JSON.parse(localStorage.getItem('abvorn_reactions_asin:B000000001') || '{}')
+    };
+  }, 80);
+  setTimeout(function () {
+    out.final = {
+      counts: snap(),
+      active: product.buttons.like.classList.contains('active'),
+      aria: product.buttons.like.attrs['aria-pressed'],
+      disabled: product.buttons.like.disabled,
+      stored: JSON.parse(localStorage.getItem('abvorn_reactions_asin:B000000001') || '{}')
+    };
+    process.stdout.write(JSON.stringify(out));
+    process.exit(0);
+  }, 220);
+}
+"""
+
+
+def _run_sync_js(mode, init_counts=None):
+    script = (
+        SYNC_HARNESS.replace("__MODE__", json.dumps(mode))
+        .replace("__INIT_COUNTS__", json.dumps(init_counts or {"like": 5, "love": 1}))
+        .replace("__JS_BODY__", REACTIONS_JS_BODY)
+    )
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "reactions_sync.js"
+        path.write_text(script, encoding="utf-8")
+        proc = subprocess.run(
+            ["node", str(path)], capture_output=True, text=True, timeout=15, check=False
+        )
+    assert proc.returncode == 0, proc.stderr
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
+def test_js_shows_other_visitors_votes_without_reload():
+    out = _run_sync_js("background_refresh")
+    assert out["beforeOtherVote"]["productLike"] == "5"
+    assert out["afterVisibility"]["productLike"] == "6"
+    assert out["afterVisibility"]["articleLike"] == "6"
+    assert out["afterInterval"]["productLike"] == "7"
+    assert 5000 <= out["intervalMs"] <= 120000
+    assert out["whileHidden"]["productLike"] == "7"
+    assert out["readsDuringHiddenInterval"] == 0
+
+
+def test_js_stale_refresh_does_not_overwrite_newer_click():
+    out = _run_sync_js("stale_refresh", init_counts={"like": 10, "love": 4})
+    assert out["pendingReadsAt300"] == 1
+    assert out["afterClickPost"]["productLike"] == "15"
+    assert out["final"]["productLike"] == "15"
+    assert out["final"]["articleLike"] == "15"
+    assert out["productLikeActive"] is True
+
+
+def test_js_double_click_while_pending_sends_one_vote_and_disables_shared_buttons():
+    out = _run_sync_js("double_click", init_counts={"like": 10, "love": 4})
+    like_votes = [v for v in out["voteBodies"] if v["type"] == "like"]
+    love_votes = [v for v in out["voteBodies"] if v["type"] == "love"]
+    assert len(like_votes) == 1
+    assert like_votes[0]["active"] is True
+    assert len(love_votes) == 1
+    assert love_votes[0]["active"] is True
+    assert out["countsAt80"]["productLike"] == "11"
+    assert out["countsAt80"]["articleLike"] == "11"
+    assert out["articleLikeDisabledWhilePending"] is True
+    assert out["productLikeDisabledWhilePending"] is True
+    assert out["loveDisabledWhileLikePending"] is False
+    assert out["final"]["productLove"] == "5"
+
+
+@pytest.mark.parametrize("mode", ["http_fail", "network_fail"])
+def test_js_failed_vote_rolls_back_optimistic_paint_and_reenables(mode):
+    out = _run_sync_js(mode, init_counts={"like": 10, "love": 4})
+    final = out["final"]
+    assert final["counts"]["productLike"] == "10"
+    assert final["counts"]["articleLike"] == "10"
+    assert final["active"] is False
+    assert final["aria"] == "false"
+    assert final["disabled"] is False
+    assert not final["stored"].get("like")

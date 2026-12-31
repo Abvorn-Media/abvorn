@@ -12,6 +12,7 @@
  */
 
 var REACTIONS_SHEET_NAME = 'reactions';
+var REACTIONS_SUMMARY_SHEET_NAME = 'reaction_counts';
 var REACTIONS_SPREADSHEET_ID = '1lw7u8rX9eVbXTF8Dyw1gzwZxWKjLrTgUAxM-lroI024';
 var LEADS_SHEET_NAME = 'Sheet1';   // capture email leads here
 var REACTIONS_LOCK = LockService.getScriptLock();
@@ -79,78 +80,159 @@ function doRoute_(e) {
  * REACTIONS  (these two are new)
  * ------------------------------------------------------------------------- */
 function handleReaction_(body) {
+  body = body || {};
   var slug = String(body.slug || '').trim();
   var type = String(body.type || '').toLowerCase();
-  var visitor = String(body.visitor || '');
+  var visitor = String(body.visitor || '').trim();
   if (!slug || !visitor) return json_({ success:false, message:'slug & visitor required' });
   if (type !== 'like' && type !== 'love') return json_({ success:false, message:'type must be like|love' });
 
-  REACTIONS_LOCK.waitLock(15000);
+  var isActive = body.active !== false;  // active:false removes this visitor's vote; true/omitted adds
+  var locked = false;
   try {
-    var votes = readReactions_();
-    votes[slug] = votes[slug] || { like:{}, love:{} };
-    if (body.active === false) {
-      delete votes[slug][type][visitor];  // unlike: remove this visitor's vote
+    REACTIONS_LOCK.waitLock(20000);
+    locked = true;
+
+    var ss = SpreadsheetApp.openById(REACTIONS_SPREADSHEET_ID);
+    var summary = loadSummary_(ss);
+
+    // Update only the affected ledger row(s); never clear the ledger sheet.
+    var delta = applyLedgerVote_(ss, slug, type, visitor, isActive);
+
+    var like = 0, love = 0;
+    if (!summary.initialized) {
+      // First call after deploy (or summary rows cleared): rebuild summary from ledger once.
+      // The rebuild runs AFTER applyLedgerVote_, so it already includes this vote change.
+      summary = rebuildSummaryFromLedger_(ss);
+      var built = summary.map[slug];
+      like = built ? built.like : 0;
+      love = built ? built.love : 0;
     } else {
-      votes[slug][type][visitor] = true;  // idempotent add (active omitted = true)
+      var cur = summary.map[slug];
+      like = cur ? cur.like : 0;
+      love = cur ? cur.love : 0;
+      if (type === 'like') like = Math.max(0, like + delta);
+      else love = Math.max(0, love + delta);
+
+      if (cur && cur.row) {
+        summary.sheet.getRange(cur.row, 2, 1, 2).setValues([[like, love]]);
+      } else {
+        summary.sheet.appendRow([slug, like, love]);
+      }
+      SpreadsheetApp.flush();
     }
-    writeReactions_(votes);
-    return returnReads_(votes, slug);    // return updated counts for this slug
+
+    return json_({ success:true, reactions:[{ slug: slug, like: like, love: love }] });
   } catch (err) {
     return json_({ success:false, message:'server error: ' + err });
   } finally {
-    if (REACTIONS_LOCK.hasLock()) REACTIONS_LOCK.releaseLock();
+    if (locked) REACTIONS_LOCK.releaseLock();
   }
 }
 
 function handleRead_(body) {
+  body = body || {};
   var slugs = body.slugs;
   if (typeof slugs === 'string') slugs = slugs.split(',');
   if (!Array.isArray(slugs) || !slugs.length) return json_({ success:false, message:'slugs required' });
+
+  var locked = false;
   try {
-    var votes = readReactions_();
-    var reactions = slugs.map(function (slug) {
-      var t = votes[slug] || { like:{}, love:{} };
-      return { slug: slug, like: Object.keys(t.like).length, love: Object.keys(t.love).length };
+    REACTIONS_LOCK.waitLock(15000);
+    locked = true;
+
+    var ss = SpreadsheetApp.openById(REACTIONS_SPREADSHEET_ID);
+    var summary = loadSummary_(ss);
+    if (!summary.initialized) summary = rebuildSummaryFromLedger_(ss);
+
+    var reactions = slugs.map(function (rawSlug) {
+      var slug = String(rawSlug);
+      var t = summary.map[slug] || { like:0, love:0 };
+      return { slug: slug, like: t.like, love: t.love };
     });
     return json_({ success:true, reactions: reactions });
   } catch (err) {
     return json_({ success:false, message:'server error: ' + err });
+  } finally {
+    if (locked) REACTIONS_LOCK.releaseLock();
   }
 }
 
-function returnReads_(votes, slug) {
-  var t = votes[slug] || { like:{}, love:{} };
-  return json_({ success:true, reactions:[{ slug: slug, like: Object.keys(t.like).length, love: Object.keys(t.love).length }] });
+// Applies one person's vote (isActive=true) or unlike (isActive=false) to the
+// `reactions` ledger and returns the person's count delta: +1, -1, or 0 (no-op).
+function applyLedgerVote_(ss, slug, type, visitor, isActive) {
+  var sh = ss.getSheetByName(REACTIONS_SHEET_NAME);
+  var data = sh ? sh.getDataRange().getValues() : [];
+  var matches = [];
+  for (var i = 0; i < data.length; i++) {
+    if (String(data[i][0] || '') === slug &&
+        String(data[i][1] || '') === type &&
+        String(data[i][2] || '') === visitor) {
+      matches.push(i + 1);  // 1-based row index in the sheet
+    }
+  }
+
+  if (isActive) {
+    if (matches.length) return 0;  // idempotent add: already voted
+    if (!sh) {
+      sh = ss.insertSheet(REACTIONS_SHEET_NAME);
+    }
+    if (sh.getLastRow() === 0) sh.appendRow(['slug', 'type', 'visitor']);
+    sh.appendRow([slug, type, visitor]);
+    return 1;
+  }
+
+  if (!matches.length || !sh) return 0;  // never voted: unlike never adds a vote
+  matches.sort(function (a, b) { return b - a; });
+  for (var j = 0; j < matches.length; j++) sh.deleteRow(matches[j]);
+  return -1;
 }
 
-function readReactions_() {
-  var sh = SpreadsheetApp.openById(REACTIONS_SPREADSHEET_ID).getSheetByName(REACTIONS_SHEET_NAME);
-  if (!sh) return {};
+function loadSummary_(ss) {
+  var sh = ss.getSheetByName(REACTIONS_SUMMARY_SHEET_NAME);
+  if (!sh) return { sheet: null, map: {}, initialized: false };
   var data = sh.getDataRange().getValues();
+  var map = {};
+  for (var i = 1; i < data.length; i++) {
+    var slug = String(data[i][0] || '');
+    if (!slug) continue;
+    var like = parseInt(data[i][1], 10);
+    var love = parseInt(data[i][2], 10);
+    if (isNaN(like) || like < 0) like = 0;
+    if (isNaN(love) || love < 0) love = 0;
+    map[slug] = { like: like, love: love, row: i + 1 };
+  }
+  var initialized = data.length > 1 && Object.keys(map).length > 0;
+  return { sheet: sh, map: map, initialized: initialized };
+}
+
+// One-time (or explicit-repair) rebuild of the compact `reaction_counts` tab
+// from the `reactions` vote ledger, deduplicated by visitor. Bulk write.
+function rebuildSummaryFromLedger_(ss) {
+  var ledger = ss.getSheetByName(REACTIONS_SHEET_NAME);
+  var data = ledger ? ledger.getDataRange().getValues() : [];
   var votes = {};
   for (var i = 0; i < data.length; i++) {
-    var slug = String(data[i][0] || ''), type = String(data[i][1] || ''), visitor = String(data[i][2] || '');
+    var slug = String(data[i][0] || '');
+    var type = String(data[i][1] || '');
+    var visitor = String(data[i][2] || '');
     if (!slug || !visitor) continue;
     if (type !== 'like' && type !== 'love') continue;
     if (!votes[slug]) votes[slug] = { like:{}, love:{} };
     votes[slug][type][visitor] = true;
   }
-  return votes;
-}
 
-function writeReactions_(votes) {
-  var ss = SpreadsheetApp.openById(REACTIONS_SPREADSHEET_ID);
-  var sh = ss.getSheetByName(REACTIONS_SHEET_NAME);
-  if (!sh) { sh = ss.insertSheet(REACTIONS_SHEET_NAME); }
+  var rows = [['slug', 'like', 'love']];
+  Object.keys(votes).forEach(function (slug) {
+    rows.push([slug, Object.keys(votes[slug].like).length, Object.keys(votes[slug].love).length]);
+  });
+
+  var sh = ss.getSheetByName(REACTIONS_SUMMARY_SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(REACTIONS_SUMMARY_SHEET_NAME);
   sh.clearContents();
-  sh.appendRow(['slug', 'type', 'visitor']);
-  for (var slug in votes) {
-    for (var type in { like:1, love:1 }) {
-      var visitors = Object.keys(votes[slug][type]);
-      visitors.forEach(function (v) { sh.appendRow([slug, type, v]); });
-    }
-  }
+  sh.getRange(1, 1, rows.length, 3).setValues(rows);
+  SpreadsheetApp.flush();
+  return loadSummary_(ss);
 }
 
 /* ---------------------------------------------------------------------------
