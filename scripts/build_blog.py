@@ -90,6 +90,29 @@ def attach_images(post: dict, key: str, refresh: bool = False) -> None:
     logger.info("  images: hero=%s inline=%d", bool(hero), len(images))
 
 
+_PRODUCT_TYPE_TERMS = (
+    "bulb", "lamp", "headphones", "earbuds", "earphones", "tracker",
+    "keyboard", "mouse", "webcam", "monitor", "speaker",
+)
+
+
+def _pick_field_kit_product(post: dict, products: list) -> dict:
+    """Choose the researched product that best fits the cross-sell blurb.
+
+    Blindly taking products[0] put an Echo Show into a 'simple smart bulb'
+    slot. Prefer candidates whose name/description mention the product type
+    named in the blurb (e.g. 'bulb'), falling back to products[0].
+    """
+    blurb = (post.get("cross_sell_blurb") or "").lower()
+    wanted = [t for t in _PRODUCT_TYPE_TERMS if re.search(rf"\b{t}s?\b", blurb)]
+    if wanted and products:
+        for prod in products:
+            text = f"{prod.get('name', '')} {prod.get('description', '')}".lower()
+            if any(re.search(rf"\b{t}s?\b", text) for t in wanted):
+                return prod
+    return products[0]
+
+
 def attach_product(post: dict) -> None:
     niche = post.get("cross_sell_niche")
     if not niche:
@@ -99,9 +122,11 @@ def attach_product(post: dict) -> None:
 
         products = research_products(niche) or []
         if products:
-            post["cross_sell_product"] = products[0]
-            post["cross_sell_name"] = niche.replace("-", " ").title()
-            logger.info("  field kit: %s", products[0].get("name", "")[:60])
+            chosen = _pick_field_kit_product(post, products)
+            post["cross_sell_product"] = chosen
+            if not post.get("cross_sell_name"):
+                post["cross_sell_name"] = niche.replace("-", " ").title()
+            logger.info("  field kit: %s", chosen.get("name", "")[:60])
     except Exception as e:
         logger.warning("  field kit skipped: %s", e)
 

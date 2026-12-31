@@ -252,19 +252,19 @@
     ],
     "products": [],
     "cross_sell_product": {
-      "name": "Wireless Earbuds",
-      "price": null,
-      "original_price": null,
-      "rating": "4.9",
-      "ratings_count": 689,
-      "image": "https://m.media-amazon.com/images/I/61QGlXzWdKL._AC_UY654_QL65_.jpg",
-      "url": "https://www.amazon.com/dp/B0H73T3PD7",
-      "asin": "B0H73T3PD7",
-      "description": "Wireless Earbuds, Bluetooth 5.4 Ear Buds Bass Stereo, Headphones with Noise Cancelling Mic, LED Display in Ear Earphones Clear Calls, IP7 Waterproof Bluetooth Earbuds for Phone/Android/iPad, Black",
+      "name": "JBL Vibe Beam - True Wireless Earbuds - Black",
+      "price": "$29.95",
+      "original_price": "$49.95",
+      "rating": "4.2",
+      "ratings_count": 41299,
+      "image": "https://m.media-amazon.com/images/I/41+1Csr1pSL._AC_UY654_FMwebp_QL65_.jpg",
+      "url": "https://www.amazon.com/dp/B0BQPNMXQV",
+      "asin": "B0BQPNMXQV",
+      "description": "JBL Vibe Beam - True Wireless Earbuds - Black",
       "features": [],
       "is_best_seller": false,
       "is_amazon_choice": false,
-      "sales_volume": null
+      "sales_volume": "10K+ bought in past month"
     }
   },
   "lighting-is-the-whole-mood-in-a-small-flat": {
@@ -338,7 +338,7 @@
       "dining table candles warm evening small room"
     ],
     "cross_sell_niche": "smart-home",
-    "cross_sell_name": "Smart Home",
+    "cross_sell_name": "Smart Light Bulbs",
     "cross_sell_blurb": "If you want the dimming habit to stick, look for a simple smart bulb you can dim from your seat - not a whole system to learn.",
     "published": "2026-10-04",
     "hero": {
@@ -387,19 +387,19 @@
     ],
     "products": [],
     "cross_sell_product": {
-      "name": "Amazon Echo Show 15 (newest model)",
-      "price": "$299.99",
+      "name": "Govee Smart Light Bulbs",
+      "price": "$32.99",
       "original_price": null,
-      "rating": "4.4",
-      "ratings_count": 5961,
-      "image": "https://m.media-amazon.com/images/I/61xQl81iYQL._AC_UL960_QL65_.jpg",
-      "url": "https://www.amazon.com/dp/B0C5DPSW5Y",
-      "asin": "B0C5DPSW5Y",
-      "description": "Amazon Echo Show 15 (newest model), Full HD 15.6&quot; kitchen hub for home organization, with built-in Fire TV, Designed for Alexa+ Reducing CO2",
+      "rating": null,
+      "ratings_count": null,
+      "image": "https://m.media-amazon.com/images/I/61m82Uwqt6L._AC_UL960_FMwebp_QL65_.jpg",
+      "url": "https://www.amazon.com/dp/B09B7NQT2K",
+      "asin": "B09B7NQT2K",
+      "description": "Govee Smart Light Bulbs, A19 Color Changing Light Bulb, 800 LM, E26 Base",
       "features": [],
       "is_best_seller": false,
       "is_amazon_choice": false,
-      "sales_volume": "3K+ bought in past month"
+      "sales_volume": null
     }
   },
   "the-loose-plan-a-restful-three-day-city-rhythm": {
@@ -1269,7 +1269,7 @@
     "image_queries": [],
     "cross_sell_niche": "wireless-earbuds",
     "cross_sell_name": "Wireless Earbuds",
-    "cross_sell_blurb": "",
+    "cross_sell_blurb": "Look for comfort, battery life, and sound balance when choosing wireless earbuds so they suit both city walks and quiet evenings.",
     "published": "2026-12-04",
     "hero": {
       "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-energy/hero.jpg",
@@ -1378,7 +1378,7 @@
     "image_queries": [],
     "cross_sell_niche": "wireless-earbuds",
     "cross_sell_name": "Wireless Earbuds",
-    "cross_sell_blurb": "",
+    "cross_sell_blurb": "Look for comfort, battery life, and sound balance when choosing wireless earbuds so they suit both city walks and quiet evenings.",
     "published": "2026-12-12",
     "hero": {
       "file": "assets/blog/the-three-day-rhythm-rest-not-rush/hero.jpg",
@@ -1553,19 +1553,19 @@
     ],
     "products": [],
     "cross_sell_product": {
-      "name": "Wireless Earbuds",
-      "price": "$19.97",
-      "original_price": "$199.99",
-      "rating": "4.7",
-      "ratings_count": 79,
-      "image": "https://m.media-amazon.com/images/I/61SS2J1aDuL._AC_UY654_FMwebp_QL65_.jpg",
-      "url": "https://www.amazon.com/dp/B0HQ6189YS",
-      "asin": "B0HQ6189YS",
-      "description": "Wireless Earbuds, Bluetooth 5.4 Headphones HiFi Stereo/Clear Calls 50H Playtime Ear Buds with LED Power Display, in-Ear Noise Cancelling Mic Earphones IP7 Waterproof for Sport/Phones/Laptop Jet Black",
+      "name": "JBL Vibe Beam - True Wireless Earbuds - Black",
+      "price": "$29.95",
+      "original_price": "$49.95",
+      "rating": "4.2",
+      "ratings_count": 41299,
+      "image": "https://m.media-amazon.com/images/I/41+1Csr1pSL._AC_UY654_FMwebp_QL65_.jpg",
+      "url": "https://www.amazon.com/dp/B0BQPNMXQV",
+      "asin": "B0BQPNMXQV",
+      "description": "JBL Vibe Beam - True Wireless Earbuds - Black",
       "features": [],
       "is_best_seller": false,
       "is_amazon_choice": false,
-      "sales_volume": null
+      "sales_volume": "10K+ bought in past month"
     }
   },
   "crafting-a-quiet-work-corner-in-a-non-office-room": {
@@ -1644,7 +1644,7 @@
       "minimalist workspace with a folded blanket against a wall"
     ],
     "cross_sell_niche": "wireless-headphones",
-    "cross_sell_name": "Wireless Headphones",
+    "cross_sell_name": "Noise-Cancelling Headphones",
     "cross_sell_blurb": "When you need to shield your ears from background chatter, look for headphones that offer a comfortable seal and reliable wireless connectivity.",
     "published": "2026-12-25",
     "hero": {
@@ -1691,6 +1691,21 @@
         "fetched": "2026-12-25T14:28:40"
       }
     ],
-    "products": []
+    "products": [],
+    "cross_sell_product": {
+      "name": "Hybrid Active Noise Cancelling Wireless Headphones",
+      "price": "$29.99",
+      "original_price": "$259.99",
+      "rating": "4.8",
+      "ratings_count": 281,
+      "image": "https://m.media-amazon.com/images/I/61eQgGlycYL._AC_UY654_QL65_.jpg",
+      "url": "https://www.amazon.com/dp/B0H69PVMKC",
+      "asin": "B0H69PVMKC",
+      "description": "Hybrid Active Noise Cancelling Bluetooth Headphones Wireless Headphones | Over Ear, 120H Playtime, Hi-Res Audio, Deep Bass, Memory Foam Ear Cups for Home Office Travel Black",
+      "features": [],
+      "is_best_seller": false,
+      "is_amazon_choice": false,
+      "sales_volume": null
+    }
   }
 }

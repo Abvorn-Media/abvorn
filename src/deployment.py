@@ -236,7 +236,9 @@ CTA_BANNER = """
 
 
 def affiliate_url(product_url, tag=""):
-    """Append Amazon affiliate tag to a product URL."""
+    """Append Amazon affiliate tag to a product URL (never duplicate tag=)."""
+    if not product_url or re.search(r"[?&]tag=", product_url):
+        return product_url
     t = tag or os.environ.get("AMAZON_TAG", "")
     if not t:
         return product_url

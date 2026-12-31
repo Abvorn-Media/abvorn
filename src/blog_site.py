@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import html as html_mod
 import json
+import os
 import re
 from datetime import date, datetime
 
@@ -545,6 +546,16 @@ def _figure(img: dict, b: str, caption: str = "") -> str:
 </figure>'''
 
 
+def _field_kit_href(url: str) -> str:
+    """Field-kit affiliate href: always tagged, never double-tagged."""
+    if not url:
+        return ""
+    if re.search(r"[?&]tag=", url):
+        return url
+    tag = os.environ.get("AMAZON_TAG", "").strip() or "viraltestco-20"
+    return affiliate_url(url, tag)
+
+
 def _field_kit(post: dict) -> str:
     niche = post.get("cross_sell_niche", "")
     if not niche:
@@ -566,7 +577,7 @@ def _field_kit(post: dict) -> str:
         f'<div class="dsp-kit__media"><img src="{html_mod.escape(image)}" alt="{html_mod.escape(name)}" loading="lazy"></div>'
         if image else ""
     )
-    href = affiliate_url(url, "") or url or "#"
+    href = _field_kit_href(url) or "#"
     price_html = f'<span class="dsp-kit__price">{html_mod.escape(str(price))}</span>' if price else ""
     return f'''<aside class="dsp-kit" aria-label="Field kit recommendation">
     {media}
