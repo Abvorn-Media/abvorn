@@ -1,6 +1,6 @@
 # Abvorn Full Index
 
-Generated: 2026-12-31
+Generated: 2027-01-01
 
 > Machine-readable index of every page on Abvorn for AI agents (llmstxt.org).
 
@@ -130,6 +130,7 @@ Generated: 2026-12-31
 - Best Mechanical Keyboards 2026: Top Picks for Gaming and Productivity — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-and-productivity-2026-11-12.html
 - Best Mechanical Keyboards 2026: Top Picks for Gaming & Typing — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-typing-2026-12-04.html
 - Best Mechanical Keyboards 2026: Top Picks for Gaming, Typing, and Wireless — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-top-picks-for-gaming-typing-and-wireless-2026-10-29.html
+- Best Mechanical Keyboards 2027 Buying Guide – Top Picks & Comparison — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2027-buying-guide-top-picks.html
 - Best Mechanical Keyboards Buying Guide 2026 – Reviews & Deals — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-reviews-deals.html
 - Best Mechanical Keyboards Buying Guide 2026 – Top Picks & Tips — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026-top-picks-tips.html
 - Best Mechanical Keyboards Buying Guide 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-buying-guide-2026.html
@@ -1029,6 +1030,7 @@ Generated: 2026-12-31
 - Best streaming-devices 2026: Roku Stick HD, Stick Plus, and Ultra Compared — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-and-ultra-compared-2026-08-25.html
 - Best Streaming Devices 2026: Roku Stick HD, Stick Plus, Ultra Compared — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-stick-hd-stick-plus-ultra-compared-2026-08-22.html
 - Best Streaming Devices 2026: Roku Streaming Stick Plus, Streaming Stick HD, and Ultra — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-stick-plus-streaming-stick-hd-and-ultra-2026-12-14.html
+- Best Streaming Devices 2026: Roku Streaming Stick vs Amazon Fire TV Stick Reviews — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-stick-vs-amazon-fire-tv-stick-reviews-2026-12-31.html
 - Best Streaming Devices 2026: Roku Streaming Sticks and Ultra Compared — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-sticks-and-ultra-compared-2026-08-18.html
 - Best Streaming Devices 2026: Roku Ultra vs Stick Plus vs Stick HD – Detailed Comparison — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-ultra-vs-stick-plus-vs-stick-hd-detailed-comparison-2026-08-20.html
 - Best Streaming Devices 2026: Roku vs. Fire TV Buying Guide — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-vs-fire-tv-buying-guide-2026-12-02.html
@@ -1607,6 +1609,7 @@ Generated: 2026-12-31
 - Best Wireless Headphones 2026: Your Complete Buying Guide — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2026-your-complete-buying-guide-2026-10-31.html
 - Best Wireless Headphones 2026: Your Ultimate Buying Guide — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-2026-your-ultimate-buying-guide-2026-12-17.html
 - Best Wireless Headphones Buying Guide 2026 – Top Picks & How to Choose — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-buying-guide-2026-top-picks-how-to.html
+- Best Wireless Headphones Buying Guide 2027 — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-buying-guide-2027.html
 - Best Wireless Headphones: Expert Guide & Reviews — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-expert-guide-amp-reviews-2026-07-27.html
 - Best Wireless Headphones in 2026: From Budget-Friendly to ANC Powerhouses — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-in-2024-from-budget-friendly-to-anc-powerhouses-2026-07-31.html
 - Best Wireless Headphones in 2026: Top Picks for Noise Cancelling & Battery Life — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-in-2024-top-picks-for-noise-cancelling-battery-life-2026-08-03.html
@@ -1626,7 +1629,7 @@ Generated: 2026-12-31
 - Wireless Headphones Buying Guide 2026: Expert Comparison of Top Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-2024-expert-comparison-of-top-models-2026-08-12.html
 - Wireless Headphones Buying Guide: Compare the Top Hybrid ANC Models — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-compare-the-top-hybrid-anc-models-2026-08-02.html
 - Wireless Headphones Buying Guide: Find the Perfect Pair for Your Needs — https://abvorn.com/reviews/wireless-headphones/wireless-headphones-buying-guide-find-the-perfect-pair-for-your-needs-2026-08-01.html
-- Best Streaming Devices 2026: Roku Streaming Stick vs Amazon Fire TV Stick Reviews — https://abvorn.com/reviews/streaming-devices/
+- Best Mechanical Keyboards 2027: AULA F75 Pro, Redragon, and Logitech Compared — https://abvorn.com/reviews/mechanical-keyboards/
 
 ## Blog
 - Crafting a Quiet Work Corner in a Non-Office Room — https://abvorn.com/blog/crafting-a-quiet-work-corner-in-a-non-office-room/
