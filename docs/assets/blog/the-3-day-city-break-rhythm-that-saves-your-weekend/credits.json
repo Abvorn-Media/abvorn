@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-weekend/hero.jpg",
+    "query": "wooden cafe table with ceramic cup in morning light",
+    "alt": "Warm morning light as coffee is poured into a cup at an outdoor cafe table in Baghdad.",
+    "caption": "",
+    "photo_id": 34768070,
+    "photographer": "khezez  | خزاز",
+    "photographer_url": "https://www.pexels.com/@khezez",
+    "pexels_url": "https://www.pexels.com/photo/pouring-coffee-into-cup-at-outdoor-cafe-34768070/",
+    "width": 9504,
+    "height": 6336,
+    "source": "Pexels",
+    "fetched": "2027-01-01T15:32:57"
+  },
+  "01": {
+    "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-weekend/01.jpg",
+    "query": "urban park bench with sunlight filtering through green leaves",
+    "alt": "Peaceful park pathway under dense green trees in Taipei, Taiwan, offering tranquility and nature escape.",
+    "caption": "Peaceful park pathway under dense green trees in Taipei, Taiwan, offering tranquility and nature escape.",
+    "photo_id": 38214885,
+    "photographer": "Jacky. T. R. Chou",
+    "photographer_url": "https://www.pexels.com/@jacky-t-r-chou-1298475188",
+    "pexels_url": "https://www.pexels.com/photo/serene-walkway-in-taipei-s-lush-urban-park-38214885/",
+    "width": 7008,
+    "height": 4672,
+    "source": "Pexels",
+    "fetched": "2027-01-01T15:32:58"
+  },
+  "02": {
+    "file": "assets/blog/the-3-day-city-break-rhythm-that-saves-your-weekend/02.jpg",
+    "query": "quiet residential street in a European city at dusk",
+    "alt": "Captivating low-angle shot of illuminated historic buildings at dusk in Stockholm, Sweden.",
+    "caption": "Captivating low-angle shot of illuminated historic buildings at dusk in Stockholm, Sweden.",
+    "photo_id": 10445130,
+    "photographer": "Miguel Cuenca",
+    "photographer_url": "https://www.pexels.com/@miguel-cuenca-67882473",
+    "pexels_url": "https://www.pexels.com/photo/illuminated-building-at-dusk-10445130/",
+    "width": 8256,
+    "height": 5504,
+    "source": "Pexels",
+    "fetched": "2027-01-01T15:32:59"
+  }
+}
