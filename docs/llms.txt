@@ -1,6 +1,6 @@
 # Abvorn
 
-Generated: 2027-01-01
+Generated: 2027-01-02
 
 > Independent product reviews and buying guides. We research before we recommend — verdicts are based on real specs, real prices, and verified owner feedback, not spec sheets.
 
@@ -24,6 +24,9 @@ Generated: 2027-01-01
 
 
 ## Latest reviews
+- Ultimate 2027 Mechanical Keyboard Buying Guide — https://abvorn.com/reviews/mechanical-keyboards/ultimate-2027-mechanical-keyboard-buying-guide.html
+- Best Wireless Headphones Buying Guide 2027 – Top Picks & Comparison — https://abvorn.com/reviews/wireless-headphones/best-wireless-headphones-buying-guide-2027-top-picks.html
+- Best Fitness Trackers 2027 — https://abvorn.com/reviews/fitness-trackers/best-fitness-trackers-2027-2027-01-01.html
 - Best Mechanical Keyboards 2027: AULA F75 Pro, Redragon, and Logitech Compared — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2027-aula-f75-pro-redragon-and-logitech-compared-2027-01-01.html
 - Best Mechanical Keyboards 2027 Buying Guide – Top Picks & Comparison — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2027-buying-guide-top-picks.html
 - Best Wireless Earbuds — https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2027-01-01.html
@@ -71,9 +74,6 @@ Generated: 2027-01-01
 - Best Wireless Earbuds 2026 — https://abvorn.com/reviews/wireless-earbuds/best-wireless-earbuds-2026-2026-12-16.html
 - Best Mechanical Keyboards 2026 — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-2026-2026-12-15.html
 - Best Streaming Devices 2026: Roku Streaming Stick Plus, Streaming Stick HD, and Ultra — https://abvorn.com/reviews/streaming-devices/best-streaming-devices-2026-roku-streaming-stick-plus-streaming-stick-hd-and-ultra-2026-12-14.html
-- Best Laptops 2026: The Ultimate Buying Guide — https://abvorn.com/reviews/laptops/best-laptops-2026-the-ultimate-buying-guide-2026-12-13.html
-- Best Mechanical Keyboards for 2026: Top 4 Picks Reviewed — https://abvorn.com/reviews/mechanical-keyboards/best-mechanical-keyboards-for-2026-top-4-picks-reviewed.html
-- 2026 Wireless Headphones Buying Guide – Best Picks for Every Budget — https://abvorn.com/reviews/wireless-headphones/2026-wireless-headphones-buying-guide-best-picks-for-every.html
 
 ## Blog
 - Crafting a Quiet Work Corner in a Non-Office Room — https://abvorn.com/blog/crafting-a-quiet-work-corner-in-a-non-office-room/
